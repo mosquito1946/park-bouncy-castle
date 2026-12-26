@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Inflatable Lab castle test</title>
+<meta name="claude:search" content="A 3D inflatable bouncy castle sandbox. Pump air in with a blower, watch the fabric rise under real air pressure and fold down under gravity when it deflates, then walk around, bounce, climb and go down twin slides. Teal, coral and yellow castle on a lawn with an electric blower, sound sliders, seven ways to stand, sit or lie on it, and shared play with friends by code.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9ccbe8;font:15px/1.4 system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none}
+.box{position:absolute;background:#102a3cd9;border-radius:12px;padding:10px 13px}
+#brand{max-width:min(420px,calc(100vw - 24px));top:max(12px,env(safe-area-inset-top));left:12px}#brand b{display:block}#state,#mouse{display:block;font-size:13px}@media(hover:none){#mouse{display:none}}
+button{pointer-events:auto;border:1px solid #ffffff50;border-radius:11px;background:#173e59;color:#fff;font:600 15px system-ui;min-height:46px;padding:9px 14px;touch-action:none}
+button:active,button[aria-pressed=true]{background:#39799c}button:focus-visible,input:focus-visible{outline:3px solid #ffd55e;outline-offset:2px}
+#acts{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:8px;width:104px}
+#air{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:620px;margin:auto;pointer-events:auto}
+#air div{display:flex;gap:8px;align-items:center}#air input{flex:1;min-width:0;height:44px;touch-action:pan-x;accent-color:#ffd55e}#air output{width:46px;text-align:right}
+#air button{flex:1}
+.side{top:calc(max(12px,env(safe-area-inset-top)) + 92px);left:12px;width:min(290px,calc(100vw - 140px));max-height:calc(100vh - 290px);overflow:auto;touch-action:pan-y;pointer-events:auto;z-index:2}.side[hidden],#note[hidden]{display:none}.side label{display:block;font-size:14px;margin-top:4px}.side input[type=range]{display:block;width:100%;height:32px;touch-action:pan-x;accent-color:#ffd55e}.side button{width:100%;margin-top:8px}
+#stances{display:grid;gap:7px}#stances[hidden]{display:none}#party p{font-size:13px;margin:8px 0 0}#party [hidden]{display:none}#codeIn{width:100%;height:46px;margin-top:4px;border-radius:11px;border:1px solid #ffffff50;background:#fff;color:#142632;font:600 19px system-ui;letter-spacing:2px;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text}#code{display:block;font:700 30px system-ui;letter-spacing:2px;text-align:center;margin-top:8px;user-select:text;-webkit-user-select:text}
+#stances button{margin:0;text-align:left}#note{left:50%;top:38%;transform:translateX(-50%);width:max-content;max-width:80vw}
+@media(max-width:600px){#acts{top:45%}}@media(max-height:720px){#acts button{min-height:42px;padding:6px 10px}}
+@media(max-height:600px){#acts{grid-template-columns:1fr 1fr;width:216px;top:max(12px,env(safe-area-inset-top));transform:none}.side{top:12px;max-height:calc(100vh - 24px)}}
+@media(max-height:480px){#air{right:240px;max-width:none;margin:0;padding:6px 12px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#air div:last-child{grid-column:1/-1}#air button{min-height:40px;padding:4px}}
+#joy{position:absolute;width:130px;height:130px;border:2px solid #ffffff88;border-radius:50%;background:#132c3b66;transform:translate(-50%,-50%);display:none}
+#stick{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffffffc0;left:50%;top:50%;margin:-28px}
+#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fffc;border-radius:50%;box-shadow:0 0 3px #000a}
+</style></head><body>
+<div id="hud"><div id="dot"></div>
+<div id="brand" class="box"><b>Castle test</b><span id="state">Loading…</span><span id="mouse">Click the scene to lock the mouse</span></div>
+<div id="acts"><button id="jump">Jump</button><button id="push">Push</button><button id="grab" aria-pressed="false">Grab</button><button id="reset">Reset</button><button id="stance" aria-expanded="false">Stance</button><button id="view" aria-pressed="false">View</button><button id="friends" aria-expanded="false">Friends</button><button id="sound" aria-expanded="false">Sound</button></div>
+<div id="party" class="box side" hidden><b>Play together</b><div id="netOut"><button id="hostBtn">Start a castle</button><label for="codeIn">Or join with a code</label><input id="codeIn" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="joinBtn">Join</button><p>You link straight to each other, so the people you play with could find your internet address. Only share codes with people you trust.</p></div><div id="netIn" hidden><div id="codeBox"><output id="code"></output><button id="copyBtn">Copy link</button></div><p id="crowd"></p><button id="leaveBtn">Leave</button></div><p id="netState" role="status"></p></div>
+<div id="stances" class="box side" hidden></div><div id="note" class="box" role="status" hidden></div>
+<div id="mixer" class="box side" hidden></div>
+<div id="joy"><div id="stick"></div></div>
+<div id="air" class="box"><div><label for="fill">Air</label><input id="fill" type="range" min="0" max="150" step="1" value="0"><output id="fillv">0%</output></div>
+<div><label for="blow">Blower speed</label><input id="blow" type="range" min="0.1" max="1" step="0.05" value="0.25"></div>
+<div><button id="inflate">Inflate</button><button id="deflate">Deflate</button></div></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const $=id=>document.getElementById(id);
+
+/* ---------- 1. Fabric patterns. Every chamber is one closed mesh. ---------- */
+const TEAL=0,CORAL=1,SUN=2,CREAM=3,COLOURS=[0x2fb5ad,0xf2705f,0xffcf4d,0xfff3dc];
+const sideOf=[],homeOf=[]; // which skin, and which chamber, each point belongs to
+const pos=[],edges=[],chambers=[],tris=[[],[],[],[]],seen=new Set(),pairs=[],decks=[];
+const node=(x,y,z)=>pos.push([x,y,z])-1;
+const dist=(a,b)=>Math.hypot(...[0,1,2].map(i=>pos[a][i]-pos[b][i]));
+function edge(a,b,strap=0){const k=a<b?a*1e5+b:b*1e5+a;if(a!==b&&!seen.has(k)){seen.add(k);edges.push([a,b,dist(a,b),strap])}}
+function chamber(name,build){
+  const start=pos.length,f=[];
+  build((a,b,c,col)=>f.push([a,b,c,col]));
+  let v=0;for(const [a,b,c] of f){const [A,B,C]=[pos[a],pos[b],pos[c]];
+    v+=(A[0]*(B[1]*C[2]-B[2]*C[1])+A[1]*(B[2]*C[0]-B[0]*C[2])+A[2]*(B[0]*C[1]-B[1]*C[0]))/6}
+  const t=[];for(let [a,b,c,col] of f){if(v<0)[b,c]=[c,b];t.push(a,b,c);tris[col].push(a,b,c);edge(a,b);edge(b,c);edge(c,a)}
+  for(let i=start;i<pos.length;i++)homeOf[i]=chambers.length;
+  chambers.push({name,start,end:pos.length,t:new Uint32Array(t),rest:Math.abs(v)});
+}
+// Quilted panel: ribs run along u, and straps (baffles) hold each groove shut.
+function slab(name,flat,{nu,ribs,sub,rows=1,puff,under=.02,P,col,side}){
+  chamber(name,face=>{
+    const nv=ribs*sub,T=[],B=[];
+    for(let i=0;i<=nu;i++){T.push([]);B.push([]);for(let j=0;j<=nv;j++){
+      const s=Math.sin(Math.PI*(j%sub)/sub);
+      T[i].push(node(...P(i/nu,j/nv,1,puff*s)));B[i].push(node(...P(i/nu,j/nv,0,under*s)))}}
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const c=col(Math.floor(j/sub),i/nu);
+      const q=(M,r)=>{const a=M[i][j],b=M[i+1][j],d=M[i][j+1],e=M[i+1][j+1];
+        const t=(i+j)%2?[[a,b,e],[a,e,d]]:[[a,b,d],[b,e,d]];for(const [x,y,z] of t)r?face(x,z,y,c):face(x,y,z,c)};
+      q(T,0);q(B,1)}
+    for(let i=0;i<=nu;i++)for(let j=sub;j<nv;j+=sub)edge(T[i][j],B[i][j],1);
+    for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)pairs.push([T[i][j],B[i][j],flat]);
+    for(const [M,k] of [[T,1],[B,2]])for(const row of M)for(const i of row)sideOf[i]=k;
+    if(flat==='deck')decks.push({T,nu,nv,chamber:chambers.length});
+    const loop=[];for(let i=0;i<nu;i++)loop.push([i,0]);for(let j=0;j<nv;j++)loop.push([nu,j]);
+    for(let i=nu;i>0;i--)loop.push([i,nv]);for(let j=nv;j>0;j--)loop.push([0,j]);
+    let up=loop.map(([i,j])=>T[i][j]);
+    for(let r=1;r<=rows+1;r++){
+      const low=r>rows?loop.map(([i,j])=>B[i][j]):loop.map(([i,j])=>{const a=pos[T[i][j]],b=pos[B[i][j]],k=r/(rows+1);return node(...a.map((x,q)=>x+(b[q]-x)*k))});
+      for(let n=0;n<loop.length;n++){const m=(n+1)%loop.length;face(up[m],up[n],low[n],side);face(up[m],low[n],low[m],side)}
+      up=low}
+  })}
+// Tube along a path, with a radius at each point and pointed or domed ends.
+function tube(name,pts,n,ref,col){
+  chamber(name,face=>{
+    const V=a=>new THREE.Vector3(...a),R=[];
+    for(let k=1;k<pts.length-1;k++){
+      const t=V(pts[k+1]).sub(V(pts[k-1])).normalize(),a=V(ref).cross(t).normalize(),b=t.clone().cross(a),r=pts[k][3];
+      R.push([...Array(n)].map((_,q)=>{const w=q/n*Math.PI*2;const p=V(pts[k]).addScaledVector(a,r*Math.cos(w)).addScaledVector(b,r*Math.sin(w));return node(p.x,p.y,p.z)}))}
+    for(const ring of R)for(const i of ring)sideOf[i]=3;
+    for(const ring of R)for(let q=0;q<n/2;q++)pairs.push([ring[q],ring[q+n/2],'']);
+    const s=node(...pts[0].slice(0,3)),e=node(...pts.at(-1).slice(0,3)),L=R.length-1;
+    if(n===12)for(let q=0;q<n;q++)edge(e,R[L-1][q],2);if(L>9&&n===12)for(let q=0;q<n;q+=2)edge(e,R[L-5][q],3); // foam-stiffened roof tip
+    for(let q=0;q<n;q++){const m=(q+1)%n;face(s,R[0][m],R[0][q],col(0));face(e,R[L][q],R[L][m],col(1));
+      for(let k=0;k<L;k++){const c=col((k+1)/(L+2));face(R[k][q],R[k][m],R[k+1][m],c);face(R[k][q],R[k+1][m],R[k+1][q],c)}}
+  })}
+
+/* ---------- 2. The castle, in metres. Original layout. ---------- */
+const LEAN=0,SLUMP=.25,EX=1.6,EZ=.3,EB=.8; // cut dead straight at full pressure; as pressure falls the inner faces relax, so walls tip inwards by up to this much
+const lerp=(a,b,t)=>a+(b-a)*t;
+const HILL=[[.2,.52],[1.05,1.6],[1.75,1.62],[3.75,.34],[4.2,.28]];
+function hillY(x){for(let i=1;i<HILL.length;i++)if(x<=HILL[i][0]){const [a,b]=[HILL[i-1],HILL[i]];return lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]))}return HILL.at(-1)[1]}
+slab('Bounce bed','deck',{nu:15,ribs:6,sub:4,puff:.09,side:TEAL,col:r=>r%2?SUN:TEAL,
+  P:(u,v,top,b)=>[lerp(-3.2,.2,u),top?.45+b:.02,lerp(1.8,-1.8,v)]});
+slab('Climb and slides','deck',{nu:20,ribs:6,sub:4,rows:2,puff:.07,side:TEAL,
+  col:(r,u)=>u<.25?SUN:u<.4?CREAM:r%2?CORAL:CREAM,
+  P:(u,v,top,b)=>{const x=lerp(.22,4.2,u);return [x,top?hillY(x)+b:.02,lerp(1.8,-1.8,v)]}});
+slab('Step','flat',{nu:13,ribs:5,sub:3,puff:.06,side:CORAL,col:r=>r%2?CREAM:CORAL,
+  P:(u,v,top,b)=>[lerp(-3.02,-.08,u),top?.24+b:.02,lerp(3.09,1.86,v)]});
+slab('Back wall','',{nu:14,ribs:4,sub:3,puff:.07,under:.07,side:CORAL,col:r=>r%2?CREAM:CORAL,
+  P:(u,v,top,b)=>[lerp(-3.05,0,u),lerp(.03,1.6,v),-1.97+LEAN*v+(top?.1+b:-.1-b)]});
+slab('End wall','',{nu:14,ribs:4,sub:3,puff:.07,under:.07,side:CORAL,col:r=>r%2?CREAM:CORAL,
+  P:(u,v,top,b)=>[-3.37+LEAN*v+(top?.1+b:-.1-b),lerp(.03,1.6,v),lerp(1.65,-1.65,u)]});
+for(const [x,z] of [[-3.37,1.97],[-3.37,-1.97],[.27,-2.07],[.27,2.07]])
+  tube('Tower',[[0,.02,0],[.02,.24],[.2,.29],[.38,.29],[.56,.29],[.74,.29],[.92,.29],[1.1,.29],[1.28,.29],[1.46,.29],[1.62,.29],[1.78,.29],[1.93,.3],[2.05,.42],[2.2,.36],[2.4,.25],[2.6,.13],[2.75,0]]
+    .map((p,i)=>{const k=p[0]/1.6*LEAN,wall=!(x>0&&z>0);return i?[x+(x<0?k:0),p[0],z-(wall?Math.sign(z)*k:0),p[1]]:[x,.02,z,0]}),12,[1,0,0],k=>k>.68?CORAL:k>.6?SUN:TEAL);
+for(const [z,r] of [[1.72,.17],[-1.72,.17],[0,.12]]){
+  const p=[];
+  if(z)for(let i=0;i<4;i++)p.push([lerp(.4,.95,i/3),hillY(1.1)+r*.75,z,i?r:0]); // top rail runs back to the tower and is sewn to it
+  for(let i=0;i<=17;i++){const x=lerp(1.1,4.15,i/17);p.push([x,hillY(x)+r*.75,z,r*((i<2&&!z)||i>15?.85:1)])}
+  tube(z?'Slide side':'Lane divider',p,8,[0,1,0],()=>z?TEAL:SUN)}
+// Blower tube: leaves the back of the slide low down and clamps onto the blower outlet. It has its own air space.
+const TX=1.5,TY=.27,TR=.19,OUT=-3.34;
+{const p=[[TX,TY,-1.56,0]];for(let i=0;i<=14;i++)p.push([TX,TY,lerp(-1.6,-3.42,i/14),TR]);p.push([TX,TY,-3.46,0]);tube('Blower tube',p,10,[0,1,0],()=>SUN)}
+// Sew neighbouring chambers together wherever they touch.
+const sewn=[];
+{const t=chambers.at(-1),h=chambers[1];for(let i=t.start;i<t.end;i++)if(pos[i][2]>-1.7){
+  const d=[];for(let j=h.start;j<h.end;j++)if(pos[j][2]<-1.75)d.push([dist(i,j),j]);d.sort((a,b)=>a[0]-b[0]);sewn.push([i,d[0][1]])}}
+for(let A=0;A<chambers.length;A++)for(let B=0;B<chambers.length;B++){if(A===B)continue;
+  const a=chambers[A],b=chambers[B];if(b.end-b.start<a.end-a.start)continue;
+  for(let i=a.start;i<a.end;i++){let best=-1,d=.17;for(let j=b.start;j<b.end;j++){const e=dist(i,j);if(e<d){d=e;best=j}}if(best>=0)sewn.push([i,best])}}
+for(const [a,b] of sewn)edge(a,b,1); // stitches hold, they cannot push
+
+const FULL_K=1.07,FLAT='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'; // FLAT: the folded heap, recorded from a real deflation
+/* ---------- 3. Solver. Only gravity, air pressure, inextensible fabric and contact act here. ---------- */
+const N=pos.length,E=edges.length,P=new Float32Array(N*3),Q=new Float32Array(N*3),R0=new Float32Array(pos.flat()),G=new Float32Array(N*3),W=new Float32Array(N);
+const AMB=101325,PMAX=3700,SKIN=.65,DT=1/60,FLOOR=.012; // Pa, Pa, kg/m2 (heavy PVC)
+const NT=chambers.at(-1).start; // first point of the tube
+const T3=new Uint32Array(chambers.flatMap(c=>[...c.t]).map(i=>i*3));
+let skinMass=0,SUB=10,H=DT/SUB;
+// Taut skin is solved with extra inertia. Every force shares it, so balance points stay true and the fabric can hold 3.7 kPa without stretching.
+let inertia=1,lively=1;
+{const m=new Float32Array(N),V=i=>new THREE.Vector3(...pos[i]);
+ for(let i=0;i<T3.length;i+=3){const [a,b,c]=[T3[i]/3,T3[i+1]/3,T3[i+2]/3],A=V(b).sub(V(a)).cross(V(c).sub(V(a))).length()/2*SKIN/3;m[a]+=A;m[b]+=A;m[c]+=A}
+ for(let i=0;i<N;i++){m[i]=Math.max(m[i],.008);skinMass+=m[i];W[i]=1/m[i]}}
+const slumped=i=>{const [x,y,z]=pos[i],n=chambers[homeOf[i]].name,k=y/1.6*SLUMP;
+  return n==='Back wall'?[x,y,z+k]:n==='End wall'?[x+k*(1+EB*Math.cos(z/1.65*Math.PI/2)),y,z]:n==='Tower'&&!(x>0&&z>0)?[x<0?x+k*EX:x,y,z-Math.sign(z)*k*(x<0?EZ:1)]:pos[i]};
+// The taut bed bulges against the tower feet and tips them, so the pattern is trimmed the other way (metres at the tip) and they finish upright.
+const TRIM={'Tower-+':[.17,.18],'Tower--':[-.16,-.09],'Tower+-':[-.03,-.1],'Tower++':[.11,.33],'Back wall':[0,-.04],'End wall':[.06,0]};
+const trimKey=i=>{const c=chambers[homeOf[i]];if(c.name!=='Tower')return c.name;const x=pos[c.start][0],z=pos[c.start][2];return 'Tower'+(x<0?'-':'+')+(z<0?'-':'+')};
+const trimmed=i=>{const t=TRIM[trimKey(i)],[x,y,z]=pos[i];if(!t)return pos[i];const k=y/(/wall/.test(chambers[homeOf[i]].name)?1.6:2.75);return [x+t[0]*k,y,z+t[1]*k]};
+const eFull=new Float32Array(E),eSlack=new Float32Array(E);let slackIdx=[],cutAt=-1;
+// The walls start to tip while there is still pressure to hold their shape: upright above 3 kPa, fully relaxed by 1.2 kPa.
+let cut=0;function recut(){cut+=(Math.max(0,Math.min(1,(gauge-1200)/1800))-cut)*.06;if(Math.abs(cutAt-cut)<.004)return;cutAt=cut;for(const k of slackIdx)er[k]=eSlack[k]+(eFull[k]-eSlack[k])*cut}
+const ea=new Uint32Array(E),eb=new Uint32Array(E),er=new Float32Array(E),es=new Uint8Array(E),wa=new Float32Array(E),wb=new Float32Array(E);
+{const o=edges.map((_,i)=>i);let s=7;for(let i=E-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[o[i],o[j]]=[o[j],o[i]]} // shuffled so no direction is favoured
+ o.forEach((k,i)=>{const [a,b,l,t]=edges[k];ea[i]=a*3;eb[i]=b*3;er[i]=l;{const u=trimmed(a),v=trimmed(b);eFull[i]=l*Math.hypot(u[0]-v[0],u[1]-v[1],u[2]-v[2])/Math.max(1e-6,dist(a,b));const p=slumped(a),q=slumped(b);eSlack[i]=l*Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])/Math.max(1e-6,dist(a,b));if(Math.abs(eSlack[i]-eFull[i])>1e-5||Math.abs(eFull[i]-l)>1e-5)slackIdx.push(i)}es[i]=t;const w=W[a]+W[b];wa[i]=W[a]/w;wb[i]=W[b]/w})}
+// Bending: the two corners either side of every fabric edge may only close so far, so a fold needs several panels to turn round.
+// Strength is set against the skin's own weight: it droops under gravity, but fights back hard as a fold gets tight.
+const HD=11,HT=3,DRAG=.8,SET=.05;let taut=0;
+const GRIP=.35;
+const FOLD=.92,SOFT=10,TIGHT=250,CRUSH=.03;
+const bends=[];{const m=new Map();for(let i=0;i<T3.length;i+=3)for(let j=0;j<3;j++){const a=T3[i+j],b=T3[i+(j+1)%3],o=T3[i+(j+2)%3],k=a<b?a*1e5+b:b*1e5+a;
+  if(m.has(k)){const p=m.get(k),d=dist(p/3,o/3);if(p!==o&&d>.02)bends.push([p,o,d])}else m.set(k,o)}}
+const NB=bends.length,ba=new Uint32Array(bends.map(b=>b[0])),bb=new Uint32Array(bends.map(b=>b[1])),br=new Float32Array(bends.map(b=>b[2]*FOLD)),bw=new Float32Array(bends.map(b=>W[b[0]/3]/(W[b[0]/3]+W[b[1]/3])));
+const bk=Float32Array.from(ba,a=>a>=NT*3?.12:1); // the blower tube is thin, floppy nylon
+function bend(){const g0=9.81*H*H;for(let k=0;k<NB;k++){const a=ba[k],g=g0*bk[k]*INV[a/3],b=bb[k],x=P[b]-P[a],y=P[b+1]-P[a+1],z=P[b+2]-P[a+2],q=x*x+y*y+z*z,r=br[k];if(q>=r*r)continue;
+  const l=Math.sqrt(q)+1e-5,t=1-l/r,s=-Math.min((r-l)*.5,g*(SOFT*t+TIGHT*t*t*t))/l,u=s*bw[k],w=s-u;P[a]+=x*u;P[a+1]+=y*u;P[a+2]+=z*u;P[b]-=x*w;P[b+1]-=y*w;P[b+2]-=z*w}}
+// Bed and slide carry the big loads, so they get the most added inertia, and the walls keep it too for a firm rebound. Towers and slide rails stay light enough to sway.
+const INV=new Float32Array(N).fill(1),TALLC=chambers.map(c=>/Tower|Slide|Lane/.test(c.name));
+function weigh(){chambers.forEach((c,i)=>INV.fill(1/(TALLC[i]?lively:inertia),c.start,c.end))}
+const pegs=[];for(let i=0;i<N;i++)if(R0[i*3+1]<.035)pegs.push(i*3); // ground stakes: stop the base sliding or lifting off; they can never push up
+// Staked round the edge every metre or so; in between, the base only grips the grass.
+const STAKES=[[-3.2,1.8],[-3.2,0],[-3.2,-1.8],[-1.5,-1.8],[.22,-1.8],[.22,1.8],[2.2,-1.8],[2.2,1.8],[4.2,-1.8],[4.2,0],[4.2,1.8],[-1.5,3.09],[-3,3.09],[-.1,3.09]];
+const hold=Float32Array.from(pegs,i=>STAKES.some(([x,z])=>Math.hypot(R0[i]-x,R0[i+2]-z)<.32)?.3:.02);
+// Fabric that can come to rest on top of the bed or slide.
+const loose=[];chambers.forEach(c=>{if(/wall|Tower/.test(c.name))for(let i=c.start;i<c.end;i++)loose.push(i*3)});
+const VFULL=chambers.slice(0,-1).reduce((s,c)=>s+c.rest,0)*FULL_K,VTUBE=chambers.at(-1).rest,TS=T3.length-chambers.at(-1).t.length;
+const clamp=[];for(let i=NT;i<N;i++)if(R0[i*3+2]<-3.27)clamp.push(i*3); // tube end strapped to the blower
+let beat=0,spun=0;
+let gas=0,vol=0,gauge=0,gasT=0,volT=0,gaugeT=0,flow=0,steady=0,level=0,rescues=0; // gas = air inside, measured in m3 at outside pressure
+function volume(){ // enclosed volume and its gradient, all chambers sharing one air supply
+  G.fill(0);let v=0,c0=0;const t=T3,n=t.length;
+  for(let i=0;i<n;i+=3){const a=t[i],b=t[i+1],d=t[i+2];if(i===TS)c0=v;
+    const ax=P[a],ay=P[a+1],az=P[a+2],bx=P[b],by=P[b+1],bz=P[b+2],cx=P[d],cy=P[d+1],cz=P[d+2];
+    const ux=by*cz-bz*cy,uy=bz*cx-bx*cz,uz=bx*cy-by*cx;v+=ax*ux+ay*uy+az*uz;
+    G[a]+=ux;G[a+1]+=uy;G[a+2]+=uz;G[b]+=cy*az-cz*ay;G[b+1]+=cz*ax-cx*az;G[b+2]+=cx*ay-cy*ax;
+    G[d]+=ay*bz-az*by;G[d+1]+=az*bx-ax*bz;G[d+2]+=ax*by-ay*bx}
+  volT=Math.max(.003,(v-c0)/6);return c0/6}
+function press(){
+  vol=Math.max(.02,volume());gauge=AMB*(gas/vol-1);
+  if(gauge>5500){gas=vol*(1+5500/AMB);gauge=5500}
+  gaugeT=AMB*(gasT/volT-1);if(gaugeT>6000){gaugeT=6000;gasT=volT*(1+6000/AMB)}
+  const hum=Math.sin(beat)*spun; // the fan's faint pulse: strongest in the tube, barely there in the castle
+  blowUp(0,NT,gauge*(1+.004*hum),gas,vol);blowUp(NT,N,gaugeT*(1+.05*hum),gasT,volT)}
+function blowUp(from,to,p,g,v){
+  let m=0;for(let k=from,i=from*3;k<to;k++,i+=3)m+=W[k]*INV[k]*(G[i]*G[i]+G[i+1]*G[i+1]+G[i+2]*G[i+2]);m/=36;
+  // force = pressure x area on every node, solved implicitly so stiff air stays stable
+  const hh=H*H,s=p*hh/(1+AMB*g/(v*v)*hh*m)/6;
+  for(let k=from,i=from*3;k<to;k++,i+=3){const w=W[k]*INV[k]*s;P[i]+=G[i]*w;P[i+1]+=G[i+1]*w;P[i+2]+=G[i+2]*w}}
+let venting=0;
+function airflow(){
+  venting*=.9;
+  steady+=(gauge-steady)*.04;
+  if(gauge<0&&level<=100)gas+=Math.min(vol-gas,.4*DT); // an open tube lets air back in rather than sucking flat
+  const want=level<=100?VFULL*level/100:Infinity,pWant=level>100?(level-100)/50*PMAX:0;
+  // The tube must be full and slightly above the castle's pressure before any air can pass through it.
+  const pt=Math.max(0,steady)+(level>0?20+Math.min(400,2000*flow*flow):0),pull=level>0?1:.45;
+  const needT=volT*(1+pt*pull/AMB)-gasT;
+  if(level>100?steady<pWant:gas<want){ // blower: slows as it pushes against pressure
+    let air=FLOW*DT*Math.max(0,1-steady/6000)*(level>100?Math.min(1,.04+(pWant-steady)/900):1);
+    const t=Math.max(-.002,Math.min(air,volT<VTUBE*.86?(gaugeT<3500?air:0):needT*.35));gasT+=t;air-=Math.max(0,t); // tube first
+    flow+=(air/DT-flow)*.05;gas+=air;if(level<=100)gas=Math.min(gas,want)}
+  else{flow*=.95;
+    if(level>0)gasT+=Math.max(-.002,Math.min(.002,needT*.2));
+    else if(gaugeT>pt*pull)gasT=Math.max(VTUBE*.35,gasT-Math.min(.0015,.03*Math.sqrt(2*(gaugeT-pt*pull)/1.2)*DT)); // tube goes limp once nothing is blowing through it
+    if(gauge>0){ // blower off: the skin's own weight pushes the air back out through the tube
+      const out=Math.min(.4,VENT*Math.sqrt(2*gauge/1.2))*DT;if(gas>TRAPPED*1.03)venting=Math.max(venting,out/DT*Math.min(1,(gas-TRAPPED)/3));gas=level>100?gas-Math.min(out,(steady-pWant)/AMB*vol*.2):Math.max(gas-out*Math.min(1,.02+Math.max(0,gas-TRAPPED)/3),Math.max(want,TRAPPED))}}}
+const VENT=.07,TRAPPED=VFULL*.22; // air caught in the folds, as there is until you walk it out
+let FLOW=.25; // m2 of open tube, and m3/s: about what a 1.5 hp castle blower moves
+let held=null;
+function drape(){ // walls and towers lie on top of the bed and slide, and press down on them
+  for(const i of loose){const x=P[i],z=P[i+2];if(z>1.62||z<-1.62||x<-3.02||x>4)continue;
+    const d=decks[x<.21?0:1],u=(d===decks[0]?(x+3.2)/3.4:(x-.22)/3.98)*d.nu,v=(1.8-z)/3.6*d.nv;
+    const a=Math.max(0,Math.min(d.nu-1,u|0)),b=Math.min(d.nv-1,v|0),fu=Math.max(0,Math.min(1,u-a)),fv=v-b;
+    const n0=d.T[a][b]*3+1,n1=d.T[a+1][b]*3+1,n2=d.T[a][b+1]*3+1,n3=d.T[a+1][b+1]*3+1;
+    const w0=(1-fu)*(1-fv),w1=fu*(1-fv),w2=(1-fu)*fv,w3=fu*fv,y=P[n0]*w0+P[n1]*w1+P[n2]*w2+P[n3]*w3+.015,g=y-P[i+1];
+    if(g>0&&g<.3){const k=Math.min(g*.4,.003);P[i+1]+=k;Q[i+1]+=k; // moved apart without gaining speed
+      for(const [n,w] of [[n0,w0],[n1,w1],[n2,w2],[n3,w3]]){P[n]-=k*w;Q[n]-=k*w}
+      P[i]+=(Q[i]-P[i])*.2;P[i+2]+=(Q[i+2]-P[i+2])*.2}}}
+// Skin on skin: slack fabric piles up in layers. Nearby points are listed once a step, then kept GAP apart.
+const GAP=.1,CELL=.15,GX=88,GY=22,GZ=60,head=new Int32Array(GX*GY*GZ),nextIn=new Int32Array(N),cellOf=new Int32Array(N),near1=new Uint32Array(60000),inner=new Uint8Array(30000),SD=Uint8Array.from({length:N},(_,i)=>sideOf[i]||0),HM=Uint8Array.from(homeOf);let nn=0;
+const STEN=[];for(let y=-1;y<2;y++)for(let z=-1;z<2;z++)for(let x=-1;x<2;x++){const k=x+GX*(z+GZ*y);if(k>0)STEN.push(k)}
+function neighbours(){
+  nn=0;if(gauge>900)return;head.fill(-1);
+  for(let i=0,k=0;k<N;k++,i+=3){const x=(P[i]+6.4)/CELL|0,y=(P[i+1]+.16)/CELL|0,z=(P[i+2]+4.5)/CELL|0;
+    if(x<1||y<1||z<1||x>GX-2||y>GY-2||z>GZ-2){cellOf[k]=-1;continue}
+    const c=x+GX*(z+GZ*y);cellOf[k]=c;nextIn[k]=head[c];head[c]=k}
+  const test=(a,b)=>{const i=a*3,j=b*3,x=P[i]-P[j],y=P[i+1]-P[j+1],z=P[i+2]-P[j+2];if(x*x+y*y+z*z>.0225||nn>59990)return;
+    const u=R0[i]-R0[j],v=R0[i+1]-R0[j+1],w=R0[i+2]-R0[j+2];const inside=HM[a]===HM[b]&&(SD[a]===3||SD[a]+SD[b]===3&&SD[a]>0&&SD[b]>0);if(u*u+v*v+w*w>(inside?.02:.05)){inner[nn>>1]=inside;near1[nn++]=i;near1[nn++]=j}}; // skip points that are neighbours in the pattern
+  for(let k=0;k<N;k++){const c=cellOf[k];if(c<0)continue;
+    for(let b=nextIn[k];b>=0;b=nextIn[b])test(k,b);
+    for(const o of STEN)for(let b=head[c+o];b>=0;b=nextIn[b])test(k,b)}}
+// Heavy skin and the air inside soak up shivers between neighbouring points, but not the movement of the whole castle.
+function settle(){for(let k=0;k<E;k++){const a=ea[k],b=eb[k];for(let j=0;j<3;j++){const d=(P[b+j]-Q[b+j]-P[a+j]+Q[a+j])*(.08+(SET-.08)*taut);Q[a+j]-=d;Q[b+j]+=d}}}
+function layers(){for(let k=0;k<nn;k+=2){const a=near1[k],b=near1[k+1],x=P[a]-P[b],y=P[a+1]-P[b+1],z=P[a+2]-P[b+2],q=x*x+y*y+z*z;
+  if(inner[k>>1]){ // two sides of one chamber: keep the inside on the inside, even if they have been squashed past each other
+    if(G[a]*G[b]+G[a+1]*G[b+1]+G[a+2]*G[b+2]>0)continue;
+    let X=G[a]-G[b],Y=G[a+1]-G[b+1],Z=G[a+2]-G[b+2];const L=Math.sqrt(X*X+Y*Y+Z*Z);if(L<1e-7)continue;
+    const d=Math.min(.004,(.045-(x*X+y*Y+z*Z)/L)*.3)/L;if(d<=0)continue;X*=d;Y*=d;Z*=d;
+    P[a]+=X;P[a+1]+=Y;P[a+2]+=Z;P[b]-=X;P[b+1]-=Y;P[b+2]-=Z;Q[a]+=X;Q[a+1]+=Y;Q[a+2]+=Z;Q[b]-=X;Q[b+1]-=Y;Q[b+2]-=Z;continue}
+  if(q>=GAP*GAP)continue;
+  const l=Math.sqrt(q)+1e-6,d=Math.min(.004,(GAP-l)*.25)/l;P[a]+=x*d;P[a+1]+=y*d;P[a+2]+=z*d;P[b]-=x*d;P[b+1]-=y*d;P[b+2]-=z*d;
+  for(let j=0;j<3;j++){const m=((P[a+j]-Q[a+j])-(P[b+j]-Q[b+j]))*.15;Q[a+j]+=m;Q[b+j]-=m}}} // layers rub, so piles settle
+const pr=new Uint32Array(pairs.flatMap(([a,b])=>[a*3,b*3])),pf=pairs.map(p=>!!p[2]);
+/* ---------- 4. Bodies ---------- */
+// Every player is a 67 kg body made of 20 soft-edged parts. Weight is carried by whichever parts touch, so the same
+// weight on two feet digs in, and spread along a back it barely dents.
+const BODY=67,RAD=.3,TALL=1.7,LIFT=.12;
+const keys=new Set(),stick={x:0,y:0};let yaw=0,pitch=-.03;
+const JOINTS=['head','neck','chest','pelvis','shoulder','elbow','hand','hip','knee','ankle','toe'],MIDDLE=4;
+// Joint positions for a 1.72 m person, right side: [right, up from the surface, forward]. The left side mirrors it.
+const POSES={
+  stand:{head:[0,1.6,.03],neck:[0,1.42,0],chest:[0,1.2,-.01],pelvis:[0,.93,0],shoulder:[.19,1.37,0],elbow:[.25,1.09,-.03],hand:[.25,.85,.08],hip:[.09,.89,0],knee:[.11,.49,.03],ankle:[.12,.075,-.03],toe:[.14,.045,.12]},
+  kneel:{head:[0,1.15,.04],neck:[0,.97,.01],chest:[0,.76,0],pelvis:[0,.5,-.02],shoulder:[.19,.92,0],elbow:[.25,.65,.02],hand:[.16,.5,.2],hip:[.09,.47,-.02],knee:[.13,.065,.08],ankle:[.13,.055,-.33],toe:[.13,.045,-.46]},
+  cross:{head:[0,.79,.04],neck:[0,.62,.01],chest:[0,.41,0],pelvis:[0,.13,-.02],shoulder:[.19,.57,0],elbow:[.27,.33,.08],hand:[.28,.19,.3],hip:[.09,.1,.02],knee:[.36,.13,.29],ankle:[-.06,.06,.36],toe:[-.19,.05,.3]},
+  vee:{head:[0,.8,-.2],neck:[0,.63,-.21],chest:[0,.42,-.15],pelvis:[0,.13,-.06],shoulder:[.19,.58,-.2],elbow:[.27,.32,-.29],hand:[.29,.045,-.33],hip:[.09,.1,-.01],knee:[.21,.45,.2],ankle:[.3,.065,.36],toe:[.35,.045,.49]},
+  wall:{head:[0,.84,-.02],neck:[0,.67,-.05],chest:[0,.45,-.03],pelvis:[0,.13,0],shoulder:[.19,.62,-.03],elbow:[.27,.36,.04],hand:[.15,.2,.25],hip:[.09,.1,.04],knee:[.11,.08,.46],ankle:[.13,.06,.87],toe:[.17,.18,.91]},
+  laid:{head:[0,.11,-.74],neck:[0,.11,-.56],chest:[0,.14,-.35],pelvis:[0,.13,-.02],shoulder:[.19,.1,-.49],elbow:[.33,.055,-.24],hand:[.37,.05,.02],hip:[.09,.1,.03],knee:[.13,.08,.45],ankle:[.17,.055,.86],toe:[.23,.16,.92]},
+  prone:{head:[0,.27,.66],neck:[0,.2,.49],chest:[0,.14,.27],pelvis:[0,.13,-.06],shoulder:[.18,.14,.43],elbow:[.27,.05,.52],hand:[.12,.05,.73],hip:[.09,.1,-.1],knee:[.12,.065,-.52],ankle:[.14,.07,-.92],toe:[.15,.045,-1.05]}};
+const STANCES=[['stand','Stand'],['kneel','Kneel'],['cross','Sit cross-legged'],['vee','Sit, knees up'],['wall','Sit against wall'],['laid','Lie on back'],['prone','Lie on front']];
+const JN=JOINTS.length*2-MIDDLE,jr=n=>JOINTS.indexOf(n),jl=n=>jr(n)<MIDDLE?jr(n):jr(n)+JOINTS.length-MIDDLE; // joints: 4 middle, 7 right, 7 left
+for(const k in POSES){const o=new Float32Array(JN*3);for(const n of JOINTS){const [x,y,z]=POSES[k][n];o.set([x,y,z],jr(n)*3);o.set(jr(n)<MIDDLE?[x,y,z]:[-x,y,z+(k==='cross'&&n==='ankle'?-.1:0)],jl(n)*3)}POSES[k]=o}
+// What presses on the skin: [joint, next joint, how far along, radius, kg]
+const PARTS=[];for(const [a,b,t,r,m,both] of [['head','head',0,.1,5],['chest','pelvis',.05,.14,13],['chest','pelvis',.55,.13,8],['pelvis','pelvis',0,.13,12],
+  ['hip','knee',.12,.1,3.5,1],['hip','knee',.6,.08,3.5,1],['knee','knee',0,.06,1.2,1],['knee','ankle',.55,.055,1.8,1],['ankle','ankle',0,.055,.8,1],['toe','toe',0,.045,.5,1],['elbow','elbow',0,.045,1.4,1],['hand','hand',0,.045,1,1]]){
+  PARTS.push({a:jr(a)*3,b:jr(b)*3,t,r,m,foot:a==='ankle'||a==='toe'});if(both)PARTS.push({a:jl(a)*3,b:jl(b)*3,t,r,m,foot:a==='ankle'||a==='toe'})}
+{const M=PARTS.reduce((s,p)=>s+p.m,0);for(const p of PARTS)p.m*=BODY/M}
+const smooth=t=>t*t*(3-2*t);
+function newBody(x,z){return {x,y:0,z,vx:0,vy:0,vz:0,tx:0,tz:0,l:0,ground:true,soft:0,nx:0,ny:1,nz:0,px:0,pz:0,touch:0,stance:'stand',was:POSES.stand,L:POSES.stand.slice(),blend:1,face:0,walk:0,sf:0,sr:0,
+  ys:new Float32Array(PARTS.length),vs:new Float32Array(PARTS.length),near:PARTS.map(()=>[]),trail:Array.from({length:64},()=>[0,0,0,0,0]),air:0,seat:null,hx:0,hy:0,hz:0}}
+const me=newBody(-1.2,6.2),bodies=[me];
+const partL=(b,p,j)=>{const u=b.L[p.a+j];return u+(b.L[p.b+j]-u)*p.t};
+function setStance(b,s){
+  if(!POSES[s]||b.stance===s&&s!=='wall')return true;let seat=null;
+  if(s==='wall'){seat=findWall(b);if(!seat)return false}
+  const low=b.stance!=='stand';b.was=b.L.slice();b.blend=0;b.seat=seat;
+  if(!low&&s!=='stand'){b.face=b===me?yaw:b.face;PARTS.forEach((p,i)=>{b.ys[i]=b.y+partL(b,p,1);b.vs[i]=b.vy});b.sf=b.sr=0}
+  if(seat)b.face=seat.face;b.stance=s;return true}
+// Pose now: blends between stances over about half a second, and swings the legs while walking.
+function pose(b){
+  b.blend=Math.min(1,b.blend+DT/.55);const t=smooth(b.blend),to=POSES[b.stance],L=b.L;for(let i=0;i<L.length;i++)L[i]=b.was[i]+(to[i]-b.was[i])*t;
+  if(b.stance==='stand'){const v=Math.hypot(b.vx,b.vz),k=Math.min(1,v/1.2)*(b.touch||b.ground?1:.35);b.walk+=v*DT*4.6;
+    for(const [s,j] of [[0,jr],[Math.PI,jl]]){const f=Math.sin(b.walk+s)*.24*k,up=Math.max(0,Math.cos(b.walk+s))*.1*k;
+      for(const [n,w,h] of [['knee',.55,.5],['ankle',1,1],['toe',1,1]]){L[j(n)*3+2]+=f*w;L[j(n)*3+1]+=up*h}L[j('hand')*3+2]-=f*.7;L[j('elbow')*3+2]-=f*.35}}}
+function intent(){
+  let sx=stick.x+(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'));
+  let f=stick.y+(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'));
+  const l=Math.hypot(sx,f);if(l>1){sx/=l;f/=l}
+  me.l=Math.min(1,l);me.tx=Math.cos(yaw)*sx-Math.sin(yaw)*f;me.tz=-Math.sin(yaw)*sx-Math.cos(yaw)*f;
+  if(me.stance==='stand')me.face=yaw;else if(l>.05&&!me.seat){let d=(yaw-me.face)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;me.face+=d*.03}}
+const CRAWL={kneel:.7,cross:.3,vee:.35,wall:0,laid:.2,prone:.6};
+function drive(b){
+  const stand=b.stance==='stand',slope=b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=stand?3.2:CRAWL[b.stance],tx=b.tx*sp,tz=b.tz*sp;
+  if(b.seat){const k=v=>Math.max(-3.5,Math.min(3.5,v));b.vx+=k((b.seat.x-b.x)*30-b.vx*7)*DT;b.vz+=k((b.seat.z-b.z)*30-b.vz*7)*DT}
+  else if(stand){
+    const blocked=b.touch&&b.px*tx+b.pz*tz<-.05*b.l; // leaning on a wall: a person can only shove so hard
+    const acc=(b.l<.05&&slope?.6:blocked?6:on?16:5)*DT,dx=tx-b.vx,dz=tz-b.vz,m=Math.hypot(dx,dz);
+    if(m>acc){b.vx+=dx/m*acc;b.vz+=dz/m*acc}else{b.vx=tx;b.vz=tz}}
+  else if(b.l>.05&&on){const dx=tx-b.vx,dz=tz-b.vz,m=Math.hypot(dx,dz)||1,a=Math.min(m,5*DT);b.vx+=dx/m*a;b.vz+=dz/m*a}
+  if(!stand&&b.ground){const v=Math.hypot(b.vx,b.vz),k=v>0?Math.max(0,1-(b.l>.05?0:5*DT)/v):0;b.vx*=k;b.vz*=k}
+  b.x=Math.max(-40,Math.min(40,b.x));b.z=Math.max(-40,Math.min(40,b.z))}
+function leap(b){if(b.ground||b.soft>.3){b.vy=b.ground?2.9:Math.min(3.9,Math.max(b.vy,0)+2.5);b.ground=false;b.soft=0;return true}}
+function jump(){if(me.stance!=='stand')stand('stand');else if(leap(me)){net.hops++;if(net.role)sendMove(performance.now())}}
+
+// --- Contact between a body part and the actual cloth triangles, so small things like heels and elbows leave their own dents.
+const TN=T3.length/3,TR3=new Float32Array(TN);for(let i=0;i<TN;i++){const c=[0,1,2].map(j=>R0[T3[i*3]+j]/3+R0[T3[i*3+1]+j]/3+R0[T3[i*3+2]+j]/3);TR3[i]=Math.max(...[0,1,2].map(k=>Math.hypot(...[0,1,2].map(j=>R0[T3[i*3+k]+j]-c[j]))))}
+const mass=i=>1/(W[i/3]*INV[i/3]);
+function gather(b){ // once per step: which triangles could each part reach?
+  const c=Math.cos(b.face),s=Math.sin(b.face),stand=b.stance==='stand',cx=new Float32Array(PARTS.length*3);
+  PARTS.forEach((p,i)=>{b.near[i].length=0;const r=partL(b,p,0),f=partL(b,p,2);cx[i*3]=b.x+c*r-s*f;cx[i*3+1]=stand?b.y+partL(b,p,1):b.ys[i];cx[i*3+2]=b.z-s*r-c*f});
+  if(Math.abs(b.x)>7||Math.abs(b.z)>7)return;
+  for(let t=0;t<TN;t++){const i=T3[t*3],j=T3[t*3+1],k=T3[t*3+2],x=(P[i]+P[j]+P[k])/3,z=(P[i+2]+P[j+2]+P[k+2])/3,dx=x-b.x,dz=z-b.z;if(dx*dx+dz*dz>2.4)continue;
+    const y=(P[i+1]+P[j+1]+P[k+1])/3;
+    for(let q=0;q<PARTS.length;q++){if(stand&&!PARTS[q].foot)continue;const ex=x-cx[q*3],ey=y-cx[q*3+1],ez=z-cx[q*3+2],R=PARTS[q].r+TR3[t]+.07;if(ex*ex+ey*ey+ez*ez<R*R)b.near[q].push(t*3)}}}
+const hit=[0,0,0];
+function pressPart(x,y,z,r,list){ // pushes the cloth out of one part; returns how hard the cloth pushes back (kg m/s)
+  hit[0]=hit[1]=hit[2]=0;let n=0;
+  for(const t of list){const A=T3[t],B=T3[t+1],C=T3[t+2];
+    const ax=P[A],ay=P[A+1],az=P[A+2],abx=P[B]-ax,aby=P[B+1]-ay,abz=P[B+2]-az,acx=P[C]-ax,acy=P[C+1]-ay,acz=P[C+2]-az,apx=x-ax,apy=y-ay,apz=z-az;
+    let nx=aby*acz-abz*acy,ny=abz*acx-abx*acz,nz=abx*acy-aby*acx;const nl=Math.sqrt(nx*nx+ny*ny+nz*nz);if(nl<1e-7)continue;nx/=nl;ny/=nl;nz/=nl;
+    const h=apx*nx+apy*ny+apz*nz;if(h>r||h<-r*.55)continue; // out of reach, or this is the far side of the panel
+    // closest point on the triangle
+    const d1=abx*apx+aby*apy+abz*apz,d2=acx*apx+acy*apy+acz*apz,aa=abx*abx+aby*aby+abz*abz,cc=acx*acx+acy*acy+acz*acz,ac=abx*acx+aby*acy+abz*acz,den=aa*cc-ac*ac;
+    let v=(cc*d1-ac*d2)/den,w=(aa*d2-ac*d1)/den;
+    if(v<0||w<0||v+w>1){let best=1e9,bv=0,bw=0;const tryIt=(p,q)=>{const ex=apx-abx*p-acx*q,ey=apy-aby*p-acy*q,ez=apz-abz*p-acz*q,e=ex*ex+ey*ey+ez*ez;if(e<best){best=e;bv=p;bw=q}};
+      tryIt(Math.max(0,Math.min(1,d1/aa)),0);tryIt(0,Math.max(0,Math.min(1,d2/cc)));const bb=aa+cc-2*ac,k=Math.max(0,Math.min(1,(d2-d1+aa-ac)/bb));tryIt(1-k,k);v=bv;w=bw}
+    const u=1-v-w;let dx=apx-abx*v-acx*w,dy=apy-aby*v-acy*w,dz=apz-abz*v-acz*w,l=Math.sqrt(dx*dx+dy*dy+dz*dz),push;
+    if(l>=r)continue;
+    if(h<0||l<1e-6){push=r+l;dx=nx;dy=ny;dz=nz}else{push=r-l;dx/=l;dy/=l;dz/=l}
+    push=Math.min(push,.02)/(u*u+v*v+w*w);
+    const a=push*u,b=push*v,c=push*w;P[A]-=dx*a;P[A+1]-=dy*a;P[A+2]-=dz*a;P[B]-=dx*b;P[B+1]-=dy*b;P[B+2]-=dz*b;P[C]-=dx*c;P[C+1]-=dy*c;P[C+2]-=dz*c;
+    const J=(a*mass(A)+b*mass(B)+c*mass(C))/H;hit[0]+=dx*J;hit[1]+=dy*J;hit[2]+=dz*J;n++}
+  return n}
+const FRICTION=.3; // clothes on vinyl
+function moveBody(b){b.x+=b.vx*H;b.z+=b.vz*H;
+  if(b.stance==='stand'){b.vy-=9.81*H;b.y+=b.vy*H}
+  else for(let i=0;i<PARTS.length;i++){b.vs[i]-=9.81*H;b.ys[i]+=b.vs[i]*H}}
+function touchBody(b,grip){
+  const c=Math.cos(b.face),s=Math.sin(b.face),stand=b.stance==='stand';let touch=0;
+  const give=(jx,jy,jz)=>{b.vx+=jx/BODY;b.vz+=jz/BODY;b.hx+=jx/BODY;b.hy+=jy/BODY;b.hz+=jz/BODY};
+  if(stand){
+    // legs and torso as one upright shape: catches walls, slopes and deep landings
+    const R=RAD*(.35+.65*smooth(b.blend)),base=b.y+LIFT+R,top=b.y+TALL-R,near2=R*R,lo=b.y+LIFT-.03,hi=b.y+TALL;
+    for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z,h=x*x+z*z;
+      if(h<near2&&P[i+1]>lo&&P[i+1]<hi){const cy=Math.max(base,Math.min(top,P[i+1])),y=P[i+1]-cy,l=Math.sqrt(h+y*y)+1e-6;
+        if(l<R){const k=(R-l)/l;P[i]+=x*k;P[i+1]+=y*k;P[i+2]+=z*k;const m=k*mass(i)/H;b.vy-=y*m/BODY;give(-x*m,-y*m,-z*m);touch++}}}
+    for(let q=0;q<PARTS.length;q++){if(!b.near[q].length)continue;const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
+      const n=pressPart(b.x+c*r-s*f,b.y+partL(b,p,1),b.z-s*r-c*f,p.r,b.near[q]);if(n){b.vy+=hit[1]/BODY;give(...hit);touch+=n}}
+    if(touch)b.vy*=grip; // energy lost into the air and fabric
+    if(b.y<=0){b.y=0;b.vy=Math.max(0,b.vy);b.ground=true}
+  }else{
+    let load=0,down=0;
+    for(let q=0;q<PARTS.length;q++){const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
+      if(b.near[q].length){const n=pressPart(b.x+c*r-s*f,b.ys[q],b.z-s*r-c*f,p.r,b.near[q]);
+        if(n){const own=1/(p.m+3);b.vs[q]=(b.vs[q]+hit[1]*own)*grip;const all=hit[1]*3*own/BODY;for(let i=0;i<PARTS.length;i++)b.vs[i]+=all;give(...hit);load+=Math.max(0,hit[1]);touch+=n}}
+      if(b.ys[q]<p.r){b.ys[q]=p.r;if(b.vs[q]<0)b.vs[q]=0;down++}}
+    // friction, then hold the pose: the low parts may tilt to follow the surface, limbs may sag a little
+    const v=Math.hypot(b.vx,b.vz);if(v>1e-4&&load&&b.l<.05&&!b.seat){const k=Math.max(0,1-FRICTION*load/BODY/v);b.vx*=k;b.vz*=k}
+    let C=0,lm=0,sf=0,ff=0,sr=0,rr=0,mf=0,mr=0,me_=0;const e=b.err||(b.err=new Float32Array(PARTS.length));
+    for(let i=0;i<PARTS.length;i++){const p=PARTS[i];e[i]=b.ys[i]-partL(b,p,1);C+=p.m*e[i];if(partL(b,p,1)<.22){lm+=p.m;mf+=p.m*partL(b,p,2);mr+=p.m*partL(b,p,0);me_+=p.m*e[i]}}
+    C/=BODY;mf/=lm;mr/=lm;me_/=lm;
+    for(let i=0;i<PARTS.length;i++){const p=PARTS[i];if(partL(b,p,1)>=.22)continue;const f=partL(b,p,2)-mf,r=partL(b,p,0)-mr;sf+=p.m*f*(e[i]-me_);ff+=p.m*f*f;sr+=p.m*r*(e[i]-me_);rr+=p.m*r*r}
+    const cl=v=>Math.max(-.9,Math.min(.9,v));b.sf+=(cl(sf/(ff+.05))-b.sf)*.15;b.sr+=(cl(sr/(rr+.05))-b.sr)*.15;
+    let shift=0;const T=b.tgt||(b.tgt=new Float32Array(PARTS.length));
+    for(let i=0;i<PARTS.length;i++){const p=PARTS[i],ly=partL(b,p,1);T[i]=ly+C+(ly<.22?b.sf*(partL(b,p,2)-mf)+b.sr*(partL(b,p,0)-mr):0);shift+=p.m*(b.ys[i]-T[i])}
+    shift/=BODY;const flat=b.stance==='laid'||b.stance==='prone';let vm=0;for(let i=0;i<PARTS.length;i++)vm+=PARTS[i].m*b.vs[i]/BODY;
+    for(let i=0;i<PARTS.length;i++){const d=(T[i]+shift-b.ys[i])*(flat?.1:.3);b.ys[i]+=d;b.vs[i]+=d/H;b.vs[i]+=(vm-b.vs[i])*.06}
+    b.y=C+shift;b.vy=vm;b.ground=down>2}
+  {const x=b.x-TX,z=b.z-(OUT-.36),l=Math.hypot(x,z)||1;if(l<.68&&b.y<.75){b.x+=x/l*(.68-l);b.z+=z/l*(.68-l)}} // the blower is solid
+  b.count+=touch}
+function beginStep(b){pose(b);drive(b);gather(b);b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
+function endStep(b){
+  const t=b.touch=b.count,c=v=>Math.max(-1.5,Math.min(1.5,v));if(b.stance==='stand')b.ground=b.y<=.001;
+  surge(b,t?c(b.hx):0,t?c(b.hy-.1635):0,t?c(b.hz):0);b.px=b.hx;b.pz=b.hz;b.soft=t?Math.min(1,b.soft+.34):Math.max(0,b.soft-.08);
+  const len=Math.hypot(b.hx,b.hy,b.hz);if(len>1e-4){b.nx=b.hx/len;b.ny=b.hy/len;b.nz=b.hz/len}listen(b)}
+const eye=new THREE.Vector3();
+function lookFrom(b){const c=Math.cos(b.face),s=Math.sin(b.face),r=b.L[0],f=b.L[2]+(b.stance==='laid'?0:.06),k=b.stance==='stand'?1:0;return eye.set(b.x+c*r-s*f*(1-k),(k?b.y+b.L[1]:b.ys[0])-.02+(b.stance==='laid'?.09:0),b.z-s*r-c*f*(1-k))}
+
+function step(){
+  airflow();
+  {const t=Math.max(0,Math.min(1,(gauge-150)/1200));inertia+=(1+HD*t-inertia)*.04;lively+=(1+HT*t-lively)*.04;taut+=(t-taut)*.04;weigh();recut()}
+  const drag=Math.exp(-(2.2+(DRAG-2.2)*taut)*H),g=9.81*H*H,grip=Math.exp(-3.2*H);beatNo++;
+  beat+=DT*2*Math.PI*6.3;spun+=((level>0?1:0)-spun)*.02;intent();personalSpace();for(const b of bodies){if(b!==me)guide(b);beginStep(b)}neighbours();settle();
+  for(let q=0;q<SUB;q++){
+    for(let i=0;i<N*3;i+=3){const x=P[i],y=P[i+1],z=P[i+2];
+      P[i]+=(x-Q[i])*drag;P[i+1]+=(y-Q[i+1])*drag-g*INV[i/3];P[i+2]+=(z-Q[i+2])*drag;Q[i]=x;Q[i+1]=y;Q[i+2]=z}
+    for(const b of bodies)moveBody(b);
+    press();
+    for(let k=0;k<E;k++){const a=ea[k],b=eb[k],x=P[b]-P[a],y=P[b+1]-P[a+1],z=P[b+2]-P[a+2],l=Math.sqrt(x*x+y*y+z*z)+1e-9,d=l-er[k];
+      if(d<0&&es[k]===1)continue;                       // straps only pull
+      const s=(d>0||es[k]===2?d:es[k]===3?d*.02:Math.max(d*CRUSH,-g*2.5*INV[a/3]))/l,u=s*wa[k],w=s*wb[k]; // fabric does not stretch, and barely resists folding
+      P[a]+=x*u;P[a+1]+=y*u;P[a+2]+=z*u;P[b]-=x*w;P[b+1]-=y*w;P[b+2]-=z*w}
+    if(held)pull();
+    bend();
+    if(q%2){if(nn)layers();drape();
+      // The two sides of a panel or tube can press together but never swap places: 'outside' is always known from the weave.
+      for(let k=0;k<pf.length;k++){const a=pr[2*k],b=pr[2*k+1];let x=0,y=1,z=0;
+        if(!pf[k]){x=G[a]-G[b];y=G[a+1]-G[b+1];z=G[a+2]-G[b+2];const l=Math.sqrt(x*x+y*y+z*z);if(l<1e-7)continue;x/=l;y/=l;z/=l}
+        const d=Math.min(.004,(.03-((P[a]-P[b])*x+(P[a+1]-P[b+1])*y+(P[a+2]-P[b+2])*z))*.5);if(d<=0)continue;
+        x*=d;y*=d;z*=d;P[a]+=x;P[a+1]+=y;P[a+2]+=z;P[b]-=x;P[b+1]-=y;P[b+2]-=z;Q[a]+=x;Q[a+1]+=y;Q[a+2]+=z;Q[b]-=x;Q[b+1]-=y;Q[b+2]-=z}}
+    for(const b of bodies)touchBody(b,grip);
+    for(let i=0;i<N*3;i+=3)if(P[i+1]<FLOOR){P[i+1]=FLOOR;P[i]+=(Q[i]-P[i])*GRIP;P[i+2]+=(Q[i+2]-P[i+2])*GRIP}
+    for(const i of clamp){P[i]=Q[i]=R0[i];P[i+1]=Q[i+1]=R0[i+1];P[i+2]=Q[i+2]=R0[i+2]+.1}
+    for(let q=0;q<pegs.length;q++){const i=pegs[q],h=hold[q];P[i]+=(R0[i]-P[i])*h;P[i+2]+=(R0[i+2]-P[i+2])*h;
+      const up=P[i+1]-R0[i+1]-.01;if(up>0)P[i+1]-=up*.5}
+    for(let i=0;i<N*3;i++){const m=P[i]-Q[i];if(!(m<.06&&m>-.06)){if(m!==m){rescues++;lay();return}Q[i]=P[i]-Math.sign(m)*.02}}
+  }
+  for(const b of bodies)endStep(b);
+}
+// Air surge: every landing, shove or push squeezes air through the castle. The jolt travels outwards and rocks each wall and tower
+// from its foot, sideways only. How they then sway and settle is left to the fabric.
+const SURGE=.16,WAVE=9;let beatNo=0;
+const sway=chambers.filter(c=>/Tower|wall/.test(c.name)).map(c=>{let x=0,z=0,h=0;const n=c.end-c.start;for(let i=c.start;i<c.end;i++){x+=R0[i*3]/n;z+=R0[i*3+2]/n;h=Math.max(h,R0[i*3+1])}return {c,x,z,h}});
+function surge(b,jx,jy,jz){
+  if(b.shove){jx+=b.shove[0];jz+=b.shove[1];b.shove=null}
+  const now=b.trail[beatNo&63];now[0]=b.x;now[1]=b.z;now[2]=jx;now[3]=jy;now[4]=jz;if(taut<.05)return;
+  for(const {c,x,z,h} of sway){const q=b.trail[(beatNo-Math.min(60,Math.round(Math.hypot(x-b.x,z-b.z)/WAVE*60)))&63];
+    if(!q[2]&&!q[3]&&!q[4])continue;
+    const dx=x-q[0],dz=z-q[1],d=Math.hypot(dx,dz)+.6,tip=(c.end-1)*3,swing=Math.hypot(P[tip]-Q[tip],P[tip+2]-Q[tip+2])/H,k=SURGE*taut/(1+.18*d)*H/(1+(swing/.55)**2),vx=(dx/d*q[3]-q[2]*.8)*k,vz=(dz/d*q[3]-q[4]*.8)*k;
+    for(let i=c.start;i<c.end;i++){const f=Math.max(0,Math.min(1.1,R0[i*3+1]/h)),w=f*Math.sqrt(f);Q[i*3]-=vx*w;Q[i*3+2]-=vz*w}}}
+function lay(){if(FLAT){const b=atob(FLAT),v=new DataView(new ArrayBuffer(b.length));for(let i=0;i<b.length;i++)v.setUint8(i,b.charCodeAt(i));for(let i=0;i<N*3;i++)P[i]=v.getInt16(i*2,true)/4000}else P.set(R0);Q.set(P);gas=Math.max(.02,volume());gasT=volT;steady=gauge=flow=0;inertia=lively=1;taut=cut=0}
+
+/* ---------- 5. Scene ---------- */
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ccbe8);scene.fog=new THREE.Fog(0x9ccbe8,30,90);
+const camera=new THREE.PerspectiveCamera(72,1,.06,150),gl=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+gl.setPixelRatio(Math.min(devicePixelRatio,1.75));gl.shadowMap.enabled=true;document.body.prepend(gl.domElement);
+scene.add(new THREE.HemisphereLight(0xe6f4ff,0x7d9a62,1.9));
+const sun=new THREE.DirectionalLight(0xfff0d0,2.3);sun.position.set(-5,9,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});sun.shadow.normalBias=.04;scene.add(sun);
+const lawn=new THREE.Mesh(new THREE.CircleGeometry(90,40),new THREE.MeshLambertMaterial({color:0x68a457}));lawn.rotation.x=-Math.PI/2;lawn.receiveShadow=true;scene.add(lawn);
+const trunk=new THREE.MeshLambertMaterial({color:0x7a5a41}),leaf=new THREE.MeshLambertMaterial({color:0x3f8250});
+for(let i=0;i<30;i++){const a=i*2.39996,r=17+Math.sqrt(i)*5,t=new THREE.Mesh(new THREE.CylinderGeometry(.2,.32,3,7),trunk),c=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,1),leaf);
+  t.position.set(Math.cos(a)*r,1.5,Math.sin(a)*r);c.position.copy(t.position).y=3.8;scene.add(t,c)}
+const geo=new THREE.BufferGeometry(),pa=new THREE.BufferAttribute(P,3);pa.setUsage(THREE.DynamicDrawUsage);geo.setAttribute('position',pa);
+const solid=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({side:THREE.DoubleSide})); // plain mesh, used only for aiming
+geo.setIndex(tris.flat());{let o=0;tris.forEach((t,i)=>{geo.addGroup(o,t.length,i);o+=t.length})}
+// Display skin: each triangle is split in four and curved to follow the fabric, so bends look round.
+const mid=new Map(),ma=[],mb=[],midOf=(a,b)=>{const k=a<b?a*1e5+b:b*1e5+a;if(!mid.has(k)){mid.set(k,N+ma.length);ma.push(a*3);mb.push(b*3)}return mid.get(k)};
+const skin=new THREE.BufferGeometry(),sIdx=[];
+tris.forEach((t,c)=>{const o=sIdx.length;for(let i=0;i<t.length;i+=3){const [a,b,d]=[t[i],t[i+1],t[i+2]],x=midOf(a,b),y=midOf(b,d),z=midOf(d,a);sIdx.push(a,x,z,x,b,y,z,y,d,x,y,z)}skin.addGroup(o,sIdx.length-o,c)});
+const SP=new Float32Array((N+ma.length)*3),SN=new Float32Array(SP.length),spa=new THREE.BufferAttribute(SP,3),sna=new THREE.BufferAttribute(SN,3);
+spa.setUsage(THREE.DynamicDrawUsage);sna.setUsage(THREE.DynamicDrawUsage);skin.setIndex(sIdx);skin.setAttribute('position',spa);skin.setAttribute('normal',sna);
+function curve(){
+  SP.set(P);for(let i=0;i<N*3;i+=3){const l=1/(Math.hypot(G[i],G[i+1],G[i+2])+1e-12);SN[i]=G[i]*l;SN[i+1]=G[i+1]*l;SN[i+2]=G[i+2]*l}
+  for(let k=0,o=N*3;k<ma.length;k++,o+=3){const a=ma[k],b=mb[k],x=P[b]-P[a],y=P[b+1]-P[a+1],z=P[b+2]-P[a+2];
+    const u=(x*SN[a]+y*SN[a+1]+z*SN[a+2])/8,v=(x*SN[b]+y*SN[b+1]+z*SN[b+2])/8;
+    for(let j=0;j<3;j++){SP[o+j]=(P[a+j]+P[b+j])/2+v*SN[b+j]-u*SN[a+j];SN[o+j]=SN[a+j]+SN[b+j]}
+    if(SP[o+1]<FLOOR)SP[o+1]=FLOOR}
+  spa.needsUpdate=sna.needsUpdate=true}
+const castle=new THREE.Mesh(skin,COLOURS.map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.5,side:THREE.DoubleSide})));
+castle.castShadow=castle.receiveShadow=true;castle.frustumCulled=false;scene.add(castle);
+// Soft mannequins: one plain colour each, no faces or names.
+const COATS=[0x7e6bd6,0xe58a3c,0x3f9fe0,0xd9567f,0x4fae6a,0xc9a43a];
+const BONES=[['chest','pelvis',.135],['neck','chest',.06],['shoulder','elbow',.05,1],['elbow','hand',.042,1],['hip','knee',.078,1],['knee','ankle',.055,1],['ankle','toe',.045,1],['shoulder','shoulder',.07,2],['hip','hip',.105,2]];
+function newAvatar(colour){
+  const g=new THREE.Group(),top=new THREE.MeshStandardMaterial({color:colour,roughness:.75}),low=top.clone();low.color.multiplyScalar(.62);const pale=top.clone();pale.color.lerp(new THREE.Color(0xffffff),.45);
+  const bones=[];for(const [a,b,r,both] of BONES){const list=both===2?[[jr(a),jl(b)]]:both?[[jr(a),jr(b)],[jl(a),jl(b)]]:[[jr(a),jr(b)]];
+    for(const [i,j] of list){const p=POSES.stand,l=Math.hypot(p[i*3]-p[j*3],p[i*3+1]-p[j*3+1],p[i*3+2]-p[j*3+2]),m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,12),/hip|knee|ankle/.test(a)?low:/neck/.test(a)?pale:top);m.castShadow=true;g.add(m);bones.push({m,mat:m.material,i,j,l,upper:/neck|shoulder|chest/.test(a)&&both!==1})}}
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.112,20,16),pale);head.scale.set(.92,1.12,1);head.castShadow=true;g.add(head);scene.add(g);return {g,bones,head,pale,w:new Float32Array(JN*3)}}
+const va=new THREE.Vector3(),vb=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+const JOINT_PART=[0,1,1,3,1,16,18,3,8,12,14,1,17,19,3,9,13,15]; // whose sag each joint follows
+function drawBody(b,first){
+  const A=b.look,c=Math.cos(b.face),s=Math.sin(b.face),low=b.stance!=='stand',w=A.w;
+  for(let j=0;j<JN;j++){const r=b.L[j*3],y=b.L[j*3+1],f=b.L[j*3+2];w[j*3]=b.x+c*r-s*f;w[j*3+2]=b.z-s*r-c*f;w[j*3+1]=b.y+y;
+    if(low){const q=JOINT_PART[j],p=PARTS[q];w[j*3+1]=b.ys[q]+(y-partL(b,p,1))}w[j*3+1]=Math.max(.035,w[j*3+1])}
+  for(const k of A.bones){va.fromArray(w,k.i*3);vb.fromArray(w,k.j*3);k.m.position.copy(va).add(vb).multiplyScalar(.5);vb.sub(va);const l=vb.length();k.m.quaternion.setFromUnitVectors(UP,vb.multiplyScalar(1/(l||1)));k.m.scale.y=Math.max(.3,(l+.1)/(k.l+.1));k.m.material=first&&k.upper?GHOST:k.mat}
+  A.head.position.fromArray(w,0);A.head.material=first?GHOST:A.pale}
+const GHOST=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}); // unseen in first person, but still casts a shadow
+
+me.look=newAvatar(COATS[0]);
+// Climbing holds ride on the fabric.
+const grips=[];{const s=new THREE.SphereGeometry(.1,14,10);s.scale(1,.6,1);const hill=chambers[1];
+  for(const [x,z,c] of [[.45,1.3,1],[.6,.75,0],[.5,.15,1],[.62,-.45,0],[.45,-1.05,1],[.62,-1.45,0],[.85,1.05,0],[.88,.4,1],[.86,-.15,0],[.88,-.8,1]]){
+    let b=0,d=9;for(let i=hill.start;i<hill.end;i++){const e=Math.hypot(R0[i*3]-x,R0[i*3+1]-hillY(x)-.05,R0[i*3+2]-z);if(e<d){d=e;b=i}}
+    const g=new THREE.Mesh(s,new THREE.MeshStandardMaterial({color:COLOURS[c],roughness:.5}));g.castShadow=true;scene.add(g);grips.push([g,b*3])}}
+
+// The blower: snail housing, outlet, side intake with a fan that spins while it runs.
+const fan=new THREE.Group();let spin=0;
+{const g=new THREE.Group(),M=(c,r=.55)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),add=(ge,m,x,y,z,p=g)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ const body=M(0x2d6fb0),dark=M(0x23303a),steel=M(0xb9c4cb,.35);
+ add(new THREE.CylinderGeometry(.33,.33,.34,28),body,0,.37,-.36).rotation.z=Math.PI/2;
+ add(new THREE.BoxGeometry(.34,.34,.4),body,0,.22,-.2);
+ add(new THREE.CylinderGeometry(.18,.18,.24,24),dark,0,TY,.02).rotation.x=Math.PI/2;
+ add(new THREE.TorusGeometry(.2,.012,8,28),steel,0,TY,.1); // strap round the tube
+ add(new THREE.TorusGeometry(.2,.03,10,28),dark,.18,.37,-.36).rotation.y=Math.PI/2;
+ add(new THREE.CircleGeometry(.19,28),M(0x10181e),.172,.37,-.36).rotation.y=Math.PI/2;
+ for(let i=0;i<7;i++){const b=add(new THREE.BoxGeometry(.012,.15,.06),steel,0,.09,0,new THREE.Group());b.rotation.y=.6;b.parent.rotation.x=i/7*Math.PI*2;fan.add(b.parent)}
+ fan.position.set(.185,.37,-.36);g.add(fan);
+ for(const r of [.07,.13])add(new THREE.TorusGeometry(r,.005,6,24),steel,.2,.37,-.36).rotation.y=Math.PI/2;
+ for(const a of [0,Math.PI/2])add(new THREE.BoxGeometry(.008,.38,.008),steel,.2,.37,-.36).rotation.x=a;
+ add(new THREE.CylinderGeometry(.11,.11,.16,20),dark,-.25,.37,-.36).rotation.z=Math.PI/2;
+ add(new THREE.TorusGeometry(.1,.016,8,20,Math.PI),dark,0,.69,-.36);
+ for(const x of [-.17,.17])add(new THREE.BoxGeometry(.05,.05,.62),dark,x,.025,-.3);
+ g.position.set(TX,0,OUT);scene.add(g)}
+
+/* ---------- 6. Push and grab ---------- */
+const ray=new THREE.Raycaster(),dir=new THREE.Vector3();
+function aim(max){camera.updateMatrixWorld();camera.getWorldDirection(dir);geo.computeBoundingSphere();ray.set(camera.position,dir);ray.far=max+(outside?zoom:0);return ray.intersectObject(solid)[0]}
+function near(p,r){const o=[];for(let i=0;i<N*3;i+=3){const d=Math.hypot(P[i]-p.x,P[i+1]-p.y,P[i+2]-p.z);if(d<r)o.push([i,Math.exp(-d*d*4/(r*r))])}return o}
+function shove(x,y,z,dx,dy,dz){const l=Math.hypot(dx,dy,dz)||1;for(const [i,w] of near({x,y,z},.6)){Q[i]-=dx/l*.09*w;Q[i+1]-=dy/l*.09*w;Q[i+2]-=dz/l*.09*w}ears.hits.push([.45,x,y,z])}
+function push(){const h=aim(5);if(h){const a=[h.point.x,h.point.y,h.point.z,dir.x,dir.y,dir.z];shove(...a);tell(['push',...a.map(r2)])}
+  if(h)me.shove=[-dir.x*2.5,-dir.z*2.5]}
+let outside=false,turn=null,zoom=3.1,clear=3.1;
+// Sitting against a wall: find the nearer of the two walls behind the bed, if it is up and within reach.
+function findWall(b){
+  if(gauge<900)return null;geo.computeBoundingSphere();let best=null;
+  for(const [dx,dz,face] of [[0,-1,Math.PI],[-1,0,-Math.PI/2]]){ray.set(new THREE.Vector3(b.x,b.y+.5,b.z),new THREE.Vector3(dx,0,dz));ray.far=1.9;
+    const h=ray.intersectObject(solid).find(h=>/wall/.test(chambers[homeOf[h.face.a]].name));if(h&&(!best||h.distance<best.d))best={d:h.distance,x:h.point.x-dx*.13,z:h.point.z-dz*.13,face}}
+  return best}
+function stand(k){ // the player's own change of stance
+  const ok=setStance(me,k);say(ok?'':'Move closer to an upright wall first');
+  if(ok){turn=k==='wall'?[me.face,-.12]:k==='laid'?[yaw,.75]:k==='stand'?null:[yaw,Math.min(pitch,-.05)]}
+  document.querySelectorAll('#stances button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===me.stance));return ok}
+let sayT=0;function say(t){$('note').textContent=t;$('note').hidden=!t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>{$('note').hidden=true},3500)}
+function grab(){if(held)held=null;else{const h=aim(3);if(h)held={n:near(h.point,.3).map(([i,w])=>[i,w,P[i]-h.point.x,P[i+1]-h.point.y,P[i+2]-h.point.z]),d:h.distance}}$('grab').setAttribute('aria-pressed',!!held)}
+function pull(){camera.getWorldDirection(dir);const e=lookFrom(me),x=e.x+dir.x*held.d,y=e.y+dir.y*held.d,z=e.z+dir.z*held.d,c=v=>Math.max(-.05,Math.min(.05,v));
+  for(const [i,w,a,b,e] of held.n){P[i]+=c(x+a-P[i])*w*.5;P[i+1]+=c(y+b-P[i+1])*w*.5;P[i+2]+=c(z+e-P[i+2])*w*.5}
+  const i=held.n[0]?.[0];if(i===undefined||Math.hypot(P[i]-x,P[i+1]-y,P[i+2]-z)>1.5){held=null;$('grab').setAttribute('aria-pressed',false)}}
+
+/* ---------- 8. Sound. All made live from the physics; there are no recordings. ---------- */
+const MIX={all:.8,outside:.7,blower:.7,castle:.7,whistle:.5};
+try{Object.assign(MIX,JSON.parse(localStorage.getItem('castle-sound')||'{}'))}catch{}
+const LEAKS=[.05,.22,.4,.57,.74,.93].map(f=>sewn[Math.floor(f*sewn.length)][0]*3); // six spots on the seams that let a little air out
+function makeSound(ctx){
+  const R=Math.random,rnd=(a,b)=>a+R()*(b-a),sr=ctx.sampleRate;
+  const lim=ctx.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=6;lim.connect(ctx.destination);
+  const gain=(v,to)=>{const g=ctx.createGain();g.gain.value=v;g.connect(to);return g};
+  const filt=(type,f,q,to,db=0)=>{const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.gain.value=db;b.connect(to);return b};
+  const place=(x,y,z,ref,roll,to)=>{const p=ctx.createPanner();p.panningModel='equalpower';p.distanceModel='inverse';p.refDistance=ref;p.rolloffFactor=roll;move(p,x,y,z);p.connect(to);return p};
+  const move=(p,x,y,z)=>{if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z)};
+  const osc=(type,f,to)=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start();return o};
+  const out=gain(0,lim),bus={};for(const k of ['outside','blower','castle','whistle'])bus[k]=gain(MIX[k],out);
+  const buffer=(sec,ch,fill)=>{const b=ctx.createBuffer(ch,Math.floor(sec*sr),sr);for(let c=0;c<ch;c++)fill(b.getChannelData(c));return b};
+  const white=[buffer(6.1,1,d=>{for(let i=0;i<d.length;i++)d[i]=R()*2-1}),buffer(7.7,1,d=>{for(let i=0;i<d.length;i++)d[i]=R()*2-1})];
+  // Crackle: thousands of tiny random ticks, the raw material of stiff cloth rubbing on itself.
+  const crackle=buffer(5.3,1,d=>{for(let n=0;n<5.3*420;n++){const a=.15+.85*R()**3,len=sr*rnd(.0015,.011),s=Math.floor(R()*(d.length-len*6));for(let i=0;i<len*5;i++)d[s+i]+=(R()*2-1)*a*Math.exp(-i/len)}});
+  const loop=(b,to,rate=1)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,R()*3);return s};
+  const to=(param,v,tc=.06)=>param.setTargetAtTime(v,ctx.currentTime,tc);
+
+  /* Motorway: a far-off low roar from beyond the trees, swelling and fading as traffic bunches up. */
+  for(const [x,z,i] of [[-70,-90,0],[40,-110,1]]){
+    const p=place(x,0,z,1,0,bus.outside),g=gain(.085,p);
+    loop(white[i],filt('lowpass',190,.4,filt('lowpass',420,.4,filt('highpass',48,.5,g))),.93+.1*i);
+    loop(white[1-i],filt('bandpass',780,.5,gain(.075,g)));
+    osc('sine',.041+.017*i,gain(.024,g.gain));osc('sine',.097-.02*i,gain(.016,g.gain))}
+
+  /* Birds: a few British garden singers, each calling from one of the trees, softened by distance and echo. */
+  const wood=ctx.createConvolver();wood.buffer=buffer(2,2,d=>{let l=0;for(let i=0;i<d.length;i++){l+=((R()*2-1)-l)*.45;d[i]=l*Math.exp(-i/sr*3.2)}});
+  const airy=filt('lowpass',6500,.3,bus.outside);wood.connect(gain(.5,airy));const dry=gain(.55,airy);
+  function bird(){
+    const a=Math.floor(R()*30)*2.39996,r=rnd(18,42),t0=ctx.currentTime+.05,p=place(Math.cos(a)*r,4,Math.sin(a)*r,18,.7,dry);p.connect(wood);const g=gain(rnd(.05,.11),p);let t=t0;
+    const note=(f0,f1,d,v=1,type='sine')=>{const o=ctx.createOscillator(),e=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+      e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+Math.min(.02,d*.3));e.gain.setValueAtTime(v,t+d*.55);e.gain.linearRampToValueAtTime(0,t+d);o.connect(e);e.connect(g);o.start(t);o.stop(t+d+.02);t+=d};
+    const who=R();
+    if(who<.3)for(let i=0,n=rnd(4,8);i<n;i++){const f=rnd(1700,2900);note(f,f*rnd(.8,1.25),rnd(.09,.27));t+=rnd(.02,.13);if(i>n-2)for(let k=0;k<5;k++)note(rnd(4500,6500),rnd(4500,6500),.035,.25)} // blackbird
+    else if(who<.58)for(let i=0,n=rnd(8,15);i<n;i++){const f=rnd(2800,5600);note(f,f*rnd(.7,1.3),rnd(.04,.14),rnd(.35,.9));t+=rnd(.01,i%4===3?.2:.06)} // robin
+    else if(who<.72)for(let i=0,n=rnd(7,12);i<n;i++){const hi=R()<.5;note(hi?5000:4200,hi?4300:3500,.1,.7);t+=.15} // chiffchaff
+    else if(who<.86)for(let i=0,n=rnd(4,7);i<n;i++){note(5000,4900,.11,.6);t+=.05;note(3800,3750,.14,.7);t+=.09} // great tit
+    else for(let i=0;i<3;i++){for(const [d,f,v] of [[.3,455,.6],[.55,490,1],[.42,470,.8],[.22,480,.7],[.34,455,.6]]){note(f,f*.97,d,v*1.5);t+=.09}t+=.16} // wood pigeon
+    setTimeout(()=>{p.disconnect();g.disconnect()},ctx.length?1e9:(t-t0+3)*1000)}
+  let nextBird=ctx.currentTime+1;
+
+  /* Blower: mostly the hiss of air being drawn through the side grille, with only a trace of motor. */
+  const intake=place(TX+.25,.4,OUT-.36,.9,1.15,bus.blower),suck=gain(0,intake);
+  const suckTone=filt('lowpass',4200,.3,filt('highpass',170,.4,filt('peaking',950,.7,suck,4)));loop(white[0],suckTone);
+  const motor=gain(0,intake),mo=osc('triangle',98,filt('lowpass',260,.5,motor)),blade=gain(0,intake),bo=osc('sine',343,blade);
+  /* Air rushing down the tube and spreading inside, lower and softer than the intake. */
+  const mouth=place(TX,.35,-2,.9,1.1,bus.blower),rush=gain(0,mouth),rushTone=filt('bandpass',330,.55,rush);loop(white[1],rushTone);loop(white[0],filt('lowpass',150,.5,gain(.8,rush)),.8);
+  const flutter=osc('sine',6.3,gain(.0,rush.gain));
+
+  /* Taut skin and baffles: a few drum-like notes, faintly shivered by the moving air. */
+  const body=[[-1.5,.5,0,[52,79,118,171,236]],[2.2,.8,0,[44,68,103,149,212]]].map(([x,y,z,fs],i)=>{const p=place(x,y,z,1.6,1,bus.castle),g=gain(0,p);
+    return {g,p,tones:fs.map((f,k)=>{const b=filt('bandpass',f,26,gain([1,1,.9,.7,.5][k]*3.2,g));loop(white[(i+k)%2],b,.9+k*.05);return [b,f]})}});
+
+  /* Seam leaks: thin breathy whistles that you only find when you put your ear near them. */
+  const leaks=LEAKS.map((n,i)=>{const p=place(0,0,0,.4,1.7,bus.whistle),g=gain(0,p),f=[7350,8800,9650,8100,10400,7800][i];
+    const b=filt('bandpass',f,70,gain(5,g));loop(white[i%2],b);const o=osc('sine',f,gain(.05,g));osc('sine',rnd(.13,.4),gain(f*.006,o.detune?o.frequency:o.frequency));osc('sine',rnd(.2,.5),gain(0,g.gain));return {n,p,g,b,o,f}});
+
+  /* Rubbing: you against the skin, and the skin against itself. */
+  const rub=gain(0,bus.castle),rubTone=filt('bandpass',1300,.7,rub);loop(crackle,rubTone);loop(white[1],filt('bandpass',900,.6,gain(.22,rub)));
+  const folds=[[-1.5,.4,0],[2.2,.5,0]].map(([x,y,z],i)=>{const g=gain(0,place(x,y,z,1.8,1,bus.castle)),f=filt('bandpass',1050,.5,g);loop(crackle,f,.72+.12*i);loop(white[i],filt('lowpass',420,.4,gain(.18,g)));return {g,f}});
+  function squeak(v){const t=ctx.currentTime,o=ctx.createOscillator(),e=ctx.createGain(),f=rnd(420,880),d=rnd(.05,.16);o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*rnd(.8,1.45),t+d);
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.015);e.gain.linearRampToValueAtTime(0,t+d);o.connect(filt('bandpass',f*2.4,4,e));e.connect(bus.castle);o.start(t);o.stop(t+d+.02)}
+  // Landing: no boom, only cloth being brushed and pressed.
+  function scuff(v,x,y,z){const t=ctx.currentTime,p=place(x,y,z,1.4,.8,bus.castle),e=ctx.createGain(),d=.1+.12*v;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.2*v,t+.018);e.gain.exponentialRampToValueAtTime(.0005,t+d+.1);e.connect(p);
+    for(const [b,f,g] of [[crackle,1500,1],[white[1],1100,.16]]){const n=ctx.createBufferSource();n.buffer=b;n.connect(filt('bandpass',f,.6,gain(g,e)));n.start(t,R()*4,d+.15)}}
+  let run=0,clock=0,sq=0;
+  return {ctx,bus,out,
+    volume(){to(out.gain,muted?0:MIX.all*1.5,.25);for(const k in bus)to(bus[k].gain,MIX[k],.1)},
+    update(dt,s){
+      const t=ctx.currentTime,L=ctx.listener,cp=Math.cos(s.pitch),f=[-Math.sin(s.yaw)*cp,Math.sin(s.pitch),-Math.cos(s.yaw)*cp],u=[Math.sin(s.yaw)*Math.sin(s.pitch),cp,Math.cos(s.yaw)*Math.sin(s.pitch)];
+      if(L.positionX){L.positionX.value=s.x;L.positionY.value=s.y;L.positionZ.value=s.z;L.forwardX.value=f[0];L.forwardY.value=f[1];L.forwardZ.value=f[2];L.upX.value=u[0];L.upY.value=u[1];L.upZ.value=u[2]}
+      else{L.setPosition(s.x,s.y,s.z);L.setOrientation(...f,...u)}
+      for(const h of s.hits.splice(0))scuff(...h);
+      if((clock+=dt)<.045)return;const d=clock;clock=0;
+      run+=((s.on?1:0)-run)*(1-Math.exp(-d/(s.on?.9:1.6)));// winds up in a second or two, winds down slower
+      if(t>nextBird){bird();nextBird=t+rnd(2.5,9)}
+      const speed=.6+.5*s.speed,p=Math.max(0,Math.min(1.1,s.press));
+      to(suck.gain,run*run*(.12+.14*s.speed));to(suckTone.frequency,900+3600*run*speed);to(motor.gain,run*.02);to(blade.gain,run*run*.0025);to(mo.frequency,20+78*run);to(bo.frequency,60+300*run*speed);
+      to(rush.gain,.62*Math.min(1,Math.sqrt(s.flow/.5))+.045*run+.42*Math.min(1,Math.sqrt(s.vent/.5)));to(rushTone.frequency,260+240*Math.min(1,(s.flow+s.vent)/.6)+90*p);
+      body.forEach((b,i)=>{to(b.g.gain,p*p*(.02*run+.006),.03);for(const [n,f] of b.tones)to(n.frequency,f*(.62+.38*Math.sqrt(p)))});
+      const hiss=Math.max(0,(p-.35)/.65)**1.3;
+      for(const w of leaks){move(w.p,P[w.n],P[w.n+1],P[w.n+2]);to(w.g.gain,hiss*.055);const f=w.f*(.88+.12*p);to(w.b.frequency,f);to(w.o.frequency,f)}
+      const touch=Math.min(1,s.touch/70),slip=Math.min(1.4,s.slip/2.6);to(rub.gain,touch*slip*.33,.035);to(rubTone.frequency,850+900*slip);
+      if(touch>.15&&slip>.25&&t>sq&&R()<d*2.2*slip*p){squeak(.02+.03*slip*R());sq=t+rnd(.12,.6)}
+      folds.forEach((b,i)=>{const v=Math.min(1,Math.max(0,s.cloth[i]-.007)/.16);to(b.g.gain,v**.6*(.42-.15*p),.12);to(b.f.frequency,750+900*v)})}}}
+// What the ears need to know, gathered from the physics.
+const ears={hits:[],cloth:[0,0],touch:0,slip:0};const was=new Float32Array(Math.ceil(NT*3/57)*3);let snd=null,muted=false,listenN=0;
+function listen(b){ // once per physics step for each body
+  const n=b.touch,[x0,y0,z0]=b.v0,h=Math.hypot(x0,z0);
+  if(n&&b.air>5){const v=Math.min(1.2,Math.max(-y0/4.5,h/6));if(v>.2)ears.hits.push([v,b.x,b.y,b.z])}
+  b.air=n?0:b.air+1;if(b!==me)return;
+  ears.touch+=(n/SUB*10-ears.touch)*.3;ears.slip+=((n?Math.hypot(b.vx,b.vy*.6,b.vz):0)-ears.slip)*.25;
+  if(++listenN%6===0){ // how far sampled points have really travelled in the last tenth of a second
+    const v=[0,0],c=[0,0];for(let q=0,i=0;i<NT*3;i+=57,q+=3){const g=P[i]<.25?0:1;v[g]+=Math.hypot(P[i]-was[q],P[i+1]-was[q+1],P[i+2]-was[q+2]);c[g]++;was[q]=P[i];was[q+1]=P[i+1];was[q+2]=P[i+2]}
+    for(let g=0;g<2;g++){const m=v[g]/Math.max(1,c[g])/(6*DT);if(m<2)ears.cloth[g]+=(m-ears.cloth[g])*.4}}}
+function heard(){return Object.assign(ears,{x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:FLOW,flow:Math.max(0,flow),vent:venting,press:gauge/PMAX})}
+
+/* ---------- 7. Controls ---------- */
+const setAir=(v,quiet)=>{level=v;$('fill').value=v;$('fillv').value=Math.round(v)+'%';if(!quiet)tellAir()};
+$('fill').oninput=e=>setAir(+e.target.value);$('blow').oninput=e=>{FLOW=+e.target.value;tellAir()};$('inflate').onclick=()=>setAir(150);$('deflate').onclick=()=>setAir(0);
+function reset(){held=null;$('grab').setAttribute('aria-pressed',false);Object.assign(me,{x:-1.2,y:0,z:6.2,vx:0,vy:0,vz:0});stand('stand');yaw=-.12;pitch=-.05;if(net.role){[me.x,me.z]=spawnAt(net.id);return}setAir(0,true);lay()}
+$('reset').onclick=reset;$('push').onclick=push;$('grab').onclick=grab;$('jump').onpointerdown=e=>{e.preventDefault();jump()};$('jump').onclick=e=>{if(!e.detail)jump()};
+// Sound: browsers only allow it after a click, tap or key press.
+{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower and air'],['castle','Skin and rubbing'],['whistle','Seam whistle']]){
+  const l=document.createElement('label'),i=document.createElement('input');l.textContent=name;l.htmlFor=i.id='vol-'+k;Object.assign(i,{type:'range',min:0,max:1,step:.01});i.value=MIX[k];
+  i.oninput=()=>{MIX[k]=+i.value;snd?.volume();try{localStorage.setItem('castle-sound',JSON.stringify(MIX))}catch{}};box.append(l,i)}
+ const m=document.createElement('button');m.id='mute';m.textContent='Mute (M)';m.setAttribute('aria-pressed','false');m.onclick=()=>mute();box.append(m)}
+function mute(){muted=!muted;$('mute').textContent=muted?'Unmute (M)':'Mute (M)';$('mute').setAttribute('aria-pressed',muted);snd?.volume()}
+// Side panels: one open at a time.
+const PANELS={sound:'mixer',stance:'stances',friends:'party'};
+function panel(k){for(const b in PANELS){const p=$(PANELS[b]);p.hidden=b!==k||!p.hidden;$(b).setAttribute('aria-expanded',!p.hidden)}}
+for(const k in PANELS)$(k).onclick=()=>panel(k);
+STANCES.forEach(([k,name],i)=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=`${i+1}  ${name}`;b.setAttribute('aria-pressed',k==='stand');b.onclick=()=>stand(k);$('stances').append(b)});
+function view(){outside=!outside;$('view').setAttribute('aria-pressed',outside)}$('view').onclick=view;
+function wake(){try{if(!snd){snd=makeSound(new (window.AudioContext||window.webkitAudioContext)());snd.volume()}if(snd.ctx.state!=='running'&&!document.hidden)snd.ctx.resume()}catch(e){console.warn('No sound here:',e)}}
+for(const t of ['click','touchend','keydown'])addEventListener(t,wake,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(snd)document.hidden?snd.ctx.suspend():snd.ctx.resume()});
+document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('change',()=>i.blur())); // keys go back to walking after a slider is moved
+const cv=gl.domElement;let jp=null,lp=null,jo=[0,0],ll=[0,0];
+function setStick(x,y){let dx=x-jo[0],dy=y-jo[1];const l=Math.hypot(dx,dy),s=l>46?46/l:1;dx*=s;dy*=s;stick.x=dx/46;stick.y=-dy/46;$('stick').style.transform=`translate(${dx}px,${dy}px)`}
+cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement===cv||e.button>0)return;cv.setPointerCapture(e.pointerId);
+  if(e.pointerType==='touch'&&e.clientX<innerWidth*.45&&jp===null){jp=e.pointerId;jo=[e.clientX,e.clientY];$('joy').style.cssText=`display:block;left:${jo[0]}px;top:${jo[1]}px`;setStick(...jo)}
+  else if(lp===null){lp=e.pointerId;ll=[e.clientX,e.clientY]}});
+// Mouse lock: click the scene to capture the cursor, Esc gives it back (the browser handles Esc itself).
+async function lockMouse(){try{await cv.requestPointerLock()}catch{}} // if the browser refuses, dragging still works
+cv.addEventListener('click',e=>{if(e.pointerType==='mouse'&&document.pointerLockElement!==cv)lockMouse()});
+document.addEventListener('pointerlockchange',()=>{const on=document.pointerLockElement===cv;lp=null;$('mouse').textContent=on?'Space jump · 1 to 7 stances · V view · F push · G grab · E air in · Q air out · M mute · R reset · Esc frees the mouse':'Click the scene to lock the mouse';if(!on)keys.clear()});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cv){turn=null;yaw-=Math.max(-200,Math.min(200,e.movementX))*.0025;pitch=Math.max(-1.4,Math.min(1.4,pitch-Math.max(-200,Math.min(200,e.movementY))*.0025))}});
+addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelectorAll('button').forEach(b=>b.addEventListener('pointerup',()=>setTimeout(()=>b.blur()))); // so Space always jumps
+cv.addEventListener('pointermove',e=>{if(e.pointerId===jp)setStick(e.clientX,e.clientY);
+  else if(e.pointerId===lp){turn=null;yaw-=(e.clientX-ll[0])*.004;pitch=Math.max(-1.4,Math.min(1.4,pitch-(e.clientY-ll[1])*.004));ll=[e.clientX,e.clientY]}});
+const lift=e=>{if(e.pointerId===jp){jp=null;stick.x=stick.y=0;$('joy').style.display='none'}if(e.pointerId===lp)lp=null};
+for(const t of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(t,lift);
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input[type=text]'))return;
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump();return}
+  if(e.target.matches('input'))return;keys.add(e.code);if(e.repeat)return;
+  ({KeyF:push,KeyG:grab,KeyR:reset,KeyM:mute,KeyV:view,...Object.fromEntries(STANCES.map(([k],i)=>['Digit'+(i+1),()=>stand(k)])),KeyE:()=>setAir(150),KeyQ:()=>setAir(0)})[e.code]?.()});
+addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
+addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
+function size(){camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?82:68;camera.updateProjectionMatrix();gl.setSize(innerWidth,innerHeight)}
+addEventListener('resize',size);
+
+/* ---------- 9. Playing together ---------- */
+// Browsers link directly to whoever started the castle (WebRTC). A public matchmaking service introduces them by code.
+// Nobody streams the castle: each browser runs its own, and only players' movements, pushes and the blower are shared.
+// So every friend is a real 67 kg body on your castle, and their bounces shake you.
+const LINK={lib:'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js',sri:'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu',prefix:'park-bouncy-castle-1-',max:6,build:'1-'+N};
+const LETTERS='23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0/O or 1/I/L to mix up
+const net={role:null,peer:null,links:new Map(),id:0,code:'',sent:0,hops:0};
+const num=(v,lo,hi)=>typeof v==='number'&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):null;
+const netSay=t=>{$('netState').textContent=t};
+const spawnAt=i=>[-1.2+[0,1,-1,2,-2,3][i%6]*.85,6.2+(i%2)*.5];
+const tidy=t=>t.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);
+const pretty=c=>c.slice(0,4)+'-'+c.slice(4);
+function showNet(){
+  const on=!!net.role;$('netOut').hidden=on;$('netIn').hidden=!on;$('codeBox').hidden=net.role!=='host'||!net.code;
+  $('code').textContent=net.code?pretty(net.code):'';$('crowd').textContent=on?`${bodies.length} of ${LINK.max} here`:'';
+  $('friends').textContent=on&&bodies.length>1?`Friends ${bodies.length}`:'Friends'}
+function loadLib(){return self.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=LINK.lib;s.integrity=LINK.sri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.append(s)})}
+const TROUBLE={'peer-unavailable':'No castle found with that code. Check it, or ask for a new one.','network':'Can’t reach the matchmaking service. Check your connection and try again.','server-error':'The matchmaking service isn’t answering. Try again in a minute.','browser-incompatible':'This browser can’t link to other players.','lib':'Couldn’t load the connection library. Check your connection and try again.','webrtc':'This network blocks direct links. Another network, such as home Wi-Fi, may work.'};
+async function openPeer(id){
+  if(/claude/.test(location.hostname))throw new Error('Playing together is blocked on this Claude page. It works from your own site.');
+  await loadLib();return new Promise((ok,no)=>{const p=new Peer(id,{debug:0,...(self.PARK_PEER||{})});const t=setTimeout(()=>{p.destroy();no(new Error('server-error'))},15000);
+    p.on('open',()=>{clearTimeout(t);ok(p)});p.on('error',e=>{clearTimeout(t);if(net.peer===p)fault(e);else no(e)})})}
+function fault(e){netSay(TROUBLE[e.type]||TROUBLE[e.message]||(e.type?'The link failed. Please try again.':e.message));if(net.role==='guest'&&!net.ready)leave(true)}
+function newCode(){const a=crypto.getRandomValues(new Uint32Array(8));return [...a].map(v=>LETTERS[v%LETTERS.length]).join('')}
+async function host(){
+  if(net.role)return;net.role='host';net.id=0;showNet();netSay('Getting a code…');
+  try{const code=newCode();const p=await openPeer(LINK.prefix+code);if(net.role!=='host'){p.destroy();return}net.peer=p;net.code=code;me.pid=0;paint(me,0);netSay('Ready. Send friends this code, and keep this page open.');showNet();
+    p.on('connection',c=>{c.on('open',()=>welcome(c))});p.on('disconnected',()=>{if(net.peer===p&&!p.destroyed)p.reconnect()})}
+  catch(e){net.role=null;showNet();fault(e)}}
+function welcome(c){
+  const used=new Set([0,...[...net.links.values()].map(l=>l.pid)]);let pid=1;while(used.has(pid))pid++;
+  if(pid>=LINK.max){c.send(['full']);setTimeout(()=>c.close(),500);return}
+  const link={c,pid,b:null,seen:performance.now(),n:0,t:0};net.links.set(c.peer,link);
+  c.on('data',d=>{link.seen=performance.now();if(performance.now()-link.t>1000){link.t=performance.now();link.n=0}if(++link.n>80)return;hear(d,link)}); // a flood from one player is ignored
+  c.on('close',()=>drop(link));c.on('error',()=>drop(link));
+  c.send(['hi',LINK.build,pid,level,FLOW,gas,gasT,steady,inertia,lively,taut,cut]);
+  const v=new Int16Array(N*3);for(let i=0;i<v.length;i++)v[i]=Math.round(P[i]*3000);const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode(...u.subarray(i,i+4096));s=btoa(s);
+  const n=Math.ceil(s.length/12000);for(let i=0;i<n;i++)c.send(['cloth',i,n,s.slice(i*12000,(i+1)*12000)]);
+  link.b=arrive(pid);netSay('A friend joined.');showNet()}
+function drop(link){if(!net.links.delete(link.c.peer))return;depart(link.pid);shout(['bye',link.pid]);netSay('A friend left.');showNet()}
+async function join(){
+  if(net.role)return;const code=tidy($('codeIn').value);if(code.length!==8){netSay('Codes are 8 letters and numbers, like ABCD-2345.');return}
+  net.role='guest';net.ready=false;showNet();netSay('Looking for that castle…');
+  try{const p=await openPeer(undefined);if(net.role!=='guest'){p.destroy();return}net.peer=p;const c=p.connect(LINK.prefix+code,{reliable:true,serialization:'json'});net.up=c;net.code=code;
+    const t=setTimeout(()=>{if(!net.ready&&net.peer===p)fault({type:'webrtc'})},20000);
+    c.on('data',d=>{if(d?.[0]==='hi')clearTimeout(t);hear(d,null)});c.on('close',()=>{if(net.up===c)leave(false,'The castle’s host has left. You’re back on your own.')})}
+  catch(e){net.role=null;showNet();fault(e)}}
+function leave(quiet,why){
+  const p=net.peer;net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
+  if(p)setTimeout(()=>p.destroy(),50);paint(me,0);showNet();if(!quiet)netSay(why||'You left.')}
+function paint(b,i){if(b.look)scene.remove(b.look.g);b.look=newAvatar(COATS[i%COATS.length])}
+function arrive(pid){const old=bodies.find(b=>b!==me&&b.pid===pid);if(old)return old;const [x,z]=spawnAt(pid),b=newBody(x,z);b.pid=pid;b.net={x,y:0,z,vx:0,vy:0,vz:0,face:0,at:performance.now()};paint(b,pid);bodies.push(b);showNet();return b}
+function depart(pid){const i=bodies.findIndex(b=>b!==me&&b.pid===pid);if(i>0){scene.remove(bodies[i].look.g);bodies.splice(i,1)}showNet()}
+const shout=(m,except)=>{for(const l of net.links.values())if(l!==except&&l.c.open)l.c.send(m)};
+const tell=m=>{if(net.role==='host')shout(m);else if(net.role==='guest'&&net.ready&&net.up?.open)net.up.send(m)};
+const tellAir=()=>tell(['air',level,FLOW]);
+const r2=v=>Math.round(v*1000)/1000;
+function myMove(){return ['m',net.id,STANCES.findIndex(s=>s[0]===me.stance),r2(me.x),r2(me.y),r2(me.z),r2(me.vx),r2(me.vy),r2(me.vz),r2(me.face%(Math.PI*2)),r2(me.tx),r2(me.tz),r2(me.l),net.hops%1000]}
+function sendMove(now){net.sent=now;tell(myMove())}
+let parts=[];
+function hear(d,link){ // everything arriving is checked: only known messages, only sane numbers
+  if(!Array.isArray(d)||d.length>16)return;const k=d[0],host=net.role==='host';
+  if(k==='m'){
+    const pid=host?link.pid:num(d[1],0,LINK.max-1),st=STANCES[d[2]]?.[0],v=[[3,45],[4,20],[5,45],[6,9],[7,9],[8,9],[9,7],[10,1],[11,1],[12,1],[13,1000]].map(([i,m])=>num(d[i],-m,m));
+    if(pid===null||pid===net.id||!st||v.includes(null))return;const b=arrive(pid),[x,y,z,vx,vy,vz,face,tx,tz,l,hops]=v,first=!b.heardOnce;
+    b.net={x,y,z,vx,vy,vz,face,at:performance.now()};b.tx=tx;b.tz=tz;b.l=Math.abs(l);
+    if(first){b.heardOnce=true;Object.assign(b,{x,y,z,vx,vy,vz,face,hops})}
+    if(b.stance!==st){if(st==='wall'){setStance(b,'stand');b.seat={x,z,face};const s=b.seat;b.stance='stand';b.was=b.L.slice();PARTS.forEach((p,i)=>{b.ys[i]=b.y+partL(b,p,1);b.vs[i]=b.vy});b.sf=b.sr=0;b.blend=0;b.stance='wall';b.seat=s;b.face=face}else setStance(b,st)}
+    if(hops!==b.hops){b.hops=hops;if(b.stance==='stand'&&!leap(b)&&vy>1)b.vy=vy}
+    if(host)shout(['m',pid,...d.slice(2,14)],link);return}
+  if(k==='air'){const v=num(d[1],0,150),f=num(d[2],.1,1);if(v===null||f===null)return;setAir(v,true);FLOW=f;$('blow').value=f;if(host)shout(d,link);return}
+  if(k==='push'){const v=d.slice(1,7).map(n=>num(n,-45,45));if(v.length<6||v.includes(null))return;shove(...v);if(host)shout(d,link);return}
+  if(host)return; // the rest only ever comes from the host
+  if(k==='hi'){
+    if(d[1]!==LINK.build){fault(new Error('Your friend has a different version of the game. Both refresh the page and try again.'));leave(true);return}
+    const v=d.slice(2,12).map(n=>num(n,-1e4,1e4));if(v.includes(null))return;net.id=v[0];me.pid=net.id;paint(me,net.id);net.start=v;parts=[];
+    const [x,z]=spawnAt(net.id);stand('stand');Object.assign(me,{x,y:0,z,vx:0,vy:0,vz:0});return}
+  if(k==='cloth'&&net.start){const i=num(d[1],0,19),n=num(d[2],1,20);if(i===null||n===null||typeof d[3]!=='string'||d[3].length>12000)return;parts[i]=d[3];if(parts.filter(Boolean).length<n)return;
+    const s=atob(parts.join(''));parts=[];if(s.length!==N*6)return;const u=new Uint8Array(s.length);for(let j=0;j<u.length;j++)u[j]=s.charCodeAt(j);const a=new Int16Array(u.buffer);for(let j=0;j<a.length;j++)P[j]=a[j]/3000;Q.set(P);
+    const [,lv,fl,g,gt,st,inn,li,ta,cu]=net.start;gas=g;gasT=gt;steady=gauge=st;inertia=inn;lively=li;taut=ta;cut=cu;cutAt=-1;setAir(lv,true);FLOW=fl;$('blow').value=fl;held=null;
+    net.ready=true;netSay('You’re in!');showNet();return}
+  if(k==='bye'){const p=num(d[1],1,LINK.max);if(p!==null){depart(p);netSay('A friend left.')}return}
+  if(k==='sync'&&net.ready){const g=num(d[1],0,80),t=num(d[2],0,5);if(g!==null&&t!==null){gas+=Math.max(-.4,Math.min(.4,g-gas));gasT+=(t-gasT)*.5}return}
+  if(k==='full'){fault(new Error('That castle is full.'));leave(true)}}
+// Friends' bodies obey the same physics here as at home; this only steers them gently back towards where they say they are.
+function guide(b){
+  const n=b.net,age=Math.min(.25,(performance.now()-n.at)/1000),ex=n.x+n.vx*age-b.x,ez=n.z+n.vz*age-b.z,e=Math.hypot(ex,ez);
+  const lift=dy=>{b.y+=dy;for(let i=0;i<b.ys.length;i++){b.ys[i]+=dy;b.vs[i]=0}b.vy=0;b.drift=0};
+  if(e>1.2){b.x=n.x;b.z=n.z;b.vx=n.vx;b.vz=n.vz;lift(n.y+.06-b.y)}else{b.x+=ex*.07;b.z+=ez*.07}
+  if(b.seat){b.seat.x=n.x;b.seat.z=n.z}
+  if(b.stance==='stand')b.face=n.face;else if(!b.seat){let d=(n.face-b.face)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;b.face+=d*.1}
+  b.drift=(b.drift||0)+(n.y-b.y-(b.drift||0))*.03;if(Math.abs(b.drift)>.26)lift(n.y+.06-b.y)} // on average at a different height: they are on different sides of the skin
+function personalSpace(){for(const b of bodies)if(b!==me&&Math.abs(b.y-me.y)<1.1){const x=me.x-b.x,z=me.z-b.z,d=Math.hypot(x,z)||.01;if(d<.5){const k=(.5-d)*5*DT;me.vx+=x/d*k*8;me.vz+=z/d*k*8}}}
+let syncAt=0;
+function mingle(now){if(!net.role)return;if(now-net.sent>66)sendMove(now);
+  if(net.role==='host'){if(now-syncAt>3000){syncAt=now;shout(['sync',r2(gas),r2(gasT)])}for(const l of [...net.links.values()])if(now-l.seen>25000){l.c.close();drop(l)}}}
+$('hostBtn').onclick=host;$('joinBtn').onclick=join;$('leaveBtn').onclick=()=>leave();
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
+$('copyBtn').onclick=async()=>{const link=location.href.split('#')[0]+'#'+pretty(net.code);try{await navigator.clipboard.writeText(link);netSay('Link copied. It opens the page with the code filled in.')}catch{netSay('Couldn’t copy. Read the code out instead.')}};
+addEventListener('pagehide',()=>net.peer?.destroy());
+if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();panel('friends');netSay('Press Join when you’re ready.')}
+showNet();
+
+/* ---------- 10. Loop ---------- */
+function draw(){
+  curve();spin+=((level>0?.5+FLOW*.6:0)-spin)*.02;fan.rotation.x+=spin;
+  for(const [g,i] of grips)g.position.set(P[i],P[i+1],P[i+2]);
+  camera.rotation.set(pitch,yaw,0,'YXZ');camera.position.copy(lookFrom(me));
+  if(outside){camera.getWorldDirection(dir);const o=va.set(me.x,me.y+Math.max(.35,me.L[1]*.62),me.z);let far=3.1; // step in closer when the castle or the ground is in the way
+    if(tick%4===0){if(me.stance==='stand'||tick%8===0)geo.computeBoundingSphere();ray.set(o,vb.copy(dir).negate());ray.near=.35;ray.far=3.4;const h=ray.intersectObject(solid)[0];ray.near=0;clear=h?Math.max(.9,h.distance-.3):3.1}
+    zoom+=(Math.min(clear,dir.y>.02?(o.y-.2)/dir.y:9,3.1)-zoom)*.12;camera.position.copy(o).addScaledVector(dir,-zoom)}
+  for(const b of bodies)drawBody(b,b===me&&!outside);gl.render(scene,camera)}
+let last=performance.now(),acc=0,tick=0,cost=0;
+function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT*2.5);last=t;
+  while(acc>=DT){const a=performance.now();step();cost+=(performance.now()-a-cost)*.02;acc-=DT}
+  if(cost>11&&SUB>7){SUB=7;H=DT/SUB;Q.set(P)} // slower phones: fewer solver passes
+  if(tick++%15===0){const p=Math.max(0,steady);
+    $('state').textContent=level===0&&vol<VFULL*.3?'Deflated. Tap Inflate':level>0&&vol<VFULL*.5&&volT<VTUBE*.85?'Filling the blower tube':`${Math.min(100,Math.round(vol/VFULL*100))}% full · ${p<995?Math.round(p/5)*5+' Pa':(p/1000).toFixed(1)+' kPa'}`}
+  mingle(t);
+  if(turn){let d=(turn[0]-yaw)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;yaw+=d*.08;pitch+=(turn[1]-pitch)*.08;if(me.blend>=1&&Math.abs(d)+Math.abs(turn[1]-pitch)<.02)turn=null}
+  if(snd&&snd.ctx.state==='running')snd.update(Math.min(.1,snd.last?(t-snd.last)/1000:.016),heard());if(snd)snd.last=t;
+  draw()}
+size();reset();setAir(0);
+if(location.hash==='#test')Object.assign(self,{T:{lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOW=v},set gasT(v){gasT=v},set sub(v){SUB=v;H=DT/v;Q.set(P)},get s(){return {gas,vol,gauge:steady,rescues,tube:volT/VTUBE,gaugeT,raw:gauge,flow}},look(y,p){yaw=y;pitch=p}}});
+else requestAnimationFrame(frame);
+</script></body></html>
