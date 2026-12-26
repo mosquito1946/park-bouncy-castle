@@ -1,41 +1,87 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Inflatable Lab castle test</title>
-<meta name="claude:search" content="A 3D inflatable bouncy castle sandbox. Pump air in with a blower, watch the fabric rise under real air pressure and fold down under gravity when it deflates, then walk around, bounce, climb and go down twin slides. Teal, coral and yellow castle on a lawn with an electric blower, sound sliders, seven ways to stand, sit or lie on it, and shared play with friends by code.">
+<meta name="claude:search" content="A 3D inflatable bouncy castle sandbox. Pump air in with a blower, watch the fabric rise under real air pressure and fold down under gravity when it deflates, then walk around, bounce, climb and go down twin slides. Teal, coral and yellow castle on a lawn with an electric blower, sound sliders, seven ways to stand, sit or lie on it, and an in-game phone for settings, and shared play with friends by code.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9ccbe8;font:15px/1.4 system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9ccbe8;font:16px/1.45 system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:fixed;inset:0;pointer-events:none}
-.box{position:absolute;background:#102a3cd9;border-radius:12px;padding:10px 13px}
-#brand{max-width:min(420px,calc(100vw - 24px));top:max(12px,env(safe-area-inset-top));left:12px}#brand b{display:block}#state,#mouse{display:block;font-size:13px}@media(hover:none){#mouse{display:none}}
-button{pointer-events:auto;border:1px solid #ffffff50;border-radius:11px;background:#173e59;color:#fff;font:600 15px system-ui;min-height:46px;padding:9px 14px;touch-action:none}
-button:active,button[aria-pressed=true]{background:#39799c}button:focus-visible,input:focus-visible{outline:3px solid #ffd55e;outline-offset:2px}
-#acts{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:8px;width:104px}
-#air{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:620px;margin:auto;pointer-events:auto}
-#air div{display:flex;gap:8px;align-items:center}#air input{flex:1;min-width:0;height:44px;touch-action:pan-x;accent-color:#ffd55e}#air output{width:46px;text-align:right}
-#air button{flex:1}
-.side{top:calc(max(12px,env(safe-area-inset-top)) + 92px);left:12px;width:min(290px,calc(100vw - 140px));max-height:calc(100vh - 290px);overflow:auto;touch-action:pan-y;pointer-events:auto;z-index:2}.side[hidden],#note[hidden]{display:none}.side label{display:block;font-size:14px;margin-top:4px}.side input[type=range]{display:block;width:100%;height:32px;touch-action:pan-x;accent-color:#ffd55e}.side button{width:100%;margin-top:8px}
-#stances{display:grid;gap:7px}#stances[hidden]{display:none}#party p{font-size:13px;margin:8px 0 0}#party [hidden]{display:none}#codeIn{width:100%;height:46px;margin-top:4px;border-radius:11px;border:1px solid #ffffff50;background:#fff;color:#142632;font:600 19px system-ui;letter-spacing:2px;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text}#code{display:block;font:700 30px system-ui;letter-spacing:2px;text-align:center;margin-top:8px;user-select:text;-webkit-user-select:text}
-#stances button{margin:0;text-align:left}#note{left:50%;top:38%;transform:translateX(-50%);width:max-content;max-width:80vw}
-@media(max-width:600px){#acts{top:45%}}@media(max-height:720px){#acts button{min-height:42px;padding:6px 10px}}
-@media(max-height:600px){#acts{grid-template-columns:1fr 1fr;width:216px;top:max(12px,env(safe-area-inset-top));transform:none}.side{top:12px;max-height:calc(100vh - 24px)}}
-@media(max-height:480px){#air{right:240px;max-width:none;margin:0;padding:6px 12px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#air div:last-child{grid-column:1/-1}#air button{min-height:40px;padding:4px}}
+#hud{position:fixed;inset:0;pointer-events:none}[hidden]{display:none!important}
+button{font:600 16px system-ui;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #ffcf4d;outline-offset:2px}
+.chip{position:absolute;background:#102a3cd9;border-radius:12px;padding:9px 14px;font-size:15px}
+#tip{left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);text-align:center}
+#note{left:50%;top:34%;transform:translateX(-50%);width:max-content;max-width:80vw}
+#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fffc;border-radius:50%;box-shadow:0 0 3px #000a}
 #joy{position:absolute;width:130px;height:130px;border:2px solid #ffffff88;border-radius:50%;background:#132c3b66;transform:translate(-50%,-50%);display:none}
 #stick{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffffffc0;left:50%;top:50%;margin:-28px}
-#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fffc;border-radius:50%;box-shadow:0 0 3px #000a}
+/* on-screen actions, for thumbs */
+#acts,#stances,#call{pointer-events:auto}#acts button,#stances button,#call{background:#173e59e6;border:1px solid #ffffff50;border-radius:14px;min-height:52px;padding:8px 10px}
+#acts button:active,#stances button:active,#call:active,#acts [aria-pressed=true],#stances [aria-pressed=true],#acts [aria-expanded=true]{background:#39799c}
+#dock{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:end}
+#acts{display:grid;grid-template-columns:84px 84px;gap:8px}#jump{grid-column:1/-1;min-height:64px!important;font-size:19px}
+#call{display:flex;align-items:center;gap:9px;padding-inline:14px 16px}#call svg{width:20px;height:28px}#call kbd{font:600 13px system-ui;border:1px solid #ffffff70;border-radius:6px;padding:1px 7px}
+@media(hover:none){#call kbd{display:none}}
+#stances{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:7px;width:190px;max-height:calc(100vh - 32px);overflow:auto;touch-action:pan-y;background:#102a3cd9;padding:10px;border-radius:18px}#stances button{text-align:left;min-height:46px}
+/* the phone */
+#phone{--pw:334px;position:absolute;right:max(22px,env(safe-area-inset-right));bottom:18px;width:var(--pw);height:min(670px,calc(100vh - 36px));padding:11px;border-radius:44px;background:#15191d;box-shadow:inset 0 0 0 2px #4a545c,0 18px 50px #0008;pointer-events:auto;display:flex;transition:transform .28s cubic-bezier(.2,.8,.3,1);font-size:16px}
+#phone.away{transform:translateY(calc(100% + 60px)) rotate(7deg);visibility:hidden;transition:transform .28s ease-in,visibility 0s .28s}
+#phone.big{font-size:20px;--pw:372px}
+#glass{flex:1;min-width:0;border-radius:34px;overflow:hidden;background:#f7f3ea;color:#1c2a30;display:flex;flex-direction:column;position:relative}
+#bar{display:flex;justify-content:space-between;gap:10px;padding:11px 24px 5px;font-weight:650;font-size:.86em;font-variant-numeric:tabular-nums}
+#home{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;padding:26px 14px;align-content:start;overflow:auto;touch-action:pan-y;color:#12313a;background:radial-gradient(120% 40% at 25% 101%,#4f9a55 0 60%,#0000 61%),radial-gradient(130% 34% at 85% 102%,#68b05c 0 60%,#0000 61%),#a9dcf2}
+.onhome #bar{background:#a9dcf2;color:#12313a}
+.app{background:none;display:grid;justify-items:center;gap:7px;padding:4px 0;font-size:.92em;border-radius:16px}.app i{display:grid;place-items:center;width:70px;height:70px;border-radius:20px;color:#fff}.app svg{width:38px;height:38px}
+.app:active i{filter:brightness(.88)}
+.page{flex:1;min-height:0;display:flex;flex-direction:column}.page>header{display:flex;align-items:center;gap:6px;padding:4px 14px 6px 8px}.page h2{font-size:1.35em;line-height:1.1;margin:0}
+.back{background:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}.back svg{width:24px;height:24px}
+.body{flex:1;min-height:0;overflow:auto;touch-action:pan-y;padding:4px 20px 18px;overscroll-behavior:contain}
+.body p{margin:8px 0;font-size:.94em}.body label,.lab{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-weight:600}.lab+.seg{margin-top:6px}
+.body input[type=range]{display:block;width:100%;height:44px;margin:0;touch-action:pan-x;accent-color:var(--c)}
+.body button{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:15px;background:var(--c);color:var(--on,#fff);padding:8px 14px}.body button.quiet{background:#e4ded0;color:#1c2a30}.body button:active{filter:brightness(.9)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:10px}.seg button,.pair button{margin:0}.seg button{background:#e4ded0;color:#1c2a30}.seg [aria-pressed=true]{background:var(--c);color:var(--on,#fff)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dial{font:750 3em/1 system-ui;margin:8px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.dial small{font-size:.42em;font-weight:600;letter-spacing:0}
+.tank{height:14px;border-radius:7px;background:#dcd6c6;overflow:hidden;margin:10px 0 4px}.tank div{height:100%;width:0;background:var(--c);transform-origin:0 0}
+#codeIn{width:100%;height:54px;margin-top:6px;border-radius:15px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:700 1.4em system-ui;letter-spacing:2px;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+#code{display:block;font:750 2.1em/1.2 system-ui;letter-spacing:1px;text-align:center;margin-top:8px;user-select:text;-webkit-user-select:text}
+#who{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}#who li{display:flex;align-items:center;gap:7px;background:#ebe5d8;border-radius:20px;padding:5px 13px 5px 7px;font-weight:600;font-size:.92em}#who span{width:20px;height:20px;border-radius:50%}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-size:.96em}dt{font-weight:700}dd{margin:0}
+#stow{background:#15191d;color:#dfe6ea;border-radius:0;min-height:46px;width:100%;font-size:.94em;flex:none}
+@media(max-width:600px){#phone{right:50%;margin-right:calc(var(--pw)/-2);--pw:min(92vw,360px);height:min(76vh,620px);bottom:max(8px,env(safe-area-inset-bottom))}#phone.big{--pw:94vw;height:84vh}}
+@media(max-height:480px){#phone{height:calc(100vh - 12px);bottom:6px;border-radius:30px;padding:7px}#glass{border-radius:24px}#home{padding:12px;gap:8px}.app i{width:56px;height:56px;border-radius:16px}#stances{grid-template-columns:1fr 1fr;width:330px}#acts button{min-height:46px}#jump{min-height:52px!important}}
+@media(prefers-reduced-motion:reduce){#phone,#phone.away{transition:none}}
+#sorry{position:fixed;inset:0;display:grid;place-items:center;background:#a9dcf2;color:#12313a;padding:24px;text-align:center;font-size:18px}#sorry div{max-width:440px}#sorry h1{font-size:26px;margin:0 0 8px}
 </style></head><body>
+<div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
 <div id="hud"><div id="dot"></div>
-<div id="brand" class="box"><b>Castle test</b><span id="state">Loading…</span><span id="mouse">Click the scene to lock the mouse</span></div>
-<div id="acts"><button id="jump">Jump</button><button id="push">Push</button><button id="grab" aria-pressed="false">Grab</button><button id="reset">Reset</button><button id="stance" aria-expanded="false">Stance</button><button id="view" aria-pressed="false">View</button><button id="friends" aria-expanded="false">Friends</button><button id="sound" aria-expanded="false">Sound</button></div>
-<div id="party" class="box side" hidden><b>Play together</b><div id="netOut"><button id="hostBtn">Start a castle</button><label for="codeIn">Or join with a code</label><input id="codeIn" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="joinBtn">Join</button><p>You link straight to each other, so the people you play with could find your internet address. Only share codes with people you trust.</p></div><div id="netIn" hidden><div id="codeBox"><output id="code"></output><button id="copyBtn">Copy link</button></div><p id="crowd"></p><button id="leaveBtn">Leave</button></div><p id="netState" role="status"></p></div>
-<div id="stances" class="box side" hidden></div><div id="note" class="box" role="status" hidden></div>
-<div id="mixer" class="box side" hidden></div>
+<div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
-<div id="air" class="box"><div><label for="fill">Air</label><input id="fill" type="range" min="0" max="150" step="1" value="0"><output id="fillv">0%</output></div>
-<div><label for="blow">Blower speed</label><input id="blow" type="range" min="0.1" max="1" step="0.05" value="0.25"></div>
-<div><button id="inflate">Inflate</button><button id="deflate">Deflate</button></div></div></div>
-<script type="module">
+<div id="dock"><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button>
+<div id="acts" hidden><button id="stance" aria-expanded="false">Stance</button><button id="view" aria-pressed="false">View</button><button id="push">Push</button><button id="grab" aria-pressed="false">Grab</button><button id="jump">Jump</button></div></div>
+<div id="stances" hidden></div>
+<div id="phone" class="away" role="dialog" aria-label="Your phone"><div id="glass" class="onhome">
+<div id="bar"><span id="clock"></span><span id="mini"></span></div>
+<div id="home"></div>
+<section class="page" id="app-friends" style="--c:#c9432f" hidden><header></header><div class="body">
+ <div id="netOut"><button id="hostBtn">Start a castle</button><p>You’ll get a code to give your friends.</p><label for="codeIn">Or join with a code</label><input id="codeIn" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="joinBtn">Join</button><p>You link straight to each other, so the people you play with could find your internet address. Only share codes with people you trust.</p></div>
+ <div id="netIn" hidden><div id="codeBox"><p>Your code</p><output id="code"></output><button id="copyBtn">Copy link</button></div><ul id="who"></ul><p id="crowd"></p><button id="leaveBtn" class="quiet">Leave</button></div><p id="netState" role="status"></p></div></section>
+<section class="page" id="app-blower" style="--c:#187f79" hidden><header></header><div class="body">
+ <div class="dial"><span id="kpa">0</span> <small id="unit">Pa</small></div><div class="tank"><div id="full"></div></div><p id="state">Loading…</p>
+ <div class="pair"><button id="inflate">Inflate</button><button id="deflate" class="quiet">Deflate</button></div>
+ <label for="fill">Air <output id="fillv">0%</output></label><input id="fill" type="range" min="0" max="150" step="1" value="0"><p>100% is full. 150% is full and firm.</p>
+ <label for="blow">Blower speed</label><input id="blow" type="range" min="0.1" max="1" step="0.05" value="0.25"><button id="reset" class="quiet">Start again from flat</button></div></section>
+<section class="page" id="app-sound" style="--c:#a86400" hidden><header></header><div class="body" id="mixer"></div></section>
+<section class="page" id="app-camera" style="--c:#2d6fb0" hidden><header></header><div class="body"><div class="lab">See the castle</div><div class="seg" id="cams"></div><label for="reach">Distance</label><input id="reach" type="range" min="1.5" max="7" step="0.1" value="3.1"><p>Distance works when you’re looking from outside. The camera moves closer if something is in the way.</p></div></section>
+<section class="page" id="app-comfort" style="--c:#6a55c9" hidden><header></header><div class="body" id="comfy"></div></section>
+<section class="page" id="app-help" style="--c:#187f79" hidden><header></header><div class="body" id="helped"></div></section>
+<button id="stow">Put phone away</button></div></div></div>
+<script>
+// If the 3D part cannot start, say so instead of loading for ever.
+function sorry(t){document.getElementById('why').textContent=t;document.getElementById('sorry').hidden=false;document.getElementById('hud').hidden=true}
+const NO_LOAD='Part of the game didn’t load. Check your connection, then refresh the page.';setTimeout(()=>{if(!self.CASTLE_UP&&document.getElementById('sorry').hidden)sorry(NO_LOAD)},20000);
+</script>
+<script type="module" onerror="sorry(NO_LOAD)">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const $=id=>document.getElementById(id);
 
@@ -276,7 +322,7 @@ const PARTS=[];for(const [a,b,t,r,m,both] of [['head','head',0,.1,5],['chest','p
 {const M=PARTS.reduce((s,p)=>s+p.m,0);for(const p of PARTS)p.m*=BODY/M}
 const smooth=t=>t*t*(3-2*t);
 function newBody(x,z){return {x,y:0,z,vx:0,vy:0,vz:0,tx:0,tz:0,l:0,ground:true,soft:0,nx:0,ny:1,nz:0,px:0,pz:0,touch:0,stance:'stand',was:POSES.stand,L:POSES.stand.slice(),blend:1,face:0,walk:0,sf:0,sr:0,
-  ys:new Float32Array(PARTS.length),vs:new Float32Array(PARTS.length),near:PARTS.map(()=>[]),trail:Array.from({length:64},()=>[0,0,0,0,0]),air:0,seat:null,hx:0,hy:0,hz:0}}
+  phone:false,hold:0,ys:new Float32Array(PARTS.length),vs:new Float32Array(PARTS.length),near:PARTS.map(()=>[]),trail:Array.from({length:64},()=>[0,0,0,0,0]),air:0,seat:null,hx:0,hy:0,hz:0}}
 const me=newBody(-1.2,6.2),bodies=[me];
 const partL=(b,p,j)=>{const u=b.L[p.a+j];return u+(b.L[p.b+j]-u)*p.t};
 function setStance(b,s){
@@ -290,8 +336,14 @@ function pose(b){
   b.blend=Math.min(1,b.blend+DT/.55);const t=smooth(b.blend),to=POSES[b.stance],L=b.L;for(let i=0;i<L.length;i++)L[i]=b.was[i]+(to[i]-b.was[i])*t;
   if(b.stance==='stand'){const v=Math.hypot(b.vx,b.vz),k=Math.min(1,v/1.2)*(b.touch||b.ground?1:.35);b.walk+=v*DT*4.6;
     for(const [s,j] of [[0,jr],[Math.PI,jl]]){const f=Math.sin(b.walk+s)*.24*k,up=Math.max(0,Math.cos(b.walk+s))*.1*k;
-      for(const [n,w,h] of [['knee',.55,.5],['ankle',1,1],['toe',1,1]]){L[j(n)*3+2]+=f*w;L[j(n)*3+1]+=up*h}L[j('hand')*3+2]-=f*.7;L[j('elbow')*3+2]-=f*.35}}}
+      for(const [n,w,h] of [['knee',.55,.5],['ankle',1,1],['toe',1,1]]){L[j(n)*3+2]+=f*w;L[j(n)*3+1]+=up*h}L[j('hand')*3+2]-=f*.7;L[j('elbow')*3+2]-=f*.35}}
+  holdPhone(b)}
+const HOLD={laid:[[.3,.13,-.32],[.08,.47,-.42]],prone:[[.27,.05,.52],[.09,.17,.9]]};
+function holdPhone(b){ // right hand comes up in front of the chest
+  b.hold+=((b.phone?1:0)-b.hold)*.12;if(b.hold<.01)return;const L=b.L,c=jr('chest')*3,[el,ha]=HOLD[b.stance]||[[L[c]+.25,L[c+1]-.1,L[c+2]+.13],[L[c]+.09,L[c+1]+.1,L[c+2]+.36]];
+  for(const [n,t] of [['elbow',el],['hand',ha]])for(let j=0;j<3;j++)L[jr(n)*3+j]+=(t[j]-L[jr(n)*3+j])*b.hold}
 function intent(){
+  me.phone=phoneOut;
   let sx=stick.x+(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'));
   let f=stick.y+(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'));
   const l=Math.hypot(sx,f);if(l>1){sx/=l;f/=l}
@@ -425,13 +477,14 @@ function surge(b,jx,jy,jz){
   const now=b.trail[beatNo&63];now[0]=b.x;now[1]=b.z;now[2]=jx;now[3]=jy;now[4]=jz;if(taut<.05)return;
   for(const {c,x,z,h} of sway){const q=b.trail[(beatNo-Math.min(60,Math.round(Math.hypot(x-b.x,z-b.z)/WAVE*60)))&63];
     if(!q[2]&&!q[3]&&!q[4])continue;
-    const dx=x-q[0],dz=z-q[1],d=Math.hypot(dx,dz)+.6,tip=(c.end-1)*3,swing=Math.hypot(P[tip]-Q[tip],P[tip+2]-Q[tip+2])/H,k=SURGE*taut/(1+.18*d)*H/(1+(swing/.55)**2),vx=(dx/d*q[3]-q[2]*.8)*k,vz=(dz/d*q[3]-q[4]*.8)*k;
+    const dx=x-q[0],dz=z-q[1],d=Math.hypot(dx,dz)+.6,tip=(c.end-1)*3,swing=Math.hypot(P[tip]-Q[tip],P[tip+2]-Q[tip+2])/H,k=SURGE*COMFY.wobble*taut/(1+.18*d)*H/(1+(swing/.55)**2),vx=(dx/d*q[3]-q[2]*.8)*k,vz=(dz/d*q[3]-q[4]*.8)*k;
     for(let i=c.start;i<c.end;i++){const f=Math.max(0,Math.min(1.1,R0[i*3+1]/h)),w=f*Math.sqrt(f);Q[i*3]-=vx*w;Q[i*3+2]-=vz*w}}}
 function lay(){if(FLAT){const b=atob(FLAT),v=new DataView(new ArrayBuffer(b.length));for(let i=0;i<b.length;i++)v.setUint8(i,b.charCodeAt(i));for(let i=0;i<N*3;i++)P[i]=v.getInt16(i*2,true)/4000}else P.set(R0);Q.set(P);gas=Math.max(.02,volume());gasT=volT;steady=gauge=flow=0;inertia=lively=1;taut=cut=0}
 
 /* ---------- 5. Scene ---------- */
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ccbe8);scene.fog=new THREE.Fog(0x9ccbe8,30,90);
-const camera=new THREE.PerspectiveCamera(72,1,.06,150),gl=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+const camera=new THREE.PerspectiveCamera(72,1,.06,150),gl=(()=>{try{return new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){sorry('This device or browser has 3D graphics turned off, and the castle needs them. Try another browser, or turn on hardware acceleration (WebGL) in this one’s settings.');throw e}})();
+
 gl.setPixelRatio(Math.min(devicePixelRatio,1.75));gl.shadowMap.enabled=true;document.body.prepend(gl.domElement);
 scene.add(new THREE.HemisphereLight(0xe6f4ff,0x7d9a62,1.9));
 const sun=new THREE.DirectionalLight(0xfff0d0,2.3);sun.position.set(-5,9,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
@@ -464,15 +517,17 @@ const BONES=[['chest','pelvis',.135],['neck','chest',.06],['shoulder','elbow',.0
 function newAvatar(colour){
   const g=new THREE.Group(),top=new THREE.MeshStandardMaterial({color:colour,roughness:.75}),low=top.clone();low.color.multiplyScalar(.62);const pale=top.clone();pale.color.lerp(new THREE.Color(0xffffff),.45);
   const bones=[];for(const [a,b,r,both] of BONES){const list=both===2?[[jr(a),jl(b)]]:both?[[jr(a),jr(b)],[jl(a),jl(b)]]:[[jr(a),jr(b)]];
-    for(const [i,j] of list){const p=POSES.stand,l=Math.hypot(p[i*3]-p[j*3],p[i*3+1]-p[j*3+1],p[i*3+2]-p[j*3+2]),m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,12),/hip|knee|ankle/.test(a)?low:/neck/.test(a)?pale:top);m.castShadow=true;g.add(m);bones.push({m,mat:m.material,i,j,l,upper:/neck|shoulder|chest/.test(a)&&both!==1})}}
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.112,20,16),pale);head.scale.set(.92,1.12,1);head.castShadow=true;g.add(head);scene.add(g);return {g,bones,head,pale,w:new Float32Array(JN*3)}}
+    for(const [i,j] of list){const p=POSES.stand,l=Math.hypot(p[i*3]-p[j*3],p[i*3+1]-p[j*3+1],p[i*3+2]-p[j*3+2]),m=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,12),/hip|knee|ankle/.test(a)?low:/neck/.test(a)?pale:top);m.castShadow=true;g.add(m);bones.push({m,mat:m.material,arm:/shoulder|elbow/.test(a)&&both===1,i,j,l,upper:/neck|shoulder|chest/.test(a)&&both!==1})}}
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.112,20,16),pale);head.scale.set(.92,1.12,1);head.castShadow=true;g.add(head);
+  const phone=new THREE.Mesh(new THREE.BoxGeometry(.078,.155,.012),[0,0,0,0,1,0].map(i=>i?new THREE.MeshBasicMaterial({color:0xbfe6f5}):new THREE.MeshStandardMaterial({color:0x15191d,roughness:.4})));g.add(phone);scene.add(g);return {g,phone,bones,head,pale,w:new Float32Array(JN*3)}}
 const va=new THREE.Vector3(),vb=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
 const JOINT_PART=[0,1,1,3,1,16,18,3,8,12,14,1,17,19,3,9,13,15]; // whose sag each joint follows
 function drawBody(b,first){
   const A=b.look,c=Math.cos(b.face),s=Math.sin(b.face),low=b.stance!=='stand',w=A.w;
   for(let j=0;j<JN;j++){const r=b.L[j*3],y=b.L[j*3+1],f=b.L[j*3+2];w[j*3]=b.x+c*r-s*f;w[j*3+2]=b.z-s*r-c*f;w[j*3+1]=b.y+y;
     if(low){const q=JOINT_PART[j],p=PARTS[q];w[j*3+1]=b.ys[q]+(y-partL(b,p,1))}w[j*3+1]=Math.max(.035,w[j*3+1])}
-  for(const k of A.bones){va.fromArray(w,k.i*3);vb.fromArray(w,k.j*3);k.m.position.copy(va).add(vb).multiplyScalar(.5);vb.sub(va);const l=vb.length();k.m.quaternion.setFromUnitVectors(UP,vb.multiplyScalar(1/(l||1)));k.m.scale.y=Math.max(.3,(l+.1)/(k.l+.1));k.m.material=first&&k.upper?GHOST:k.mat}
+  for(const k of A.bones){va.fromArray(w,k.i*3);vb.fromArray(w,k.j*3);k.m.position.copy(va).add(vb).multiplyScalar(.5);vb.sub(va);const l=vb.length();k.m.quaternion.setFromUnitVectors(UP,vb.multiplyScalar(1/(l||1)));k.m.scale.y=Math.max(.3,(l+.1)/(k.l+.1));k.m.material=first&&(k.upper||b.hold>.05&&k.arm)?GHOST:k.mat}
+  A.phone.visible=b.hold>.4&&!first;if(A.phone.visible){A.phone.position.fromArray(w,jr('hand')*3);A.phone.position.y+=.07;A.phone.lookAt(va.fromArray(w,0))}
   A.head.position.fromArray(w,0);A.head.material=first?GHOST:A.pale}
 const GHOST=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}); // unseen in first person, but still casts a shadow
 
@@ -509,7 +564,7 @@ function near(p,r){const o=[];for(let i=0;i<N*3;i+=3){const d=Math.hypot(P[i]-p.
 function shove(x,y,z,dx,dy,dz){const l=Math.hypot(dx,dy,dz)||1;for(const [i,w] of near({x,y,z},.6)){Q[i]-=dx/l*.09*w;Q[i+1]-=dy/l*.09*w;Q[i+2]-=dz/l*.09*w}ears.hits.push([.45,x,y,z])}
 function push(){const h=aim(5);if(h){const a=[h.point.x,h.point.y,h.point.z,dir.x,dir.y,dir.z];shove(...a);tell(['push',...a.map(r2)])}
   if(h)me.shove=[-dir.x*2.5,-dir.z*2.5]}
-let outside=false,turn=null,zoom=3.1,clear=3.1;
+let outside=false,turn=null,zoom=3.1,clear=3.1,bobY=1.6;
 // Sitting against a wall: find the nearer of the two walls behind the bed, if it is up and within reach.
 function findWall(b){
   if(gauge<900)return null;geo.computeBoundingSphere();let best=null;
@@ -628,24 +683,92 @@ function heard(){return Object.assign(ears,{x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on
 /* ---------- 7. Controls ---------- */
 const setAir=(v,quiet)=>{level=v;$('fill').value=v;$('fillv').value=Math.round(v)+'%';if(!quiet)tellAir()};
 $('fill').oninput=e=>setAir(+e.target.value);$('blow').oninput=e=>{FLOW=+e.target.value;tellAir()};$('inflate').onclick=()=>setAir(150);$('deflate').onclick=()=>setAir(0);
-function reset(){held=null;$('grab').setAttribute('aria-pressed',false);Object.assign(me,{x:-1.2,y:0,z:6.2,vx:0,vy:0,vz:0});stand('stand');yaw=-.12;pitch=-.05;if(net.role){[me.x,me.z]=spawnAt(net.id);return}setAir(0,true);lay()}
+function home2(){held=null;$('grab').setAttribute('aria-pressed',false);const [x,z]=net.role?spawnAt(net.id):[-1.2,6.2];Object.assign(me,{x,y:0,z,vx:0,vy:0,vz:0});stand('stand');yaw=-.12;pitch=-.05}
+function reset(){home2();if(net.role)return;setAir(0,true);lay()} // with friends around, only you go back to the start
 $('reset').onclick=reset;$('push').onclick=push;$('grab').onclick=grab;$('jump').onpointerdown=e=>{e.preventDefault();jump()};$('jump').onclick=e=>{if(!e.detail)jump()};
 // Sound: browsers only allow it after a click, tap or key press.
 {const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower and air'],['castle','Skin and rubbing'],['whistle','Seam whistle']]){
   const l=document.createElement('label'),i=document.createElement('input');l.textContent=name;l.htmlFor=i.id='vol-'+k;Object.assign(i,{type:'range',min:0,max:1,step:.01});i.value=MIX[k];
   i.oninput=()=>{MIX[k]=+i.value;snd?.volume();try{localStorage.setItem('castle-sound',JSON.stringify(MIX))}catch{}};box.append(l,i)}
- const m=document.createElement('button');m.id='mute';m.textContent='Mute (M)';m.setAttribute('aria-pressed','false');m.onclick=()=>mute();box.append(m)}
+ const m=document.createElement('button');m.id='mute';m.className='quiet';m.textContent='Mute (M)';m.setAttribute('aria-pressed','false');m.onclick=()=>mute();box.append(m)}
 function mute(){muted=!muted;$('mute').textContent=muted?'Unmute (M)':'Mute (M)';$('mute').setAttribute('aria-pressed',muted);snd?.volume()}
-// Side panels: one open at a time.
-const PANELS={sound:'mixer',stance:'stances',friends:'party'};
-function panel(k){for(const b in PANELS){const p=$(PANELS[b]);p.hidden=b!==k||!p.hidden;$(b).setAttribute('aria-expanded',!p.hidden)}}
-for(const k in PANELS)$(k).onclick=()=>panel(k);
-STANCES.forEach(([k,name],i)=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=`${i+1}  ${name}`;b.setAttribute('aria-pressed',k==='stand');b.onclick=()=>stand(k);$('stances').append(b)});
-function view(){outside=!outside;$('view').setAttribute('aria-pressed',outside)}$('view').onclick=view;
+/* ---------- 7b. The phone ---------- */
+const svg=p=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const APPS=[['friends','Friends','#e0604c','<circle cx="14" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M4 32c0-7 4-11 10-11s10 4 10 11M27 24c5 0 9 3 9 8"/>'],
+  ['blower','Blower','#1f948d','<circle cx="17" cy="20" r="12"/><path d="M17 20c-5-1-7-5-5-9M17 20c4-4 8-3 10 0M17 20c1 5-2 8-6 8M29 14h7v12h-7"/>'],
+  ['sound','Sound','#c27a08','<path d="M6 16h6l9-7v22l-9-7H6zM27 15c3 3 3 7 0 10M32 10c6 6 6 14 0 20"/>'],
+  ['camera','Camera','#2d6fb0','<path d="M5 13h7l3-4h10l3 4h7v18H5z"/><circle cx="20" cy="21" r="6"/>'],
+  ['comfort','Comfort','#6a55c9','<path d="M6 12h14M28 12h6M6 28h6M20 28h14"/><circle cx="24" cy="12" r="4"/><circle cx="16" cy="28" r="4"/>'],
+  ['help','Help','#3f6f4a','<path d="M14 15c0-4 3-6 6-6s6 2 6 6c0 5-6 5-6 10"/><path d="M20 31v.1"/>']];
+for(const [k,name,c,p] of APPS){
+  const b=document.createElement('button');b.className='app';b.innerHTML=`<i style="background:${c}">${svg(p)}</i>${name}`;b.onclick=()=>openApp(k);$('home').append(b);
+  const h=$('app-'+k).firstElementChild;h.innerHTML=`<button class="back" aria-label="Back to apps">${svg('<path d="M24 8L12 20l12 12"/>')}</button><h2>${name}</h2>`;h.firstChild.onclick=()=>openApp('')}
+let phoneOut=false,appNow='',relock=false,usedPhone=false;
+function openApp(k){appNow=k;$('home').hidden=!!k;$('glass').classList.toggle('onhome',!k);for(const [a] of APPS)$('app-'+a).hidden=a!==k;if(byKeys)focusFirst()}
+function phone(out,k){
+  if(out===phoneOut){if(out&&k)openApp(k);return}
+  phoneOut=out;$('phone').classList.toggle('away',!out);$('call').setAttribute('aria-expanded',out);$('dock').hidden=out;$('stances').hidden=true;$('stance').setAttribute('aria-expanded',false);
+  if(out){usedPhone=true;relock=document.pointerLockElement===cv;if(relock)document.exitPointerLock();keys.clear();openApp(k??appNow);clockTick()}
+  else{document.activeElement?.blur();if(relock)lockMouse();relock=false}
+  if(net.role)sendMove(performance.now());hint()}
+let byKeys=false;addEventListener('pointerdown',()=>{byKeys=false},true);
+const reachable=()=>[...$('glass').querySelectorAll('button,input')].filter(e=>e.offsetParent&&!e.disabled);
+function focusFirst(){const r=reachable();(r.find(e=>!e.matches('.back'))||r[0])?.focus()}
+// Arrow keys move around the phone, because Tab opens and closes it.
+function phoneKeys(e){
+  if(!phoneOut)return false;const t=e.target,k=e.key;
+  if(k==='Escape'){if(appNow)openApp('');else{relock=false;phone(false)}return true}
+  if(!/^Arrow/.test(k))return false;const side=k==='ArrowLeft'||k==='ArrowRight';if(side&&t.matches?.('input'))return true;
+  byKeys=true;const r=reachable(),i=r.indexOf(t),step=(k==='ArrowUp'||k==='ArrowLeft'?-1:1)*(!appNow&&!side&&t.matches?.('.app')?3:1);e.preventDefault();
+  if(i<0)focusFirst();else r[Math.max(0,Math.min(r.length-1,i+step))].focus();return true}
+$('call').onclick=()=>phone(true);$('stow').onclick=()=>phone(false);
+function clockTick(){$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+
+/* Comfort: how much things move, and how hard the device works. */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touchy=matchMedia('(hover:none)').matches;
+const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false};
+try{Object.assign(COMFY,JSON.parse(localStorage.getItem('castle-comfort')||'{}'))}catch{}
+const keep=()=>{try{localStorage.setItem('castle-comfort',JSON.stringify(COMFY))}catch{}};
+function comfy(){
+  $('acts').hidden=!COMFY.buttons;$('phone').classList.toggle('big',COMFY.big);
+  gl.setPixelRatio(COMFY.light?1:Math.min(devicePixelRatio,1.75));if(gl.shadowMap.enabled===COMFY.light){gl.shadowMap.enabled=!COMFY.light;scene.traverse(o=>{if(o.material)for(const m of [o.material].flat())m.needsUpdate=true})}
+  SUB=COMFY.light?7:10;H=DT/SUB;Q.set(P);cost=0}
+{const box=$('comfy'),slide=(k,name,lo,hi,text)=>{const l=document.createElement('label'),i=document.createElement('input');l.htmlFor=i.id='c-'+k;l.textContent=name;Object.assign(i,{type:'range',min:lo,max:hi,step:.05});i.value=COMFY[k];i.oninput=()=>{COMFY[k]=+i.value;keep()};box.append(l,i);if(text){const p=document.createElement('p');p.textContent=text;box.append(p)}};
+ const pick=(k,name,a,b)=>{const l=document.createElement('div'),s=document.createElement('div');l.className='lab';l.textContent=name;s.className='seg';s.setAttribute('role','group');s.setAttribute('aria-label',name);[[false,a],[true,b]].forEach(([v,t])=>{const x=document.createElement('button');x.textContent=t;x.setAttribute('aria-pressed',COMFY[k]===v);x.onclick=()=>{COMFY[k]=v;for(const y of s.children)y.setAttribute('aria-pressed',y===x);keep();comfy()};s.append(x)});box.append(l,s)};
+ slide('wobble','Castle wobble',0,1.5,'How far the walls and towers sway when anyone bounces.');slide('bob','View bounce',0,1,'Lower keeps your view steadier while you bounce.');slide('look','Look speed',.3,2);
+ pick('flip','Looking up and down','Normal','Flipped');pick('light','Graphics','Full','Lighter');pick('buttons','Buttons on screen','Hide','Show');pick('big','Phone text','Normal','Larger')}
+
+/* Camera */
+let front=false,reach=3.1;const CAMS=[['Your eyes',false,false],['Behind you',true,false],['Your front',true,true]];
+CAMS.forEach(([name,o,f])=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>look3(o,f);$('cams').append(b)});
+function look3(o,f){outside=o;front=f;$('view').setAttribute('aria-pressed',o);[...$('cams').children].forEach((b,i)=>b.setAttribute('aria-pressed',CAMS[i][1]===o&&CAMS[i][2]===f))}
+function view(){look3(!outside,false)}$('view').onclick=view;look3(false,false);$('reach').oninput=e=>{reach=+e.target.value};
+
+/* Help */
+{const box=$('helped'),list=rows=>{const d=document.createElement('dl');for(const [a,b] of rows){const t=document.createElement('dt'),x=document.createElement('dd');t.textContent=a;x.textContent=b;d.append(t,x)}box.append(d)},say2=t=>{const p=document.createElement('div');p.className='lab';p.textContent=t;box.append(p)};
+ say2('Getting started');list([['1','Open Blower and press Inflate'],['2','Wait for the towers to stand up'],['3','Walk up the front step and bounce']]);
+ if(touchy)list([['Left side','Drag to walk'],['Right side','Drag to look'],['Push, Grab','Aim the dot at the skin']]);
+ else list([['Tab','Phone in and out'],['Click','Lock the mouse to look around'],['Esc','Get the mouse back'],['W A S D','Walk'],['Space','Jump, or stand up'],['F','Push the skin'],['G','Grab and let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['R','Start again']]);
+ say2('Stand, sit or lie down');STANCES.forEach(([k,name],i)=>{const b=document.createElement('button');b.className='quiet';b.textContent=touchy?name:`${i+1}  ${name}`;b.onclick=()=>stand(k);box.append(b)});
+ const g=document.createElement('button');g.textContent='Take me back to the grass';g.onclick=()=>{home2();say('Back on the grass')};box.append(g)}
+
+function hint(){ // one short line, only while it helps
+  const locked=document.pointerLockElement===cv,t=phoneOut?'':!usedPhone?(touchy?'Tap Phone, then Blower, to pump up the castle':'Press Tab for your phone, then open Blower to pump up the castle'):!touchy&&!locked?'Click to look around with the mouse':'';
+  $('tip').textContent=t;$('tip').hidden=!t}
+function phoneBar(){ // four times a second
+  const p=Math.max(0,steady),full=Math.min(100,Math.round(vol/VFULL*100)),flat=level===0&&vol<VFULL*.3,k=p>=995,num=k?(p/1000).toFixed(1):String(Math.round(p/5)*5);
+  $('mini').textContent=(bodies.length>1?bodies.length+' here · ':'')+(flat?'Flat':full+'%');if(!phoneOut)return;clockTick();
+  if(appNow==='blower'){$('kpa').textContent=flat?'0':num;$('unit').textContent=k&&!flat?'kPa':'Pa';$('full').style.width=(flat?0:full)+'%';
+    $('state').textContent=flat?'The castle is flat.':level>0&&vol<VFULL*.5&&volT<VTUBE*.85?'Filling the tube…':level===0?`Letting air out. ${full}% full.`:level>100&&p>=PMAX*(level-100)/50-150&&full>=99?'Full and firm. The blower is holding it.':`Pumping up. ${full}% full.`}}
+
+// Quick stance list for thumbs.
+STANCES.forEach(([k,name])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=name;b.setAttribute('aria-pressed',k==='stand');b.onclick=()=>{stand(k);strip(false)};$('stances').append(b)});
+{const b=document.createElement('button');b.textContent='Close';b.onclick=()=>strip(false);$('stances').append(b)}
+function strip(on){$('stances').hidden=!on;$('dock').hidden=on;$('stance').setAttribute('aria-expanded',on)}$('stance').onclick=()=>strip(true);
 function wake(){try{if(!snd){snd=makeSound(new (window.AudioContext||window.webkitAudioContext)());snd.volume()}if(snd.ctx.state!=='running'&&!document.hidden)snd.ctx.resume()}catch(e){console.warn('No sound here:',e)}}
 for(const t of ['click','touchend','keydown'])addEventListener(t,wake,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(snd)document.hidden?snd.ctx.suspend():snd.ctx.resume()});
-document.querySelectorAll('input[type=range]').forEach(i=>i.addEventListener('change',()=>i.blur())); // keys go back to walking after a slider is moved
+
 const cv=gl.domElement;let jp=null,lp=null,jo=[0,0],ll=[0,0];
 function setStick(x,y){let dx=x-jo[0],dy=y-jo[1];const l=Math.hypot(dx,dy),s=l>46?46/l:1;dx*=s;dy*=s;stick.x=dx/46;stick.y=-dy/46;$('stick').style.transform=`translate(${dx}px,${dy}px)`}
 cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement===cv||e.button>0)return;cv.setPointerCapture(e.pointerId);
@@ -654,18 +777,21 @@ cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement===cv||e.but
 // Mouse lock: click the scene to capture the cursor, Esc gives it back (the browser handles Esc itself).
 async function lockMouse(){try{await cv.requestPointerLock()}catch{}} // if the browser refuses, dragging still works
 cv.addEventListener('click',e=>{if(e.pointerType==='mouse'&&document.pointerLockElement!==cv)lockMouse()});
-document.addEventListener('pointerlockchange',()=>{const on=document.pointerLockElement===cv;lp=null;$('mouse').textContent=on?'Space jump · 1 to 7 stances · V view · F push · G grab · E air in · Q air out · M mute · R reset · Esc frees the mouse':'Click the scene to lock the mouse';if(!on)keys.clear()});
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cv){turn=null;yaw-=Math.max(-200,Math.min(200,e.movementX))*.0025;pitch=Math.max(-1.4,Math.min(1.4,pitch-Math.max(-200,Math.min(200,e.movementY))*.0025))}});
+document.addEventListener('pointerlockchange',()=>{lp=null;if(document.pointerLockElement!==cv)keys.clear();hint()});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cv){turn=null;yaw-=Math.max(-200,Math.min(200,e.movementX))*.0025*COMFY.look;pitch=Math.max(-1.4,Math.min(1.4,pitch-Math.max(-200,Math.min(200,e.movementY))*.0025*COMFY.look*(COMFY.flip?-1:1)))}});
 addEventListener('contextmenu',e=>e.preventDefault());
-document.querySelectorAll('button').forEach(b=>b.addEventListener('pointerup',()=>setTimeout(()=>b.blur()))); // so Space always jumps
+// After a click or a drag, the keys go back to walking and jumping.
+document.addEventListener('pointerup',e=>{const t=e.target.closest?.('button,input[type=range]');if(t)setTimeout(()=>t.blur())});
 cv.addEventListener('pointermove',e=>{if(e.pointerId===jp)setStick(e.clientX,e.clientY);
-  else if(e.pointerId===lp){turn=null;yaw-=(e.clientX-ll[0])*.004;pitch=Math.max(-1.4,Math.min(1.4,pitch-(e.clientY-ll[1])*.004));ll=[e.clientX,e.clientY]}});
+  else if(e.pointerId===lp){turn=null;yaw-=(e.clientX-ll[0])*.004*COMFY.look;pitch=Math.max(-1.4,Math.min(1.4,pitch-(e.clientY-ll[1])*.004*COMFY.look*(COMFY.flip?-1:1)));ll=[e.clientX,e.clientY]}});
 const lift=e=>{if(e.pointerId===jp){jp=null;stick.x=stick.y=0;$('joy').style.display='none'}if(e.pointerId===lp)lp=null};
 for(const t of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(t,lift);
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input[type=text]'))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='Tab'){e.preventDefault();if(!e.repeat){byKeys=true;phone(!phoneOut)}return}
+  if(phoneKeys(e)||e.target.matches('input[type=text]'))return;
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump();return}
-  if(e.target.matches('input'))return;keys.add(e.code);if(e.repeat)return;
+  if(e.target.matches('input')&&/^Arrow/.test(e.code))return;keys.add(e.code);if(e.repeat)return;
   ({KeyF:push,KeyG:grab,KeyR:reset,KeyM:mute,KeyV:view,...Object.fromEntries(STANCES.map(([k],i)=>['Digit'+(i+1),()=>stand(k)])),KeyE:()=>setAir(150),KeyQ:()=>setAir(0)})[e.code]?.()});
 addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
@@ -676,7 +802,7 @@ addEventListener('resize',size);
 // Browsers link directly to whoever started the castle (WebRTC). A public matchmaking service introduces them by code.
 // Nobody streams the castle: each browser runs its own, and only players' movements, pushes and the blower are shared.
 // So every friend is a real 67 kg body on your castle, and their bounces shake you.
-const LINK={lib:'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js',sri:'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu',prefix:'park-bouncy-castle-1-',max:6,build:'1-'+N};
+const LINK={lib:'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js',sri:'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu',prefix:'park-bouncy-castle-1-',max:6,build:'2-'+N};
 const LETTERS='23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0/O or 1/I/L to mix up
 const net={role:null,peer:null,links:new Map(),id:0,code:'',sent:0,hops:0};
 const num=(v,lo,hi)=>typeof v==='number'&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):null;
@@ -686,8 +812,8 @@ const tidy=t=>t.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);
 const pretty=c=>c.slice(0,4)+'-'+c.slice(4);
 function showNet(){
   const on=!!net.role;$('netOut').hidden=on;$('netIn').hidden=!on;$('codeBox').hidden=net.role!=='host'||!net.code;
-  $('code').textContent=net.code?pretty(net.code):'';$('crowd').textContent=on?`${bodies.length} of ${LINK.max} here`:'';
-  $('friends').textContent=on&&bodies.length>1?`Friends ${bodies.length}`:'Friends'}
+  $('code').textContent=net.code?pretty(net.code):'';$('crowd').textContent=on?`${bodies.length} of ${LINK.max} places taken`:'';
+  $('reset').hidden=on;$('who').replaceChildren(...(on?bodies:[]).map(b=>{const l=document.createElement('li'),c=document.createElement('span');c.style.background='#'+COATS[(b.pid||0)%COATS.length].toString(16).padStart(6,'0');l.append(c,b===me?'You':b.pid===0?'Host':'Friend');return l}))}
 function loadLib(){return self.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=LINK.lib;s.integrity=LINK.sri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.append(s)})}
 const TROUBLE={'peer-unavailable':'No castle found with that code. Check it, or ask for a new one.','network':'Can’t reach the matchmaking service. Check your connection and try again.','server-error':'The matchmaking service isn’t answering. Try again in a minute.','browser-incompatible':'This browser can’t link to other players.','lib':'Couldn’t load the connection library. Check your connection and try again.','webrtc':'This network blocks direct links. Another network, such as home Wi-Fi, may work.'};
 async function openPeer(id){
@@ -729,7 +855,7 @@ const shout=(m,except)=>{for(const l of net.links.values())if(l!==except&&l.c.op
 const tell=m=>{if(net.role==='host')shout(m);else if(net.role==='guest'&&net.ready&&net.up?.open)net.up.send(m)};
 const tellAir=()=>tell(['air',level,FLOW]);
 const r2=v=>Math.round(v*1000)/1000;
-function myMove(){return ['m',net.id,STANCES.findIndex(s=>s[0]===me.stance),r2(me.x),r2(me.y),r2(me.z),r2(me.vx),r2(me.vy),r2(me.vz),r2(me.face%(Math.PI*2)),r2(me.tx),r2(me.tz),r2(me.l),net.hops%1000]}
+function myMove(){return ['m',net.id,STANCES.findIndex(s=>s[0]===me.stance),r2(me.x),r2(me.y),r2(me.z),r2(me.vx),r2(me.vy),r2(me.vz),r2(me.face%(Math.PI*2)),r2(me.tx),r2(me.tz),r2(me.l),net.hops%1000,phoneOut?1:0]}
 function sendMove(now){net.sent=now;tell(myMove())}
 let parts=[];
 function hear(d,link){ // everything arriving is checked: only known messages, only sane numbers
@@ -737,11 +863,11 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='m'){
     const pid=host?link.pid:num(d[1],0,LINK.max-1),st=STANCES[d[2]]?.[0],v=[[3,45],[4,20],[5,45],[6,9],[7,9],[8,9],[9,7],[10,1],[11,1],[12,1],[13,1000]].map(([i,m])=>num(d[i],-m,m));
     if(pid===null||pid===net.id||!st||v.includes(null))return;const b=arrive(pid),[x,y,z,vx,vy,vz,face,tx,tz,l,hops]=v,first=!b.heardOnce;
-    b.net={x,y,z,vx,vy,vz,face,at:performance.now()};b.tx=tx;b.tz=tz;b.l=Math.abs(l);
+    b.net={x,y,z,vx,vy,vz,face,at:performance.now()};b.tx=tx;b.tz=tz;b.l=Math.abs(l);b.phone=d[14]===1;
     if(first){b.heardOnce=true;Object.assign(b,{x,y,z,vx,vy,vz,face,hops})}
     if(b.stance!==st){if(st==='wall'){setStance(b,'stand');b.seat={x,z,face};const s=b.seat;b.stance='stand';b.was=b.L.slice();PARTS.forEach((p,i)=>{b.ys[i]=b.y+partL(b,p,1);b.vs[i]=b.vy});b.sf=b.sr=0;b.blend=0;b.stance='wall';b.seat=s;b.face=face}else setStance(b,st)}
     if(hops!==b.hops){b.hops=hops;if(b.stance==='stand'&&!leap(b)&&vy>1)b.vy=vy}
-    if(host)shout(['m',pid,...d.slice(2,14)],link);return}
+    if(host)shout(['m',pid,...d.slice(2,14),d[14]===1?1:0],link);return}
   if(k==='air'){const v=num(d[1],0,150),f=num(d[2],.1,1);if(v===null||f===null)return;setAir(v,true);FLOW=f;$('blow').value=f;if(host)shout(d,link);return}
   if(k==='push'){const v=d.slice(1,7).map(n=>num(n,-45,45));if(v.length<6||v.includes(null))return;shove(...v);if(host)shout(d,link);return}
   if(host)return; // the rest only ever comes from the host
@@ -772,29 +898,27 @@ $('hostBtn').onclick=host;$('joinBtn').onclick=join;$('leaveBtn').onclick=()=>le
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
 $('copyBtn').onclick=async()=>{const link=location.href.split('#')[0]+'#'+pretty(net.code);try{await navigator.clipboard.writeText(link);netSay('Link copied. It opens the page with the code filled in.')}catch{netSay('Couldn’t copy. Read the code out instead.')}};
 addEventListener('pagehide',()=>net.peer?.destroy());
-if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();panel('friends');netSay('Press Join when you’re ready.')}
+if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();phone(true,'friends');netSay('Press Join when you’re ready.')}
 showNet();
 
 /* ---------- 10. Loop ---------- */
 function draw(){
   curve();spin+=((level>0?.5+FLOW*.6:0)-spin)*.02;fan.rotation.x+=spin;
   for(const [g,i] of grips)g.position.set(P[i],P[i+1],P[i+2]);
-  camera.rotation.set(pitch,yaw,0,'YXZ');camera.position.copy(lookFrom(me));
-  if(outside){camera.getWorldDirection(dir);const o=va.set(me.x,me.y+Math.max(.35,me.L[1]*.62),me.z);let far=3.1; // step in closer when the castle or the ground is in the way
-    if(tick%4===0){if(me.stance==='stand'||tick%8===0)geo.computeBoundingSphere();ray.set(o,vb.copy(dir).negate());ray.near=.35;ray.far=3.4;const h=ray.intersectObject(solid)[0];ray.near=0;clear=h?Math.max(.9,h.distance-.3):3.1}
-    zoom+=(Math.min(clear,dir.y>.02?(o.y-.2)/dir.y:9,3.1)-zoom)*.12;camera.position.copy(o).addScaledVector(dir,-zoom)}
+  const e=lookFrom(me);bobY=Math.abs(e.y-bobY)>1.2?e.y:bobY+(e.y-bobY)*(COMFY.bob>.98?1:.05+.95*COMFY.bob**2); // View bounce, from Comfort
+  camera.rotation.set(pitch,yaw+(outside&&front?Math.PI:0),0,'YXZ');camera.position.set(e.x,bobY,e.z);
+  if(outside){camera.getWorldDirection(dir);const o=va.set(me.x,me.y+Math.max(.35,me.L[1]*.62)+bobY-e.y,me.z); // step in closer when the castle or the ground is in the way
+    if(tick%4===0){if(me.stance==='stand'||tick%8===0)geo.computeBoundingSphere();ray.set(o,vb.copy(dir).negate());ray.near=.35;ray.far=reach+.3;const h=ray.intersectObject(solid)[0];ray.near=0;clear=h?Math.max(.9,h.distance-.3):9}
+    zoom+=(Math.min(clear,dir.y>.02?(o.y-.2)/dir.y:9,reach)-zoom)*.12;camera.position.copy(o).addScaledVector(dir,-zoom)}
   for(const b of bodies)drawBody(b,b===me&&!outside);gl.render(scene,camera)}
 let last=performance.now(),acc=0,tick=0,cost=0;
 function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT*2.5);last=t;
   while(acc>=DT){const a=performance.now();step();cost+=(performance.now()-a-cost)*.02;acc-=DT}
   if(cost>11&&SUB>7){SUB=7;H=DT/SUB;Q.set(P)} // slower phones: fewer solver passes
-  if(tick++%15===0){const p=Math.max(0,steady);
-    $('state').textContent=level===0&&vol<VFULL*.3?'Deflated. Tap Inflate':level>0&&vol<VFULL*.5&&volT<VTUBE*.85?'Filling the blower tube':`${Math.min(100,Math.round(vol/VFULL*100))}% full · ${p<995?Math.round(p/5)*5+' Pa':(p/1000).toFixed(1)+' kPa'}`}
-  mingle(t);
-  if(turn){let d=(turn[0]-yaw)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;yaw+=d*.08;pitch+=(turn[1]-pitch)*.08;if(me.blend>=1&&Math.abs(d)+Math.abs(turn[1]-pitch)<.02)turn=null}
-  if(snd&&snd.ctx.state==='running')snd.update(Math.min(.1,snd.last?(t-snd.last)/1000:.016),heard());if(snd)snd.last=t;
+  if(tick++%15===0)phoneBar();
   draw()}
+comfy();hint();self.CASTLE_UP=true;cv.addEventListener('webglcontextlost',()=>sorry('The graphics were interrupted. Refresh the page to carry on.'));
 size();reset();setAir(0);
-if(location.hash==='#test')Object.assign(self,{T:{lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOW=v},set gasT(v){gasT=v},set sub(v){SUB=v;H=DT/v;Q.set(P)},get s(){return {gas,vol,gauge:steady,rescues,tube:volT/VTUBE,gaugeT,raw:gauge,flow}},look(y,p){yaw=y;pitch=p}}});
+if(location.hash==='#test')Object.assign(self,{T:{phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOW=v},set gasT(v){gasT=v},set sub(v){SUB=v;H=DT/v;Q.set(P)},get s(){return {gas,vol,gauge:steady,rescues,tube:volT/VTUBE,gaugeT,raw:gauge,flow}},look(y,p){yaw=y;pitch=p}}});
 else requestAnimationFrame(frame);
 </script></body></html>
