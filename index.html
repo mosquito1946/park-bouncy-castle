@@ -57,9 +57,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#wide{display:grid}#tip{left:14px;right:76px;transform:none;width:auto;max-width:none;text-align:left}}
 @media(max-height:500px){#phone:not(.away)~#wide{display:none}}
 #sorry{position:fixed;inset:0;display:grid;place-items:center;background:#a9dcf2;color:#12313a;padding:24px;text-align:center;font-size:18px}#sorry div{max-width:440px}#sorry h1{font-size:26px;margin:0 0 8px}
+#ver{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));background:#102a3cb8;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="dot"></div>
+<div id="hud"><div id="ver">v0.15</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button>
@@ -332,7 +334,7 @@ const PARTS=[];for(const [a,b,t,r,m,both] of [['head','head',0,.1,5],['chest','p
 {const M=PARTS.reduce((s,p)=>s+p.m,0);for(const p of PARTS)p.m*=BODY/M}
 const smooth=t=>t*t*(3-2*t);
 let ups=0;
-function newBody(x,z){return {x,y:0,z,vx:0,vy:0,vz:0,tx:0,tz:0,l:0,ground:true,soft:0,nx:0,ny:1,nz:0,px:0,pz:0,touch:0,climb:0,rung:0,under:0,stance:'stand',was:POSES.stand,L:POSES.stand.slice(),blend:1,face:0,walk:0,sf:0,sr:0,
+function newBody(x,z){return {x,y:0,z,vx:0,vy:0,vz:0,tx:0,tz:0,l:0,ground:true,soft:0,nx:0,ny:1,nz:0,px:0,pz:0,touch:0,climb:0,rung:0,under:0,limp:false,floor:0,skin:[],trod:null,stance:'stand',was:POSES.stand,L:POSES.stand.slice(),blend:1,face:0,walk:0,sf:0,sr:0,
   phone:false,hold:0,ys:new Float32Array(PARTS.length),vs:new Float32Array(PARTS.length),near:PARTS.map(()=>[]),trail:Array.from({length:64},()=>[0,0,0,0,0]),air:0,seat:null,hx:0,hy:0,hz:0}}
 const me=newBody(-1.2,6.2),bodies=[me];
 const partL=(b,p,j)=>{const u=b.L[p.a+j];return u+(b.L[p.b+j]-u)*p.t};
@@ -376,7 +378,7 @@ const CLIMB={up:1,in:.85,side:.8,down:.95};
 function climb(b){
   const here=taut>.15&&b.x>-.5&&b.x<1.25&&Math.abs(b.z)<1.74&&(b.stance==='stand'||b.stance==='kneel'),bed=here?deckY(-.45,b.z):0,rise=here?deckY(b.x+.5,b.z)-b.y:0;
   const onto=b.tx>.25*b.l&&b.l>.05,off=b.tx<-.3*b.l&&b.l>.05,high=b.y>bed+.14,on=here&&rise>.12&&(b.touch>0||b.climb>.3)&&b.vy<1.9&&(onto||high&&(off||rise>.2));
-  b.climb+=((on?1:0)-b.climb)*.18;if(!on)return false;
+  b.climb+=((on?1:0)-b.climb)*.18;if(!on){stepUp(b);return false}
   const vy=onto?CLIMB.up*Math.min(1,b.l):off?-CLIMB.down:0,vx=onto?CLIMB.in*Math.min(1,b.l):off?-.45:0,vz=b.tz*CLIMB.side;
   const lift=Math.max(0,Math.min(19,9.81+(vy-b.vy)*14)),soft=v=>Math.max(-9*DT,Math.min(9*DT,v));
   b.vx+=soft(vx-b.vx);b.vz+=soft(vz-b.vz);b.vy+=lift*DT;if(b.stance!=='stand')for(let i=0;i<b.vs.length;i++)b.vs[i]+=lift*DT;
@@ -384,8 +386,14 @@ function climb(b){
   const J=BODY*lift*DT;let m=0;const n=[];for(let k=chambers[1].start,e=chambers[1].end;k<e;k++){const i=k*3,x=P[i]-b.x,y=P[i+1]-b.y,z=P[i+2]-b.z;if(x>-.1&&x<1&&y>-.1&&y<1.5&&z*z<.12){const M=mass(i);m+=M;n.push(i)}}
   if(m>0)for(const i of n)Q[i+1]+=J/m*H;
   return true}
+// A soft castle's edge is too squashy to walk up, so a step is taken onto it: only when the way is blocked, never while bouncing.
+function stepUp(b){
+  if(b.stance!=='stand'||b.limp||b.l<.2||!b.touch||steady>2200&&!(b.z>1.95&&b.tz<0)||b.vy>1.1)return;const u=b.tx/b.l,w=b.tz/b.l,h=deckY(b.x+u*.4,b.z+w*.4)-b.y;
+  if(h<.2||h>.75||b.vx*u+b.vz*w>1.3)return;const lift=Math.max(0,Math.min(16,9.81+(1-b.vy)*10));b.vy+=lift*DT;b.vx+=u*2*DT;b.vz+=w*2*DT;
+  let m=0;const n=[];for(let i=0;i<chambers[2].end*3;i+=3){const x=P[i]-b.x-u*.25,z=P[i+2]-b.z-w*.25;if(x*x+z*z<.09){m+=mass(i);n.push(i)}}
+  for(const i of n)Q[i+1]+=BODY*lift*DT/m*H}
 function drive(b){
-  const stand=b.stance==='stand',slope=b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=stand?3.2:CRAWL[b.stance],tx=b.tx*sp,tz=b.tz*sp;
+  const stand=b.stance==='stand',slope=b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=(stand?3.2:CRAWL[b.stance])*(b.limp?.85:1),tx=b.tx*sp,tz=b.tz*sp;
   if(b.seat){const k=v=>Math.max(-3.5,Math.min(3.5,v));b.vx+=k((b.seat.x-b.x)*30-b.vx*7)*DT;b.vz+=k((b.seat.z-b.z)*30-b.vz*7)*DT}
   else if(climb(b)){}
   else if(stand){
@@ -395,8 +403,9 @@ function drive(b){
   else if(b.l>.05&&on){const dx=tx-b.vx,dz=tz-b.vz,m=Math.hypot(dx,dz)||1,a=Math.min(m,5*DT);b.vx+=dx/m*a;b.vz+=dz/m*a}
   if(!stand&&b.ground){const v=Math.hypot(b.vx,b.vz),k=v>0?Math.max(0,1-(b.l>.05?0:5*DT)/v):0;b.vx*=k;b.vz*=k}
   b.x=Math.max(-40,Math.min(40,b.x));b.z=Math.max(-40,Math.min(40,b.z))}
-function leap(b){if(b.ground||b.soft>.3){b.vy=b.ground?2.9:Math.min(3.9,Math.max(b.vy,0)+2.5);b.ground=false;b.soft=0;return true}}
-function jump(){if(me.stance!=='stand')stand('stand');else if(leap(me)){net.hops++;if(net.role)sendMove(performance.now())}}
+function leap(b){if(!b.rest&&(b.ground||b.prop>.3||b.climb>.3&&b.soft>.3)){b.rest=14;b.prop=0;b.vy=b.ground?3.2:Math.min(4.8,Math.max(b.vy,0)+3.4);b.ground=false;b.soft=0;return true}}
+function jump(){if(me.stance!=='stand')stand('stand');else if(!(me.touch&&!me.ground&&me.vy<-.3)&&leap(me))hopped();else me.want=18}
+function hopped(){me.want=0;net.hops++;if(net.role)sendMove(performance.now())}
 
 // --- Contact between a body part and the actual cloth triangles, so small things like heels and elbows leave their own dents.
 const TN=T3.length/3,TR3=new Float32Array(TN);for(let i=0;i<TN;i++){const c=[0,1,2].map(j=>R0[T3[i*3]+j]/3+R0[T3[i*3+1]+j]/3+R0[T3[i*3+2]+j]/3);TR3[i]=Math.max(...[0,1,2].map(k=>Math.hypot(...[0,1,2].map(j=>R0[T3[i*3+k]+j]-c[j]))))}
@@ -405,10 +414,25 @@ function gather(b){ // once per step: which triangles could each part reach?
   const c=Math.cos(b.face),s=Math.sin(b.face),stand=b.stance==='stand',cx=new Float32Array(PARTS.length*3);
   PARTS.forEach((p,i)=>{b.near[i].length=0;const r=partL(b,p,0),f=partL(b,p,2);cx[i*3]=b.x+c*r-s*f;cx[i*3+1]=stand?b.y+partL(b,p,1):b.ys[i];cx[i*3+2]=b.z-s*r-c*f});
   if(Math.abs(b.x)>7||Math.abs(b.z)>7)return;
-  for(let t=0;t<TN;t++){const i=T3[t*3],j=T3[t*3+1],k=T3[t*3+2],x=(P[i]+P[j]+P[k])/3,z=(P[i+2]+P[j+2]+P[k+2])/3,dx=x-b.x,dz=z-b.z;if(dx*dx+dz*dz>2.4)continue;
+  for(let t=0;t<TN;t++){const i=T3[t*3],j=T3[t*3+1],k=T3[t*3+2];if(b.trod&&(b.trod[i/3]||b.trod[j/3]||b.trod[k/3]))continue;const x=(P[i]+P[j]+P[k])/3,z=(P[i+2]+P[j+2]+P[k+2])/3,dx=x-b.x,dz=z-b.z;if(dx*dx+dz*dz>2.4)continue;
     const y=(P[i+1]+P[j+1]+P[k+1])/3;
     for(let q=0;q<PARTS.length;q++){if(stand&&!PARTS[q].foot)continue;const ex=x-cx[q*3],ey=y-cx[q*3+1],ez=z-cx[q*3+2],R=PARTS[q].r+TR3[t]+.07;if(ex*ex+ey*ey+ez*ez<R*R)b.near[q].push(t*3)}}}
 const hit=[0,0,0];
+const FLOPS=chambers.map(c=>/wall|Tower/.test(c.name)); // these fall over, so a heap of them is something to tread on, not a side to walk into
+// Is this body on slack cloth? Then there is not enough air to carry anyone, and it just gets trodden flat.
+function footing(b){
+  const cloth=Math.abs(b.x)<7&&Math.abs(b.z)<7,most=(vol<VFULL*.5?900:330)*(b.limp?1.25:1),R=b.stance==='stand'?.8:1.45;b.skin.length=0;let top=0,sum=0,n=0;
+  if(cloth&&steady<most)for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z,q=x*x+z*z;if(q>R*R)continue;b.skin.push(i);
+    if(q<.2){if(!FLOPS[HM[i/3]])top=Math.max(top,P[i+1]);if(q<.1){sum+=P[i+1];n++}}}
+  b.limp=b.skin.length>0&&n>0&&top-b.floor<(b.limp?.9:.78);
+  b.trod=null;
+  if(!b.limp&&cloth&&steady<1100&&steady>60){b.skin.length=0; // part of a wall or tower has flopped over: tread on that too, but whatever still stands keeps its bounce
+    for(let k=0;k<NT;k++){if(!FLOPS[HM[k]])continue;const i=k*3,up=R0[i+1]-BASE;if(up<.25||P[i+1]-BASE>up*.6)continue;const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<R*R){b.skin.push(i);(b.trod||(b.trod=new Uint8Array(N)))[k]=1}}}
+  const to=b.limp?Math.min(.15,.025+.3*Math.max(0,sum/n-.03)):0;b.floor+=(to-b.floor)*.12;if(b.floor<.002)b.floor=0} // lumps lift you a little as you step over them
+// Nothing may stay above a foot, or tight around a shin: it is pushed straight down, never along, so there is nothing to trip on.
+const SHIN=1.7;
+function tread(b,x,y,z,r){let n=0;for(const i of b.skin){const h=P[i+1]-y;if(h<=0||h>.85)continue;const dx=P[i]-x,dz=P[i+2]-z,d=Math.sqrt(dx*dx+dz*dz),lim=Math.max(0,d-r)*SHIN;if(h<=lim)continue;
+  P[i+1]-=Math.min(.012,h-lim);Q[i+1]=P[i+1];n++}return Math.min(3,n)}
 function pressPart(x,y,z,r,list){ // pushes the cloth out of one part; returns how hard the cloth pushes back (kg m/s)
   hit[0]=hit[1]=hit[2]=0;let n=0;
   for(const t of list){const A=T3[t],B=T3[t+1],C=T3[t+2];
@@ -436,20 +460,22 @@ function touchBody(b,grip){
   const give=(jx,jy,jz)=>{b.vx+=jx/BODY;b.vz+=jz/BODY;b.hx+=jx/BODY;b.hy+=jy/BODY;b.hz+=jz/BODY};
   if(stand){
     // legs and torso as one upright shape: catches walls, slopes and deep landings
-    const R=RAD*(.35+.65*smooth(b.blend)),base=b.y+LIFT+R,top=b.y+TALL-R,near2=R*R,lo=b.y+LIFT-.03,hi=b.y+TALL;
+    const R=RAD*(.35+.65*smooth(b.blend)),base=b.y+LIFT+R,top=b.y+TALL-R,near2=R*R,lo=b.y+(b.limp?.86:LIFT-.03),hi=b.y+TALL;
     for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z,h=x*x+z*z;
-      if(h<near2&&P[i+1]>lo&&P[i+1]<hi){const cy=Math.max(base,Math.min(top,P[i+1])),y=P[i+1]-cy,l=Math.sqrt(h+y*y)+1e-6;
+      if(h<near2&&P[i+1]>(b.trod&&b.trod[i/3]?b.y+.86:lo)&&P[i+1]<hi){const cy=Math.max(base,Math.min(top,P[i+1])),y=P[i+1]-cy,l=Math.sqrt(h+y*y)+1e-6;
         if(l<R){const k=(R-l)/l;P[i]+=x*k;P[i+1]+=y*k;P[i+2]+=z*k;const m=k*mass(i)/H;b.vy-=y*m/BODY;give(-x*m,-y*m,-z*m);touch++}}}
-    for(let q=0;q<PARTS.length;q++){if(!b.near[q].length)continue;const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
+    if(b.limp||b.trod){for(const p of PARTS)if(p.foot){const r=partL(b,p,0),f=partL(b,p,2);touch+=tread(b,b.x+c*r-s*f,b.y+partL(b,p,1)-p.r,b.z-s*r-c*f,.1)}touch+=tread(b,b.x,b.y+.02,b.z,.12)}
+    if(!b.limp)for(let q=0;q<PARTS.length;q++){if(!b.near[q].length)continue;const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
       const n=pressPart(b.x+c*r-s*f,b.y+partL(b,p,1),b.z-s*r-c*f,p.r,b.near[q]);if(n){b.vy+=hit[1]/BODY;give(...hit);touch+=n}}
     if(touch)b.vy*=grip; // energy lost into the air and fabric
-    if(b.y<=0){b.y=0;b.vy=Math.max(0,b.vy);b.ground=true}
+    if(b.y<=b.floor||b.limp&&b.vy<=0&&b.y<b.floor+.05){b.y+=Math.max(b.floor-b.y,-.002);b.y=Math.max(b.y,b.floor-.02);b.vy=Math.max(0,b.vy);b.ground=true}
   }else{
     let load=0,down=0;
     for(let q=0;q<PARTS.length;q++){const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
-      if(b.near[q].length){const n=pressPart(b.x+c*r-s*f,b.ys[q],b.z-s*r-c*f,p.r,b.near[q]);
+      if(b.limp||b.trod)touch+=tread(b,b.x+c*r-s*f,b.ys[q]-p.r,b.z-s*r-c*f,p.r*.8);
+      if(!b.limp&&b.near[q].length){const n=pressPart(b.x+c*r-s*f,b.ys[q],b.z-s*r-c*f,p.r,b.near[q]);
         if(n){const own=1/(p.m+3);b.vs[q]=(b.vs[q]+hit[1]*own)*grip;const all=hit[1]*3*own/BODY;for(let i=0;i<PARTS.length;i++)b.vs[i]+=all;give(...hit);load+=Math.max(0,hit[1]);touch+=n}}
-      if(b.ys[q]<p.r){b.ys[q]=p.r;if(b.vs[q]<0)b.vs[q]=0;down++}}
+      if(b.ys[q]<p.r+b.floor){b.ys[q]+=Math.min(.006,p.r+b.floor-b.ys[q]);if(b.vs[q]<0)b.vs[q]=0;down++}}
     // friction, then hold the pose: the low parts may tilt to follow the surface, limbs may sag a little
     const v=Math.hypot(b.vx,b.vz);if(v>1e-4&&load&&b.l<.05&&!b.seat){const k=Math.max(0,1-FRICTION*load/BODY/v);b.vx*=k;b.vz*=k}
     let C=0,lm=0,sf=0,ff=0,sr=0,rr=0,mf=0,mr=0,me_=0;const e=b.err||(b.err=new Float32Array(PARTS.length));
@@ -464,12 +490,16 @@ function touchBody(b,grip){
     b.y=C+shift;b.vy=vm;b.ground=down>2}
   {const x=b.x-TX,z=b.z-(OUT-.36),l=Math.hypot(x,z)||1;if(l<.68&&b.y<.75){b.x+=x/l*(.68-l);b.z+=z/l*(.68-l)}} // the blower is solid
   b.count+=touch}
-function beginStep(b){pose(b);drive(b);gather(b);b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
+function keepIn(b){
+  if(b.y<.95||b.y>2.2||b.x>-.25||b.x<-3.95||b.z<-2.7||b.z>2.1||steady<1300)return;const firm=Math.min(1,(steady-1300)/1200),e=-2.95-b.x,w=-1.62-b.z;
+  if(e>0){b.vx+=Math.min(22,e*70)*firm*DT;if(b.vx<0)b.vx*=1-.14*firm}
+  if(w>0){b.vz+=Math.min(22,w*70)*firm*DT;if(b.vz<0)b.vz*=1-.14*firm}}
+function beginStep(b){pose(b);footing(b);drive(b);keepIn(b);gather(b);b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
 function endStep(b){
   if(gauge>250&&b.x>BX[0]+.35&&b.x<3.7&&Math.abs(b.z)<(b.x<.21?BZ:1.8)-.4){const h=deckY(b.x,b.z);b.under=b.y<h-.42?b.under+1:0; // slipped through a seam: back up onto the skin
     if(b.under>5){const d=h+.04-b.y;b.y+=d;b.vy=0;for(let i=0;i<b.ys.length;i++){b.ys[i]+=d;b.vs[i]=0}b.under=0;ups++}}else b.under=0;
-  const t=b.touch=b.count,c=v=>Math.max(-1.5,Math.min(1.5,v));if(b.stance==='stand')b.ground=b.y<=.001;
-  surge(b,t?c(b.hx):0,t?c(b.hy-.1635):0,t?c(b.hz):0);b.px=b.hx;b.pz=b.hz;b.soft=t?Math.min(1,b.soft+.34):Math.max(0,b.soft-.08);
+  const t=b.touch=b.count,c=v=>Math.max(-1.5,Math.min(1.5,v));if(b.stance==='stand')b.ground=b.y<=b.floor+(b.limp?.05:.001);
+  surge(b,t?c(b.hx):0,t?c(b.hy-.1635):0,t?c(b.hz):0);b.px=b.hx;b.pz=b.hz;b.rest=Math.max(0,(b.rest||0)-1);if(b===me&&b.want>0){b.want--;if(b.stance==='stand'&&t&&(b.ground||b.vy>.5||b.want<1)&&leap(b))hopped()}b.prop=t&&b.hy>.05&&b.hy>.6*Math.hypot(b.hx,b.hz)?Math.min(1,(b.prop||0)+.34):Math.max(0,(b.prop||0)-.08);b.soft=t?Math.min(1,b.soft+.34):Math.max(0,b.soft-.08);
   const len=Math.hypot(b.hx,b.hy,b.hz);if(len>1e-4){b.nx=b.hx/len;b.ny=b.hy/len;b.nz=b.hz/len}listen(b)}
 const eye=new THREE.Vector3();
 function lookFrom(b){const c=Math.cos(b.face),s=Math.sin(b.face),r=b.L[0],f=b.L[2]+(b.stance==='laid'?0:.06),k=b.stance==='stand'?1:0;return eye.set(b.x+c*r-s*f*(1-k),(k?b.y+b.L[1]:b.ys[0])-.02+(b.stance==='laid'?.09:0),b.z-s*r-c*f*(1-k))}
@@ -598,7 +628,7 @@ const fan=new THREE.Group();let spin=0;
 const ray=new THREE.Raycaster(),dir=new THREE.Vector3();
 function aim(max){camera.updateMatrixWorld();camera.getWorldDirection(dir);geo.computeBoundingSphere();ray.set(camera.position,dir);ray.far=max+(outside?zoom:0);return ray.intersectObject(solid)[0]}
 function near(p,r){const o=[];for(let i=0;i<N*3;i+=3){const d=Math.hypot(P[i]-p.x,P[i+1]-p.y,P[i+2]-p.z);if(d<r)o.push([i,Math.exp(-d*d*4/(r*r))])}return o}
-function shove(x,y,z,dx,dy,dz){const l=Math.hypot(dx,dy,dz)||1;for(const [i,w] of near({x,y,z},.6)){Q[i]-=dx/l*.09*w;Q[i+1]-=dy/l*.09*w;Q[i+2]-=dz/l*.09*w}ears.hits.push([.45,x,y,z])}
+function shove(x,y,z,dx,dy,dz){const l=Math.hypot(dx,dy,dz)||1;for(const [i,w] of near({x,y,z},.6)){Q[i]-=dx/l*.09*w;Q[i+1]-=dy/l*.09*w;Q[i+2]-=dz/l*.09*w}for(let i=0,t=0;i<6;i++,t+=.02+Math.random()*.03)ears.creaks.push([ears.now+t,CREAK*.45*Math.min(1.6,spread(.5)),x,y,z,5])}
 function push(){const h=aim(5);if(h){const a=[h.point.x,h.point.y,h.point.z,dir.x,dir.y,dir.z];shove(...a);tell(['push',...a.map(r2)])}
   if(h)me.shove=[-dir.x*2.5,-dir.z*2.5]}
 let outside=false,turn=null,zoom=3.1,clear=3.1,bobY=1.6;
@@ -621,7 +651,7 @@ function pull(){camera.getWorldDirection(dir);const e=lookFrom(me),x=e.x+dir.x*h
 /* ---------- 8. Sound. All made live from the physics; there are no recordings. ---------- */
 const MIX={all:.8,outside:.7,blower:.7,castle:.7,whistle:.5};
 try{Object.assign(MIX,JSON.parse(localStorage.getItem('castle-sound')||'{}'))}catch{}
-const LEAKS=[.05,.22,.4,.57,.74,.93].map(f=>sewn[Math.floor(f*sewn.length)][0]*3); // six spots on the seams that let a little air out
+const LEAKS=[[-3.1,1.55,-1.95],[-.5,1.5,-1.95],[-3.3,1.3,1.75],[.1,1.15,1.8],[1.6,1.65,-1.75],[1.4,1.7,.05]].map(([x,y,z])=>{let b=0,d=9;for(const [i] of sewn){const e=Math.hypot(pos[i][0]-x,pos[i][1]-y,pos[i][2]-z);if(e<d){d=e;b=i}}return b*3}); // six stitched spots at ear height that let a little air out
 function makeSound(ctx){
   const R=Math.random,rnd=(a,b)=>a+R()*(b-a),sr=ctx.sampleRate;
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=6;lim.connect(ctx.destination);
@@ -633,8 +663,6 @@ function makeSound(ctx){
   const out=gain(0,lim),bus={};for(const k of ['outside','blower','castle','whistle'])bus[k]=gain(MIX[k],out);
   const buffer=(sec,ch,fill)=>{const b=ctx.createBuffer(ch,Math.floor(sec*sr),sr);for(let c=0;c<ch;c++)fill(b.getChannelData(c));return b};
   const white=[buffer(6.1,1,d=>{for(let i=0;i<d.length;i++)d[i]=R()*2-1}),buffer(7.7,1,d=>{for(let i=0;i<d.length;i++)d[i]=R()*2-1})];
-  // Crackle: thousands of tiny random ticks, the raw material of stiff cloth rubbing on itself.
-  const crackle=buffer(5.3,1,d=>{for(let n=0;n<5.3*420;n++){const a=.15+.85*R()**3,len=sr*rnd(.0015,.011),s=Math.floor(R()*(d.length-len*6));for(let i=0;i<len*5;i++)d[s+i]+=(R()*2-1)*a*Math.exp(-i/len)}});
   const loop=(b,to,rate=1)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,R()*3);return s};
   const to=(param,v,tc=.06)=>param.setTargetAtTime(v,ctx.currentTime,tc);
 
@@ -665,62 +693,46 @@ function makeSound(ctx){
   const intake=place(TX+.25,.4,OUT-.36,.9,1.15,bus.blower),suck=gain(0,intake);
   const suckTone=filt('lowpass',4200,.3,filt('highpass',170,.4,filt('peaking',950,.7,suck,4)));loop(white[0],suckTone);
   const motor=gain(0,intake),mo=osc('triangle',98,filt('lowpass',260,.5,motor)),blade=gain(0,intake),bo=osc('sine',343,blade);
-  /* Air rushing down the tube and spreading inside, lower and softer than the intake. */
-  const mouth=place(TX,.35,-2,.9,1.1,bus.blower),rush=gain(0,mouth),rushTone=filt('bandpass',330,.55,rush);loop(white[1],rushTone);loop(white[0],filt('lowpass',150,.5,gain(.8,rush)),.8);
-  const flutter=osc('sine',6.3,gain(.0,rush.gain));
-
-  /* Taut skin and baffles: a few drum-like notes, faintly shivered by the moving air. */
-  const body=[[-1.5,.5,0,[52,79,118,171,236]],[2.2,.8,0,[44,68,103,149,212]]].map(([x,y,z,fs],i)=>{const p=place(x,y,z,1.6,1,bus.castle),g=gain(0,p);
-    return {g,p,tones:fs.map((f,k)=>{const b=filt('bandpass',f,26,gain([1,1,.9,.7,.5][k]*3.2,g));loop(white[(i+k)%2],b,.9+k*.05);return [b,f]})}});
-
   /* Seam leaks: thin breathy whistles that you only find when you put your ear near them. */
   const leaks=LEAKS.map((n,i)=>{const p=place(0,0,0,.4,1.7,bus.whistle),g=gain(0,p),f=[7350,8800,9650,8100,10400,7800][i];
     const b=filt('bandpass',f,70,gain(5,g));loop(white[i%2],b);const o=osc('sine',f,gain(.05,g));osc('sine',rnd(.13,.4),gain(f*.006,o.detune?o.frequency:o.frequency));osc('sine',rnd(.2,.5),gain(0,g.gain));return {n,p,g,b,o,f}});
 
-  /* Rubbing: thick, stretchy skin. It grips and lets go many times a second, like a thumb drawn across a balloon, and the hollow space behind rounds it off. */
-  const rub=gain(0,bus.castle),hollow=[[230,2.2,1],[470,2.6,.95],[860,3,.45]].map(([f,q,g])=>filt('bandpass',f,q,gain(g,rub)));
-  const intoHollow=v=>{const g=ctx.createGain();g.gain.value=v;hollow.forEach(h=>g.connect(h));return g};
-  const wander=(b,f,v,to)=>loop(b,filt('lowpass',f,.5,gain(v,to))); // slow random drift
-  loop(white[1],filt('lowpass',1300,.3,intoHollow(1.5)));loop(crackle,filt('lowpass',900,.3,intoHollow(.35)),.6);loop(white[0],filt('bandpass',2300,.5,gain(.11,rub)));loop(crackle,filt('bandpass',2000,.6,gain(.13,rub)),.7);
-  const stick=gain(.1,intoHollow(1)),drag=osc('sawtooth',170,filt('lowpass',1500,.4,stick));wander(white[0],7,900,drag.frequency);wander(white[1],11,4,stick.gain);
-  const folds=[[-1.5,.4,0],[2.2,.5,0]].map(([x,y,z],i)=>{const g=gain(0,place(x,y,z,1.8,1,bus.castle)),f=filt('bandpass',480,.8,g);loop(crackle,filt('lowpass',900,.3,gain(1.5,f)),.5+.09*i);loop(white[1-i],gain(.55,f));loop(crackle,filt('bandpass',1900,.5,gain(.16,g)),.6);loop(white[i],filt('lowpass',300,.4,gain(.3,g)));return {g,f}});
-  function squeak(v){const t=ctx.currentTime,o=ctx.createOscillator(),e=ctx.createGain(),q=ctx.createOscillator(),w=ctx.createGain(),f=rnd(230,520),d=rnd(.13,.36),bend=rnd(.82,1.3);o.type='sawtooth';
-    o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*bend,t+d*.6);o.frequency.linearRampToValueAtTime(f*bend*rnd(.85,1),t+d);q.frequency.value=rnd(19,34);w.gain.value=f*.035;q.connect(w);w.connect(o.frequency); // a little judder, as the skin grips and slips
-    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+d*.25);e.gain.linearRampToValueAtTime(v*.7,t+d*.7);e.gain.linearRampToValueAtTime(0,t+d);o.connect(filt('lowpass',1700,.5,filt('bandpass',f*1.9,1.6,e)));e.connect(bus.castle);for(const n of [o,q]){n.start(t);n.stop(t+d+.02)}}
-  // Landing: no boom, only cloth being brushed and pressed.
-  function scuff(v,x,y,z){const t=ctx.currentTime,p=place(x,y,z,1.4,.8,bus.castle),e=ctx.createGain(),d=.1+.12*v;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.2*v,t+.018);e.gain.exponentialRampToValueAtTime(.0005,t+d+.1);e.connect(p);
-    for(const [b,f,g] of [[crackle,900,1.25],[white[1],700,.36]]){const n=ctx.createBufferSource();n.buffer=b;n.connect(filt('bandpass',f,.6,gain(g,e)));n.start(t,R()*4,d+.15)}}
-  let run=0,clock=0,sq=0;
+  // Creaks: taut vinyl does not slide smoothly. It grips, stretches and lets go in soft pops a few thousandths of a second long, a few hundredths apart.
+  const SHAPE=[[150,-31],[250,-26],[360,-27],[510,-26],[725,-34],[1025,-37],[1450,-38.5],[2050,-43],[2900,-49],[3600,-56]]; // loudness by pitch, measured from the real thing, with the deepest thud left out
+  const pops=[...Array(16)].map(()=>buffer(.07,1,d=>{
+    for(let k=0;k<44;k++){const f=150*(24**((k+R())/44)),j=SHAPE.findIndex(q=>q[0]>f),[a,b]=j<1?[SHAPE.at(-1),SHAPE.at(-1)]:[SHAPE[j-1],SHAPE[j]],u=a===b?0:Math.log(f/a[0])/Math.log(b[0]/a[0]),amp=10**((a[1]+(b[1]-a[1])*u+26)/20)*rnd(.3,1.5),ph=R()*6.283,fall=.0035+.0045*(150/f)**.5,up=rnd(.002,.004);
+      for(let i=0;i<d.length;i++){const s=i/sr;d[i]+=amp*Math.sin(6.283*f*s+ph)*(s<up?.5-.5*Math.cos(Math.PI*s/up):Math.exp(-(s-up)/fall))}}
+    let m=0;for(const v of d)m=Math.max(m,Math.abs(v));for(let i=0;i<d.length;i++)d[i]*=(1-i/d.length)/m}));
+  const spots=[...Array(6)].map(()=>place(0,0,0,1.4,.8,bus.castle));
+  function creak(v,x,y,z,who,late){const t=ctx.currentTime+late,n=ctx.createBufferSource(),p=spots[who%6];move(p,x,y,z);n.buffer=pops[Math.floor(R()*16)];n.playbackRate.value=rnd(.8,1.25);n.connect(gain(v,p));n.start(t)}
+  let run=0,clock=0;
   return {ctx,bus,out,
     volume(){to(out.gain,muted?0:MIX.all*1.5,.25);for(const k in bus)to(bus[k].gain,MIX[k],.1)},
     update(dt,s){
       const t=ctx.currentTime,L=ctx.listener,cp=Math.cos(s.pitch),f=[-Math.sin(s.yaw)*cp,Math.sin(s.pitch),-Math.cos(s.yaw)*cp],u=[Math.sin(s.yaw)*Math.sin(s.pitch),cp,Math.cos(s.yaw)*Math.sin(s.pitch)];
       if(L.positionX){L.positionX.value=s.x;L.positionY.value=s.y;L.positionZ.value=s.z;L.forwardX.value=f[0];L.forwardY.value=f[1];L.forwardZ.value=f[2];L.upX.value=u[0];L.upY.value=u[1];L.upZ.value=u[2]}
       else{L.setPosition(s.x,s.y,s.z);L.setOrientation(...f,...u)}
-      for(const h of s.hits.splice(0))scuff(...h);
+      {const c=s.creaks.splice(0);for(const [when,...q] of c)if(when>s.now-.2)creak(...q,when-Math.max(c[0][0],s.now-.2))}
       if((clock+=dt)<.045)return;const d=clock;clock=0;
       run+=((s.on?1:0)-run)*(1-Math.exp(-d/(s.on?.9:1.6)));// winds up in a second or two, winds down slower
       if(t>nextBird){bird();nextBird=t+rnd(2.5,9)}
       const sp=s.speed,speed=.725*sp,p=Math.max(0,Math.min(1.1,s.press));
       to(suck.gain,run*run*.155*sp*sp);to(suckTone.frequency,900+3600*run*speed);to(motor.gain,run*.02*(.3+.7*sp));to(blade.gain,run*run*.0025*sp*sp);to(mo.frequency,20+78*run*sp);to(bo.frequency,60+300*run*speed);
-      to(rush.gain,.62*Math.min(1,Math.sqrt(s.flow))+.045*run*sp+.42*Math.min(1,Math.sqrt(s.vent/.5)));to(rushTone.frequency,260+240*Math.min(1,(s.flow*.5+s.vent)/.6)+90*p);
-      body.forEach((b,i)=>{to(b.g.gain,p*p*(.02*run+.006),.03);for(const [n,f] of b.tones)to(n.frequency,f*(.62+.38*Math.sqrt(p)))});
       const hiss=Math.max(0,(p-.35)/.65)**1.3;
-      for(const w of leaks){move(w.p,P[w.n],P[w.n+1],P[w.n+2]);to(w.g.gain,hiss*.055);const f=w.f*(.88+.12*p);to(w.b.frequency,f);to(w.o.frequency,f)}
-      const touch=Math.min(1,s.touch/70),slip=Math.min(1.4,s.slip/2.6);to(rub.gain,touch*slip*.33,.05);to(drag.frequency,120+130*slip);hollow.forEach((h,i)=>to(h.frequency,[230,470,860][i]*(.85+.25*slip+.1*p)));
-      if(touch>.15&&slip>.25&&t>sq&&R()<d*2.2*slip*p){squeak(.02+.03*slip*R());sq=t+rnd(.12,.6)}
-      folds.forEach((b,i)=>{const v=Math.min(1,Math.max(0,s.cloth[i]-.007)/.16);to(b.g.gain,v**.6*(.42-.15*p),.12);to(b.f.frequency,360+420*v)})}}}
+      for(const w of leaks){move(w.p,P[w.n],P[w.n+1],P[w.n+2]);const near=Math.max(0,Math.min(1,(1-Math.hypot(P[w.n]-s.x,P[w.n+1]-s.y,P[w.n+2]-s.z))/.6));to(w.g.gain,hiss*.055*near);const f=w.f*(.88+.12*p);to(w.b.frequency,f);to(w.o.frequency,f)}
+    }}}
 // What the ears need to know, gathered from the physics.
-const ears={hits:[],cloth:[0,0],touch:0,slip:0};const was=new Float32Array(Math.ceil(NT*3/57)*3);let snd=null,muted=false,listenN=0;
-function listen(b){ // once per physics step for each body
-  const n=b.touch,[x0,y0,z0]=b.v0,h=Math.hypot(x0,z0);
-  if(n&&b.air>5){const v=Math.min(1.2,Math.max(-y0/4.5,h/6));if(v>.2)ears.hits.push([v,b.x,b.y,b.z])}
-  b.air=n?0:b.air+1;if(b!==me)return;
-  ears.touch+=(n/SUB*10-ears.touch)*.3;ears.slip+=((n?Math.hypot(b.vx,b.vy*.6,b.vz):0)-ears.slip)*.25;
-  if(++listenN%6===0){ // how far sampled points have really travelled in the last tenth of a second
-    const v=[0,0],c=[0,0];for(let q=0,i=0;i<NT*3;i+=57,q+=3){const g=P[i]<.25?0:1;v[g]+=Math.hypot(P[i]-was[q],P[i+1]-was[q+1],P[i+2]-was[q+2]);c[g]++;was[q]=P[i];was[q+1]=P[i+1];was[q+2]=P[i+2]}
-    for(let g=0;g<2;g++){const m=v[g]/Math.max(1,c[g])/(6*DT);if(m<2)ears.cloth[g]+=(m-ears.cloth[g])*.4}}}
-function heard(){return Object.assign(ears,{x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,flow:Math.max(0,flow),vent:venting,press:gauge/PMAX})}
+const ears={creaks:[],now:0};let snd=null,muted=false;
+// How far has this body dragged or pressed the skin since it last let go? Quick, heavy movement gives a tight cluster of pops, shifting your weight only the odd one.
+const spread=s=>Math.exp(s*(Math.random()+Math.random()+Math.random()-1.5)*2);
+function strain(b){
+  const h=Math.hypot(b.vx,b.vz),step=b.stance==='stand'&&b.l>.05?Math.max(0,Math.sin(b.walk*2))**2*.45:b.stance==='stand'?.6:.5,v=Math.abs(b.vy)*(b.stance==='stand'?1:.8)+h*step;
+  if(v<.14)return;b.pull=(b.pull||0)+1.1*Math.tanh(v/.75)*DT;let at=0;
+  while(b.pull>(b.give||.022)){b.pull-=b.give||.022;b.give=Math.max(.012,.022*spread(.45));at++;
+    if(ears.creaks.length<30)ears.creaks.push([ears.now+Math.random()*DT,CREAK*(.22+.78*Math.min(1,v/2.4))*Math.min(1.6,spread(.5))*(b.limp?.3:.4),b.x,b.y,b.z,Math.max(0,bodies.indexOf(b))])}}
+const CREAK=.24;
+function listen(b){if(b===me)ears.now+=DT;if(b.touch)strain(b)} // once per physics step for each body
+function heard(){return Object.assign(ears,{x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PMAX})}
 
 /* ---------- 7. Controls ---------- */
 const setSpeed=v=>{SPEED=v;$('blow').value=v*100;const o=$('blowv');if(o)o.value=Math.round(v*100)+'%'};
@@ -730,7 +742,7 @@ function home2(){held=null;$('grab').setAttribute('aria-pressed',false);const [x
 function reset(){home2();if(net.role)return;setSpeed(1);setAir(0,true);lay()} // with friends around, only you go back to the start
 $('reset').onclick=reset;$('push').onclick=push;$('grab').onclick=grab;$('jump').onpointerdown=e=>{e.preventDefault();jump()};$('jump').onclick=e=>{if(!e.detail)jump()};
 // Sound: browsers only allow it after a click, tap or key press.
-{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower and air'],['castle','Skin and rubbing'],['whistle','Seam whistle']]){
+{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower'],['castle','Skin creaks'],['whistle','Seam whistle']]){
   const l=document.createElement('label'),i=document.createElement('input');l.textContent=name;l.htmlFor=i.id='vol-'+k;Object.assign(i,{type:'range',min:0,max:1,step:.01});i.value=MIX[k];
   i.oninput=()=>{MIX[k]=+i.value;snd?.volume();try{localStorage.setItem('castle-sound',JSON.stringify(MIX))}catch{}};box.append(l,i)}
  const m=document.createElement('button');m.id='mute';m.className='quiet';m.textContent='Mute (M)';m.setAttribute('aria-pressed','false');m.onclick=()=>mute();box.append(m)}
@@ -816,7 +828,7 @@ function phoneBar(){ // four times a second
 STANCES.forEach(([k,name])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=name;b.setAttribute('aria-pressed',k==='stand');b.onclick=()=>{stand(k);strip(false)};$('stances').append(b)});
 {const b=document.createElement('button');b.textContent='Close';b.onclick=()=>strip(false);$('stances').append(b)}
 function strip(on){$('stances').hidden=!on;$('dock').hidden=on;$('stance').setAttribute('aria-expanded',on)}$('stance').onclick=()=>strip(true);
-function wake(){try{if(!snd){snd=makeSound(new (window.AudioContext||window.webkitAudioContext)());snd.volume()}if(snd.ctx.state!=='running'&&!document.hidden)snd.ctx.resume()}catch(e){console.warn('No sound here:',e)}}
+function wake(){try{if(!snd){snd=makeSound(new (window.AudioContext||window.webkitAudioContext)());ears.creaks.length=0;snd.volume()}if(snd.ctx.state!=='running'&&!document.hidden)snd.ctx.resume()}catch(e){console.warn('No sound here:',e)}}
 for(const t of ['click','touchend','keydown'])addEventListener(t,wake,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(snd)document.hidden?snd.ctx.suspend():snd.ctx.resume()});
 
@@ -855,7 +867,7 @@ addEventListener('resize',size);
 // Browsers link directly to whoever started the castle (WebRTC). A public matchmaking service introduces them by code.
 // Nobody streams the castle: each browser runs its own, and only players' movements, pushes and the blower are shared.
 // So every friend is a real 67 kg body on your castle, and their bounces shake you.
-const LINK={lib:'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js',sri:'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu',prefix:'park-bouncy-castle-1-',max:6,build:'2-'+N};
+const LINK={lib:'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js',sri:'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu',prefix:'park-bouncy-castle-1-',max:6,build:$('ver').textContent+'-'+N};
 const LETTERS='23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0/O or 1/I/L to mix up
 const net={role:null,peer:null,links:new Map(),id:0,code:'',sent:0,hops:0};
 const num=(v,lo,hi)=>typeof v==='number'&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):null;
