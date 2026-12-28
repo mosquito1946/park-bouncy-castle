@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Inflatable Lab castle test</title>
+<title>Inflatable Lab</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#9ccbe8">
 <meta name="claude:search" content="A 3D inflatable sandbox. Pump air in with the blowers, watch the fabric rise under real air pressure and fold down under gravity when it deflates, then walk around and bounce. Choose a big teal, coral and yellow sensory arena with three slides, squeeze rollers, a pillar forest, a quiet cave, jump blocks and soft balls, or a smaller bouncy castle. Seven ways to stand, sit or lie down, sound sliders, an in-game phone for settings, and shared play with friends by code.">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inflatable Lab">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inflatable Lab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#9ccbe8;font:16px/1.45 system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
@@ -15,7 +16,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffcf4d;outline-offse
 #note{left:50%;top:34%;transform:translateX(-50%);width:max-content;max-width:80vw}
 #dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fffc;border-radius:50%;box-shadow:0 0 3px #000a}
 #joy{position:absolute;width:130px;height:130px;border:2px solid #ffffff88;border-radius:50%;background:#132c3b66;transform:translate(-50%,-50%);display:none}
-#stick{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffffffc0;left:50%;top:50%;margin:-28px}
+#joy.run{border-color:#ffcf4d;background:#7a5a1099}#stick{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffffffc0;left:50%;top:50%;margin:-28px}
 /* on-screen actions, for thumbs */
 #acts,#stances,#call,#chatBtn{pointer-events:auto}#acts button,#stances button,#call,#chatBtn{background:#173e59e6;border:1px solid #ffffff50;border-radius:14px;min-height:52px;padding:8px 10px}
 #acts button:active,#stances button:active,#call:active,#chatBtn:active,#acts [aria-pressed=true],#stances [aria-pressed=true],#acts [aria-expanded=true]{background:#39799c}
@@ -55,6 +56,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(max-width:600px){#phone{right:50%;margin-right:calc(var(--pw)/-2);--pw:min(92vw,360px);height:min(76vh,620px);bottom:max(8px,env(safe-area-inset-bottom))}#phone.big{--pw:94vw;height:84vh}}
 @media(max-height:480px){#phone{height:calc(100vh - 12px);bottom:6px;border-radius:30px;padding:7px}#glass{border-radius:24px}#home{padding:12px;gap:8px}.app i{width:56px;height:56px;border-radius:16px}#stances{grid-template-columns:1fr 1fr;width:330px}#acts button{min-height:46px}#jump{min-height:52px!important}}
 @media(prefers-reduced-motion:reduce){#phone,#phone.away{transition:none}}
+/* with a controller in your hands */
+body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-offset:2px;box-shadow:0 0 0 2px #12313a}body.pad #acts{display:none}body.pad #call kbd,body.pad #chatBtn kbd,body.pad #vote kbd{display:inline-block!important}body.pad .phrases kbd{display:none!important}
 /* castle chat */
 #bubs{position:absolute;inset:0;overflow:hidden}
 .bub{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,62vw);background:#fffdf6;color:#16242b;border:3px solid var(--b);border-radius:18px;padding:7px 13px 8px;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere;transform-origin:50% 100%;visibility:hidden}
@@ -70,11 +73,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 .sayNote{margin:8px 2px 0;font-size:15px}.sayNote:empty{display:none}#talk .allow{margin-top:10px;background:none;border:1px solid #ffffff70}#talkEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}#talkEnd p{margin:0 2px;font-size:14px;color:#d6e3ea}#talkOff{margin-left:auto;flex:none}
 #talk:not([hidden])~#wide{display:none!important}
 @media(hover:none){#talk{bottom:auto;top:max(10px,env(safe-area-inset-top))}#feed{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 92px);max-width:64vw}}
-@media(hover:none) and (max-height:480px){.phrases{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x}.phrases button{flex:none!important;white-space:nowrap}}
+@media(hover:none) and (max-height:480px){.phrases{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;padding:6px;margin-inline:-6px}.phrases button{flex:none!important;white-space:nowrap}}
 #msgLog{display:flex;flex-direction:column;gap:7px;max-height:min(250px,34vh);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}#msgLog p{align-self:flex-start;max-width:86%;margin:0;background:#e9e2d3;border-radius:15px 15px 15px 4px;padding:6px 12px 7px;overflow-wrap:anywhere;line-height:1.3}#msgLog b{display:block;font-size:.8em}#msgLog .you{align-self:flex-end;background:#2f7733;color:#fff;border-radius:15px 15px 4px 15px}
 #msgSay .sayRow{margin-top:12px}#msgSay button{width:auto;margin:0;min-height:44px;padding:6px 12px}#msgSay .phrases button{background:#e4ded0;color:#1c2a30}
 #msgWho{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#msgWho li{display:flex;align-items:center;gap:8px}#msgWho span{width:20px;height:20px;border-radius:50%;flex:none}#msgWho strong{flex:1;min-width:0}#msgWho button{width:auto;margin:0;min-height:44px;padding:6px 12px}
 .body .tick{justify-content:flex-start;align-items:center;margin-top:16px}.tick input{width:24px;height:24px;flex:none;accent-color:var(--c)}
+#install{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:4px;border-radius:24px;background:#ffffffd9;color:#12313a;font-size:.95em}#install svg{width:24px;height:24px}#install:active{background:#fff}
 #home i{position:relative}#palBadge{background:#1d7a3a!important}.pip{position:absolute;right:-7px;top:-7px;min-width:25px;height:25px;border-radius:13px;background:#c22f2f;border:2px solid #fff;font:700 13px/21px system-ui;text-align:center;padding:0 4px}
 /* full screen, for small screens */
 #wide{display:none;position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:50px;height:50px;place-items:center;border-radius:14px;background:#173e59e6;border:1px solid #ffffff50;pointer-events:auto}#wide:active{background:#39799c}#wide svg{width:26px;height:26px}
@@ -85,7 +89,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.30</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.31</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -125,6 +129,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 <button id="stow">Put phone away</button></div></div>
 <button id="wide"></button></div>
 <script>
+let ASK=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ASK=e;self.showInstall?.()}); // the browser may offer to install before the game has loaded
 // If the 3D part cannot start, say so instead of loading for ever.
 function sorry(t){document.getElementById('why').textContent=t;document.getElementById('sorry').hidden=false;document.getElementById('hud').hidden=true}
 const NO_LOAD='Part of the game didn’t load. Check your connection, then refresh the page.';setTimeout(()=>{if(!self.CASTLE_UP&&document.getElementById('sorry').hidden)sorry(NO_LOAD)},20000);
@@ -476,8 +481,8 @@ let nn=0;
 // Every player is a 67 kg body made of 20 soft-edged parts. Weight is carried by whichever parts touch, so the same
 // weight on two feet digs in, and spread along a back it barely dents.
 const BODY=67,RAD=.3,TALL=1.7,LIFT=.12;
-const FEET=1.7,CLOTHES=.7,WIPED=.04; // bare feet or socks on vinyl, clothes on vinyl, and a wipe-clean slide lane
-const keys=new Set(),stick={x:0,y:0};let yaw=0,pitch=-.03;
+const RUN=4.8,FEET=1.7,CLOTHES=.7,WIPED=.04; // bare feet or socks on vinyl, clothes on vinyl, and a wipe-clean slide lane
+const keys=new Set(),stick={x:0,y:0},padWalk={x:0,y:0};let padOn=false;let yaw=0,pitch=-.03;
 const JOINTS=['head','neck','chest','pelvis','shoulder','elbow','hand','hip','knee','ankle','toe'],MIDDLE=4;
 // Joint positions for a 1.72 m person, right side: [right, up from the surface, forward]. The left side mirrors it.
 const POSES={
@@ -527,10 +532,12 @@ function holdPhone(b){ // right hand comes up in front of the chest
   for(const [n,t] of [['elbow',el],['hand',ha]])for(let j=0;j<3;j++)L[jr(n)*3+j]+=(t[j]-L[jr(n)*3+j])*b.hold}
 function intent(){
   me.phone=phoneOut;
-  let sx=stick.x+(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'));
-  let f=stick.y+(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'));
+  let sx=stick.x+padWalk.x+(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'));
+  let f=stick.y+padWalk.y+(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'));
   const l=Math.hypot(sx,f);if(l>1){sx/=l;f/=l}
+  me.run=me.stance==='stand'&&l>.6&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||!!stick.run||!!padWalk.run);
   me.l=Math.min(1,l);me.tx=Math.cos(yaw)*sx-Math.sin(yaw)*f;me.tz=-Math.sin(yaw)*sx-Math.cos(yaw)*f;
+  if(me.run&&me.touch&&me.px*me.tx+me.pz*me.tz<-.03*me.l)me.blockedAt=20;if(me.blockedAt>0){me.blockedAt--;me.run=false} // nobody sprints while leaning on a wall
   if(me.stance==='stand')me.face=yaw;else if(l>.05&&!me.seat){let d=(yaw-me.face)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;me.face+=d*.03}}
 const CRAWL={kneel:.7,cross:.3,vee:.35,wall:0,laid:.2,prone:.6};
 // Height of the skin of the bed, slides and blocks at a spot on the ground, or -1 if there is none.
@@ -581,7 +588,7 @@ function plant(b){
   if(!b.spot){const n=(stand?b.close:Array.from({length:NT},(_,k)=>k*3)).filter(i=>{const x=P[i]-b.x,z=P[i+2]-b.z;return x*x+z*z<(stand?.16:.36)&&Math.abs(P[i+1]-b.y)<(stand?.25:.4)});if(n.length<4)return;const [x,z]=mid(n);b.spot={n,x:b.x-x,z:b.z-z,stance:b.stance}}
   const [x,z]=mid(b.spot.n),ex=x+b.spot.x-b.x,ez=z+b.spot.z-b.z,d=Math.hypot(ex,ez);if(d>.6){b.spot=null;return}if(d>.01){const k=Math.min(.9,d*5)/d;b.wx+=ex*k;b.wz+=ez*k}}
 function drive(b){
-  const stand=b.stance==='stand',flat=b.ground||b.limp,slope=!flat&&b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=(stand?3.2:CRAWL[b.stance])*(b.limp?.85:1)*(M.squeeze&&b.touch&&!b.limp&&M.squeeze.some(([x0,x1,z0,z1])=>b.x>x0&&b.x<x1&&b.z>z0&&b.z<z1)?.5:1),tx=b.tx*sp,tz=b.tz*sp;
+  const stand=b.stance==='stand',flat=b.ground||b.limp,slope=!flat&&b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=(stand?b.run?RUN:3.2:CRAWL[b.stance])*(b.limp?.85:1)*(M.squeeze&&b.touch&&!b.limp&&M.squeeze.some(([x0,x1,z0,z1])=>b.x>x0&&b.x<x1&&b.z>z0&&b.z<z1)?.5:1),tx=b.tx*sp,tz=b.tz*sp;
   // On the skin your feet do the walking: they grip it and push, so you move relative to the skin rather than to the ground.
   const held=b.feet>0&&!flat;if(b.feet)b.feet--;b.wx=tx;b.wz=tz;hold2(b);plant(b);
   if(b.seat){const k=v=>Math.max(-3.5,Math.min(3.5,v));b.vx+=k((b.seat.x-b.x)*30-b.vx*7)*DT;b.vz+=k((b.seat.z-b.z)*30-b.vz*7)*DT}
@@ -721,7 +728,7 @@ function step(){
   airflow();
   {const p=Math.max(0,gauge);{const a=addedAt(p);added+=(a-added)*(a>added?.3:.04)}taut+=(1-Math.exp(-p/350)-taut)*.04;weigh();recut()} // how taut the skin is, from 0 to 1
   const drag=Math.exp(-(2.2+(DRAG-2.2)*taut)*H),g=9.81*H*H,grip=Math.exp(-2.3*H);beatNo++;
-  beat+=DT*2*Math.PI*6.3;spun+=((level>0?1:0)-spun)*.02;intent();personalSpace();for(const b of bodies){if(b!==me)guide(b);beginStep(b)}if(balls.length)readyBalls();CORE.limits();sink();if(taut<.8)CORE.reach();if(!M.restPasses||beatNo&1||!nn)nn=CORE.neighbours(gauge<400?1:0); // slow-moving layers only need looking up every other step
+  beat+=DT*2*Math.PI*6.3;spun+=((level>0?1:0)-spun)*.02;intent();slidey();personalSpace();for(const b of bodies){if(b!==me)guide(b);beginStep(b)}if(balls.length)readyBalls();CORE.limits();sink();if(taut<.8)CORE.reach();if(!M.restPasses||beatNo&1||!nn)nn=CORE.neighbours(gauge<400?1:0); // slow-moving layers only need looking up every other step
   CORE.settle(.05+.2*(1-taut)**4);
   for(let q=0;q<SUB;q++){
     CORE.fly(drag,g);
@@ -886,6 +893,23 @@ function stand(k){ // the player's own change of stance
   const ok=setStance(me,k);say(ok?'':'Move closer to an upright wall first');
   if(ok){turn=k==='wall'?[me.face,-.12]:k==='laid'?[yaw,.75]:k==='stand'?null:[yaw,Math.min(pitch,-.05)]}
   document.querySelectorAll('#stances button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===me.stance));return ok}
+// Going down a slide you drop into it, on your back or sitting with your knees up, whichever comes up, and get to your feet again at the bottom.
+// Once in a while you trip instead, and go down on your front. Running about on the bed can trip you up too, but very rarely.
+let ride=null,rideRest=0;const shown=()=>document.querySelectorAll('#stances button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===me.stance)),LANE=M.glides?[0,1]:[1,0]; // which way the slides run
+const RISK={slide:.08,run:1/(60*80)}; // one slide in twelve; about once in 80 seconds of running
+function goDown(k,face,trip){if(!setStance(me,k))return;ride={k,face,trip,slow:0,t:0};shown();if(trip){say('Whoops!',1400);thump()}}
+const thump=()=>rumble(.9,180);
+function slidey(){
+  const b=me,on=slippery(b)&&b.touch>0,[dx,dz]=LANE;
+  if(ride){ // on the way down
+    if(b.stance!==ride.k){ride=null;rideRest=30;return} // you chose something else: that stands until you are off the slide
+    const d=Math.atan2(Math.sin(ride.face-b.face),Math.cos(ride.face-b.face)),lane=slippery(b);b.face+=d*.16;ride.t++;ride.slow=Math.hypot(b.vx,b.vz)<.5||!lane&&!ride.trip?ride.slow+1:0;
+    if(ride.slow>(lane&&b.y>1?70:ride.trip?45:18)||b.limp){ride=null;rideRest=30;setStance(b,'stand');shown()}return}
+  if(b.stance!=='stand'||b.seat||b.limp||taut<.4||b.climb>.1){rideRest=Math.max(0,rideRest-1);return}
+  if(COMFY.trips&&b.run&&b.feet>0&&!on&&!b.hug&&Math.hypot(b.vx,b.vz)>3.6&&Math.random()<RISK.run){goDown('prone',b.face,true);return}
+  if(rideRest>0){rideRest=on?30:rideRest-1;return}
+  if(!COMFY.slidey||!on||b.ny>.975||b.vy>.2||b.vx*dx+b.vz*dz<.9||b.tx*dx+b.tz*dz<-.25)return; // only downhill, and not while you are heading back up
+  const trip=COMFY.trips&&Math.random()<RISK.slide;goDown(trip?'prone':Math.random()<.5?'laid':'vee',Math.atan2(-dx,-dz),trip)}
 let sayT=0;function say(t,ms=3500){$('note').textContent=t;$('note').hidden=!t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>{$('note').hidden=true},ms)}
 function grab(){const o=reachable3(me);if(me.hug){letGo(me);say('')}else if(!held&&o){hug(me,o);say('')}else if(held)held=null;else{const h=aim(3);if(h)held={n:near(h.point,.3).map(([i,w])=>[i,w,P[i]-h.point.x,P[i+1]-h.point.y,P[i+2]-h.point.z]),d:h.distance}}$('grab').setAttribute('aria-pressed',!!held||!!me.hug)}
 function pull(){camera.getWorldDirection(dir);const e=lookFrom(me),x=e.x+dir.x*held.d,y=e.y+dir.y*held.d,z=e.z+dir.z*held.d,c=v=>Math.max(-.05,Math.min(.05,v));
@@ -1025,11 +1049,11 @@ function phone(out,k){
   if(out===phoneOut){if(out&&k)openApp(k);return}
   if(out&&talking)talk(false,true);phoneOut=out;$('phone').classList.toggle('away',!out);$('call').setAttribute('aria-expanded',out);$('dock').hidden=out;$('feed').hidden=out&&touchy;$('stances').hidden=true;$('stance').setAttribute('aria-expanded',false);
   if(out){usedPhone=true;if(document.pointerLockElement===cv)document.exitPointerLock();keys.clear();openApp(k??appNow);clockTick()}
-  else{document.activeElement?.blur();if(!touchy)lockMouse()}
+  else{document.activeElement?.blur();if(!touchy&&!padOn)lockMouse()}
   if(net.role)sendMove(performance.now());hint()}
 let byKeys=false;addEventListener('pointerdown',()=>{byKeys=false},true);
 const reachable=()=>[...$('glass').querySelectorAll('button,input')].filter(e=>e.offsetParent&&!e.disabled);
-function focusFirst(){const r=reachable();(r.find(e=>!e.matches('.back'))||r[0])?.focus()}
+function focusFirst(){const r=reachable(),e=r.find(e=>!e.matches('.back'));(e&&(!appNow||e.getBoundingClientRect().top<$('stow').getBoundingClientRect().top-20)?e:r[0])?.focus()} // if the first control is far down the page, start at the top so the words get read
 // Arrow keys move around the phone, because Tab opens and closes it.
 function phoneKeys(e){
   if(!phoneOut)return false;const t=e.target,k=e.key;
@@ -1042,7 +1066,7 @@ function clockTick(){$('clock').textContent=new Date().toLocaleTimeString([],{ho
 
 /* Comfort: how much things move, and how hard the device works. */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touchy=matchMedia('(hover:none)').matches;
-const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false,chat:true};
+const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false,chat:true,rumble:.5,slidey:true,trips:true};
 try{Object.assign(COMFY,JSON.parse(localStorage.getItem('castle-comfort')||'{}'))}catch{}
 const keep=()=>{try{localStorage.setItem('castle-comfort',JSON.stringify(COMFY))}catch{}};
 function comfy(){
@@ -1052,7 +1076,7 @@ function comfy(){
 {const box=$('comfy'),slide=(k,name,lo,hi,text)=>{const l=document.createElement('label'),i=document.createElement('input');l.htmlFor=i.id='c-'+k;l.textContent=name;Object.assign(i,{type:'range',min:lo,max:hi,step:.05});i.value=COMFY[k];i.oninput=()=>{COMFY[k]=+i.value;keep()};box.append(l,i);if(text){const p=document.createElement('p');p.textContent=text;box.append(p)}};
  const pick=(k,name,a,b)=>{const l=document.createElement('div'),s=document.createElement('div');l.className='lab';l.textContent=name;s.className='seg';s.setAttribute('role','group');s.setAttribute('aria-label',name);[[false,a],[true,b]].forEach(([v,t])=>{const x=document.createElement('button');x.textContent=t;x.setAttribute('aria-pressed',COMFY[k]===v);x.onclick=()=>{COMFY[k]=v;for(const y of s.children)y.setAttribute('aria-pressed',y===x);keep();comfy()};s.append(x)});box.append(l,s)};
  slide('wobble','Castle wobble',0,1.5,'How far the walls and towers sway when anyone bounces.');slide('bob','View bounce',0,1,'Lower keeps your view steadier while you bounce.');slide('look','Look speed',.3,2);
- pick('flip','Looking up and down','Normal','Flipped');pick('light','Graphics','Full','Lighter');pick('buttons','Buttons on screen','Hide','Show');pick('big','Phone text','Normal','Larger')}
+ pick('slidey','Going down slides','Stay standing','Sit or lie down');pick('trips','Tripping over','Never','Now and then');pick('flip','Looking up and down','Normal','Flipped');pick('light','Graphics','Full','Lighter');pick('buttons','Buttons on screen','Hide','Show');pick('big','Phone text','Normal','Larger')}
 
 /* Camera */
 let front=false,reach=3.1;const CAMS=[['Your eyes',false,false],['Behind you',true,false],['Your front',true,true]];
@@ -1064,20 +1088,20 @@ function view(){look3(!outside,false)}$('view').onclick=view;look3(false,false);
 {const b=$('wide'),now=()=>document.fullscreenElement||document.webkitFullscreenElement,root=document.documentElement,go=root.requestFullscreen||root.webkitRequestFullscreen,
   show=()=>{const on=!!now();b.innerHTML=svg(on?'<path d="M15 5v10H5M25 5v10h10M15 35V25H5M25 35V25h10"/>':'<path d="M5 14V5h9M26 5h9v9M35 26v9h-9M14 35H5v-9"/>');b.setAttribute('aria-label',on?'Leave full screen':'Full screen');b.title=b.getAttribute('aria-label')};
   show();for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{show();size()});
-  if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)b.style.display='none'; // already filling the screen
+  if(navigator.standalone||matchMedia('(display-mode:fullscreen)').matches)b.style.display='none'; // already filling the screen
   const cannot=()=>say(/iPhone|iPod/.test(navigator.userAgent)?'This iPhone can’t do that from a web page. Tap Share, then Add to Home Screen, and open it from there.':'Full screen isn’t available here');
   b.onclick=async()=>{try{if(now())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(!go)cannot();else await go.call(root,{navigationUI:'hide'})}catch{cannot()}}}
 
 /* Help */
 {const box=$('helped'),list=rows=>{const d=document.createElement('dl');for(const [a,b] of rows){const t=document.createElement('dt'),x=document.createElement('dd');t.textContent=a;x.textContent=b;d.append(t,x)}box.append(d)},say2=t=>{const p=document.createElement('div');p.className='lab';p.textContent=t;box.append(p)};
  say2('Getting started');list([['1','Open Blower and press Inflate'],['2','Wait for the towers to stand up'],['3','Walk up the front step and bounce']]);if(balls.length){say2('Soft balls');list([[touchy?'Grab':'G','Hug the nearest ball, or let go'],[touchy?'Push':'F','Throw it, or give it a shove']])}
- if(touchy)list([['Left side','Drag to walk'],['Right side','Drag to look'],['Push, Grab','Aim the dot at the skin']]);
- else list([['Tab','Phone in and out'],['Click, any key','Lock the mouse in'],['Esc','Get the mouse back'],['W A S D','Walk'],['Space','Jump, or stand up'],['F','Push the skin, throw a ball'],['G','Grab, hug a ball, let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['T','Chat, when friends are here'],['R','Start again']]);
+ if(touchy)list([['Left side','Drag to walk, further out to run'],['Right side','Drag to look'],['Push, Grab','Aim the dot at the skin']]);
+ else list([['Tab','Phone in and out'],['Click, any key','Lock the mouse in'],['Esc','Get the mouse back'],['W A S D','Walk'],['Shift','Hold to run'],['Space','Jump, or stand up'],['F','Push the skin, throw a ball'],['G','Grab, hug a ball, let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['T','Chat, when friends are here'],['R','Start again']]);
  say2('Stand, sit or lie down');STANCES.forEach(([k,name],i)=>{const b=document.createElement('button');b.className='quiet';b.textContent=touchy?name:`${i+1}  ${name}`;b.onclick=()=>stand(k);box.append(b)});
  const g=document.createElement('button');g.textContent='Take me back to the grass';g.onclick=()=>{home2();say('Back on the grass')};box.append(g)}
 
 function hint(){ // one short line, only while it helps
-  const locked=document.pointerLockElement===cv,t=phoneOut||talking?'':!usedPhone?(touchy?'Tap Phone, then Blower, to pump up the '+THING:'Press Tab for your phone, then open Blower to pump up the '+THING):!touchy&&!locked?'Click to look around with the mouse':'';
+  const locked=document.pointerLockElement===cv,t=phoneOut||talking?'':!usedPhone?(padOn?'Press ☰ for your phone, then open Blower to pump up the '+THING:touchy?'Tap Phone, then Blower, to pump up the '+THING:'Press Tab for your phone, then open Blower to pump up the '+THING):!touchy&&!locked&&!padOn?'Click to look around with the mouse':'';
   $('tip').textContent=t;$('tip').hidden=!t}
 const kP=p=>String(+(p/1000).toFixed(1)),SCALE=2400,BLOWERS=NBL>1?'the blowers':'the blower'; // the gauge runs from 0 to 2.4 kPa
 $('safe').style.cssText=`left:${PMIN/SCALE*100}%;width:${(PTOP-PMIN)/SCALE*100}%`;$('work').style.left=PWORK/SCALE*100+'%';
@@ -1102,7 +1126,7 @@ for(const t of ['click','touchend','keydown'])addEventListener(t,wake,{passive:t
 document.addEventListener('visibilitychange',()=>{if(snd)document.hidden?snd.ctx.suspend():snd.ctx.resume()});
 
 const cv=gl.domElement;let jp=null,lp=null,jo=[0,0],ll=[0,0];
-function setStick(x,y){let dx=x-jo[0],dy=y-jo[1];const l=Math.hypot(dx,dy),s=l>46?46/l:1;dx*=s;dy*=s;stick.x=dx/46;stick.y=-dy/46;$('stick').style.transform=`translate(${dx}px,${dy}px)`}
+function setStick(x,y){let dx=x-jo[0],dy=y-jo[1];const l=Math.hypot(dx,dy),s=l>46?46/l:1;stick.run=l>78;$('joy').classList.toggle('run',stick.run);dx*=s;dy*=s;stick.x=dx/46;stick.y=-dy/46;$('stick').style.transform=`translate(${dx}px,${dy}px)`}
 cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement===cv||e.button>0)return;cv.setPointerCapture(e.pointerId);
   if(e.pointerType==='touch'&&e.clientX<innerWidth*.45&&jp===null){jp=e.pointerId;jo=[e.clientX,e.clientY];$('joy').style.cssText=`display:block;left:${jo[0]}px;top:${jo[1]}px`;setStick(...jo)}
   else if(lp===null){lp=e.pointerId;ll=[e.clientX,e.clientY]}});
@@ -1118,7 +1142,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerup',e=>{const t=e.target.closest?.('button,input[type=range]');if(t)setTimeout(()=>t.blur())});
 cv.addEventListener('pointermove',e=>{if(e.pointerId===jp)setStick(e.clientX,e.clientY);
   else if(e.pointerId===lp){turn=null;yaw-=(e.clientX-ll[0])*.004*COMFY.look;pitch=Math.max(-1.4,Math.min(1.4,pitch-(e.clientY-ll[1])*.004*COMFY.look*(COMFY.flip?-1:1)));ll=[e.clientX,e.clientY]}});
-const lift=e=>{if(e.pointerId===jp){jp=null;stick.x=stick.y=0;$('joy').style.display='none'}if(e.pointerId===lp)lp=null};
+const lift=e=>{if(e.pointerId===jp){jp=null;stick.x=stick.y=0;stick.run=false;$('joy').style.display='none'}if(e.pointerId===lp)lp=null};
 for(const t of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(t,lift);
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1232,7 +1256,7 @@ function talk(on,quiet){
   if(on){if(!net.role)return say('Chat works once you’re playing with friends');if(!chatMode)return say(net.role==='host'?'You’ve switched chat off. Turn it on in Messages.':'The host has switched chat off');if(!canChat())return;if(bodies.length<2)return say('Nobody else is here yet');
     if(phoneOut)phone(false);if(document.pointerLockElement===cv)document.exitPointerLock();keys.clear();strip(false)}
   talking=on;$('talk').hidden=!on;$('dock').hidden=on||phoneOut;$('feed').hidden=on&&touchy;quick.note.textContent='';
-  if(on){chatShow();if(chatMode>1)quick.inp.focus()}else{quick.inp.blur();document.activeElement?.blur();if(!quiet&&!touchy&&!phoneOut)lockMouse()}hint()}
+  if(on){chatShow();if(chatMode>1)quick.inp.focus()}else{quick.inp.blur();document.activeElement?.blur();if(!quiet&&!touchy&&!padOn&&!phoneOut)lockMouse()}hint()}
 function talkKeys(e){ // while the quick bar is open, keys belong to it
   const typing=e.target===quick.inp;if(e.code==='Escape'){e.preventDefault();talk(false);return}
   if(typing&&/^Arrow(Up|Down)$/.test(e.code)){e.preventDefault();quick.turn(e.code==='ArrowUp'?-1:1);return}
@@ -1383,7 +1407,7 @@ const shout=(m,except)=>{for(const l of net.links.values())if(l!==except&&l.c.op
 const tell=m=>{if(net.role==='host')shout(m);else if(net.role==='guest'&&net.ready&&net.up?.open)net.up.send(m)};
 const tellAir=()=>tell(['air',level,SPEED,running.map(Number)]);
 const r2=v=>Math.round(v*1000)/1000;
-function myMove(){return ['m',net.id,STANCES.findIndex(s=>s[0]===me.stance),r2(me.x),r2(me.y),r2(me.z),r2(me.vx),r2(me.vy),r2(me.vz),r2(me.face%(Math.PI*2)),r2(me.tx),r2(me.tz),r2(me.l),net.hops%1000,phoneOut?1:0,me.hug?me.hug.k+1:0]}
+function myMove(){return ['m',net.id,STANCES.findIndex(s=>s[0]===me.stance),r2(me.x),r2(me.y),r2(me.z),r2(me.vx),r2(me.vy),r2(me.vz),r2(me.face%(Math.PI*2)),r2(me.tx),r2(me.tz),r2(me.l),net.hops%1000,(phoneOut?1:0)+(me.run?2:0),me.hug?me.hug.k+1:0]}
 function sendMove(now){net.sent=now;tell(myMove())}
 let parts=[];
 function hear(d,link){ // everything arriving is checked: only known messages, only sane numbers
@@ -1391,11 +1415,11 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='m'){
     const pid=host?link.pid:num(d[1],0,LINK.max-1),st=STANCES[d[2]]?.[0],v=[[3,45],[4,20],[5,45],[6,9],[7,9],[8,9],[9,7],[10,1],[11,1],[12,1],[13,1000]].map(([i,m])=>num(d[i],-m,m));
     if(pid===null||pid===net.id||!st||v.includes(null))return;const b=arrive(pid),[x,y,z,vx,vy,vz,face,tx,tz,l,hops]=v,first=!b.heardOnce;
-    b.net={x,y,z,vx,vy,vz,face,at:performance.now()};b.tx=tx;b.tz=tz;b.l=Math.abs(l);b.phone=d[14]===1;{const h=num(d[15],0,balls.length)||0,o=balls[h-1];if((b.hug||undefined)!==o){if(!o)letGo(b);else if(!o.by)hug(b,o)}}
+    b.net={x,y,z,vx,vy,vz,face,at:performance.now()};b.tx=tx;b.tz=tz;b.l=Math.abs(l);{const f=num(d[14],0,3)|0;b.phone=!!(f&1);b.run=!!(f&2)}{const h=num(d[15],0,balls.length)||0,o=balls[h-1];if((b.hug||undefined)!==o){if(!o)letGo(b);else if(!o.by)hug(b,o)}}
     if(first){b.heardOnce=true;Object.assign(b,{x,y,z,vx,vy,vz,face,hops})}
     if(b.stance!==st){if(st==='wall'){setStance(b,'stand');b.seat={x,z,face};const s=b.seat;b.stance='stand';b.was=b.L.slice();PARTS.forEach((p,i)=>{b.ys[i]=b.y+partL(b,p,1);b.vs[i]=b.vy});b.sf=b.sr=0;b.blend=0;b.stance='wall';b.seat=s;b.face=face}else setStance(b,st)}
     if(hops!==b.hops){b.hops=hops;if(b.stance==='stand'&&!leap(b)&&vy>1)b.vy=vy}
-    if(host)shout(['m',pid,...d.slice(2,14),d[14]===1?1:0,num(d[15],0,99)||0],link);return}
+    if(host)shout(['m',pid,...d.slice(2,14),num(d[14],0,3)|0,num(d[15],0,99)||0],link);return}
   if(k==='air'){const v=num(d[1],0,150),f=num(d[2],.2,1);if(v===null||f===null)return;setAir(v,true);setSpeed(f);if(Array.isArray(d[3])&&d[3].length===NBL){d[3].forEach((n,k)=>{running[k]=!!n});showBlowers()}if(host)shout(d,link);return}
   if(k==='push'){const v=d.slice(1,7).map(n=>num(n,-45,45));if(v.length<6||v.includes(null))return;shove(...v);if(host)shout(d,link);return}
   if(k==='say'){hearSay(d,link);return}
@@ -1558,6 +1582,109 @@ if(CAN){myId=load('castle-device')||'';if(!/^[0-9a-f]{16}$/.test(myId)){myId=tok
   try{const k=load('castle-mine');if(isKey(k)){await newMine(k);ours.had=true}for(const f of JSON.parse(load('castle-friends')||'[]').slice(0,200))if(isKey(f.k)){if(f.g)gone.set(f.k,f.t);else if(pals.length<PAL_MAX)pals.push(await readyPal({k:f.k,side:f.s?1:0,name:label(f.n)||'Friend',hue:f.h|0,t:f.t||1}))}}catch{}}
 palsUp=true;showNet();listenPals();setInterval(palsTick,2000);
 
+/* ---------- 11. Game controllers ---------- */
+// Xbox pads, Backbone and anything else the browser calls a standard gamepad. It works the game, the phone, the chat and the cards that ask you things.
+const BTN={A:0,B:1,X:2,Y:3,LT:6,RT:7,VIEW:8,MENU:9,LB:4,RB:5,L3:10,UP:12,DOWN:13,LEFT:14,RIGHT:15},BARS='\u2630';
+let padSprint=false,padWas=null,padAt=0,padIx=-1,padUsed=-1e9,padHeld='',padNext=0,padVy=0,padMet=false,padAwake=null,dialAt=-1,soundTip=false;
+const ease=(x,y,dead=.15)=>{const l=Math.hypot(x,y);if(l<dead)return [0,0,0];const m=Math.min(1,(l-dead)/(.95-dead));return [x/l*m,y/l*m,m]};
+const padBusy=g=>g.buttons.some(b=>b.pressed||b.value>.5)||g.axes.slice(0,4).some(v=>Math.abs(v)>.35);
+function padMode(on){ // which buttons the screen talks about: the ones in your hands
+  if(on===padOn)return;padOn=on;document.body.classList.toggle('pad',on);const put=(q,a,b)=>{const k=document.querySelector(q);if(k)k.textContent=on?a:b};
+  put('#call kbd',BARS,'Tab');put('#chatBtn kbd','X','T');put('#voteYes kbd','Y','Y');put('#voteNo kbd','B','N');hint();stayAwake(on);
+  if(on&&!padMet){padMet=true;$('padHelp').hidden=false;$('padRumble').hidden=!padNow()?.vibrationActuator;if(usedPhone)say('Controller ready. '+BARS+' opens your phone.',4000)}if(!on)padWalk.x=padWalk.y=0}
+async function stayAwake(on){ // nobody is touching the screen, so ask it not to go dark
+  try{if(on&&!padAwake&&!document.hidden){padAwake=await navigator.wakeLock?.request('screen')||null;padAwake?.addEventListener('release',()=>{padAwake=null})}else if(!on&&padAwake){await padAwake.release();padAwake=null}}catch{padAwake=null}}
+function padNow(){let all=[];try{all=[...navigator.getGamepads?.()||[]].filter(g=>g&&g.connected!==false&&g.buttons.length>9&&g.axes.length>1)}catch{}return all.find(padBusy)||all.find(g=>g.index===padIx)||all[0]||null}
+function rumble(k,ms){const a=padOn&&COMFY.rumble>0?padNow()?.vibrationActuator:null;try{a?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:Math.min(1,k*COMFY.rumble),weakMagnitude:Math.min(1,k*.5*COMFY.rumble)})?.catch?.(()=>{})}catch{}}
+
+// --- Moving around buttons, in whichever thing is open
+const padRoot=()=>talking?$('talk'):!$('stances').hidden?$('stances'):phoneOut?$('glass'):null;
+const padStops=root=>[...root.querySelectorAll('button,input')].filter(e=>e.offsetParent&&!e.disabled);
+function padFocus(e){if(!e)return;e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',inline:'nearest'})}
+const padFirst=root=>{if(root===$('glass')){focusFirst();return}const s=padStops(root);padFocus((talking&&root.querySelector('.phrases button'))||s[0])};
+function padGo(root,way){
+  const at=document.activeElement,stops=padStops(root),side=way==='left'||way==='right',step=way==='left'||way==='up'?-1:1;if(!stops.includes(at)){padFirst(root);return}
+  if(side&&at.type==='range'){const lo=+at.min,hi=+at.max;at.value=+at.value+step*Math.max(+at.step||0,(hi-lo)/20);at.dispatchEvent(new Event('input',{bubbles:true}));return}
+  // Up and down go to the nearest row, then to whatever in it is closest. Left and right stay in the row.
+  const a=at.getBoundingClientRect(),mid=r=>[r.left+r.width/2,r.top+r.height/2],[ax,ay]=mid(a),far=[];
+  for(const e of stops){if(e===at)continue;const b=e.getBoundingClientRect(),[bx,by]=mid(b),same=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>Math.min(a.height,b.height)*.5;
+    if(side){if(same&&(bx-ax)*step>4)far.push([Math.abs(bx-ax),0,e])}else if(!same&&(by-ay)*step>4)far.push([Math.abs(by-ay),Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right))+Math.abs(bx-ax)*.2,e])}
+  const list=at.closest('.body'),inList=far.filter(f=>list?.contains(f[2])),pool=inList.length?inList:far; // to the end of a long page before leaving it
+  if(!side){const page=root.querySelector('.page:not([hidden]) .body'),room=page&&(step>0?page.scrollHeight-page.clientHeight-page.scrollTop>2:page.scrollTop>2); // read what is in between before jumping past it
+    if(room&&!inList.length&&(list||far.every(f=>f[2].getBoundingClientRect().top>page.getBoundingClientRect().bottom-30||!page.contains(f[2])))){page.scrollBy(0,step*90);return}}
+  const row=Math.min(...pool.map(f=>f[0])),best=pool.filter(f=>f[0]<row+(side?1:14)).sort((p,q)=>p[1]-q[1]||p[0]-q[0])[0]?.[2];
+  if(best)padFocus(best);else if(!side)(at.closest('.body,#talk,#stances')||root).scrollBy(0,step*70)}
+// Joining by code without a keyboard: up and down change the letter, right goes on, left goes back.
+const dialling=on=>{dialAt=on?0:-1;document.querySelector('label[for=codeIn]').textContent=on?'Up, down: letter. Right: next. B: stop':'Join with a code'};
+function dial(way){
+  const i=$('codeIn');let t=tidy(i.value).slice(0,dialAt+1);const c=t[dialAt]||'',n=LETTERS.indexOf(c);
+  if(way==='up'||way==='down')t=t.slice(0,dialAt)+LETTERS[(n+(way==='up'?1:-1)+LETTERS.length+(n<0&&way==='down'?1:0))%LETTERS.length];
+  else if(way==='left'){t=t.slice(0,dialAt);dialAt=Math.max(0,dialAt-1)}
+  else if(c){if(dialAt===7){dialling(false);i.value=pretty(t);join();return}dialAt++;t+=LETTERS[0]}
+  i.value=t.length>4?pretty(t):t}
+function padPick(root){const e=document.activeElement;if(!padStops(root).includes(e)){padFirst(root);return}
+  if(e===$('codeIn')){dialling(true);e.value=LETTERS[0]}else if(e.type!=='text'&&e.type!=='range')e.click()}
+function padBack(){
+  if(dialAt>=0){dialling(false);return}
+  if(talking)talk(false);else if(!$('stances').hidden)strip(false);else if(appNow){const was=APPS.findIndex(a=>a[0]===appNow);openApp('');padFocus($('home').children[was])}else phone(false)}
+
+function padTick(t){
+  const dt=Math.min(.05,Math.max(0,(t-padAt)/1000));padAt=t;const g=padNow();
+  if(!g){if(padWas){padWas=null;padMode(false);say('Controller disconnected')}return}
+  padIx=g.index;const now=g.buttons.map(b=>b.pressed||b.value>.5),was=padWas||[];padWas=now; // browsers only show a pad once a button is pressed, so that first press counts too
+  if(!touchy&&!document.hasFocus()){padWalk.x=padWalk.y=0;return} // two windows open? only the one in front listens
+  if(padBusy(g)){padUsed=t;padMode(true)}else if(padOn&&padAwake&&t-padUsed>3e5)stayAwake(false);
+  if(!padOn)return;if(padBusy(g)&&!padAwake)stayAwake(true);
+  const hit=n=>now[BTN[n]]&&!was[BTN[n]],[lx,ly,lm]=ease(g.axes[0]||0,g.axes[1]||0),[rx,ry,rm]=ease(g.axes[2]||0,g.axes[3]||0),root=padRoot();
+  if(now.some((v,i)=>v&&!was[i])){wake();if(!soundTip&&!muted)setTimeout(()=>{if(!soundTip&&snd&&snd.ctx.state!=='running'){soundTip=true;say(touchy?'Tap the screen once to turn the sound on':'Click or press a key once to turn the sound on',6000)}},500)}
+  const card=!$('vote').hidden;if(card&&(hit('Y')||hit('B'))){if(hit('B')||!again&&!offer&&ballot?.done)notNow();else agree();return}
+  if(hit('MENU')){byKeys=true;phone(!phoneOut);if(phoneOut)padFirst($('glass'));return}
+  if(lm<.4)padSprint=false;else if(hit('L3'))padSprint=!padSprint;padWalk.x=root?0:lx;padWalk.y=root?0:-ly;padWalk.run=padSprint||now[BTN.RB];
+  if(root){ // something is open
+    let way=now[BTN.UP]?'up':now[BTN.DOWN]?'down':now[BTN.LEFT]?'left':now[BTN.RIGHT]?'right':Math.hypot(lx,ly)>.55?(Math.abs(lx)>Math.abs(ly)?(lx<0?'left':'right'):(ly<0?'up':'down')):'';
+    if(way!==padHeld){padHeld=way;padNext=t+380}else if(way&&t>padNext)padNext=t+(document.activeElement?.type==='range'?70:130);else way='';
+    if(way){byKeys=true;dialAt>=0?dial(way):padGo(root,way)}
+    if(Math.abs(ry)>.05){const b=root.querySelector('.page:not([hidden]) .body')||root;b.scrollTop+=ry*rm*800*dt}
+    if(hit('A')){byKeys=true;dialAt>=0?dial('right'):padPick(root)}else if(hit('B')||hit('X')&&talking||hit('Y')&&!$('stances').hidden)padBack();return}
+  padHeld='';if(dialAt>=0)dialling(false);
+  if(rm){turn=null;const v=rm**.7*COMFY.look;yaw-=rx*v*2.8*dt;pitch=Math.max(-1.4,Math.min(1.4,pitch-ry*v*2*dt*(COMFY.flip?-1:1)))}
+  if(hit('A'))jump();if(hit('RT'))push();if(hit('LT'))grab();if(hit('VIEW'))view();
+  if(hit('B')){if(held||me.hug)grab();else if(me.stance!=='stand')stand('stand')}
+  if(hit('X')){talk(true);if(talking)padFirst($('talk'))}if(hit('Y')){strip(true);padFocus($('stances').querySelector('[aria-pressed=true]')||$('stances').firstChild)}
+  if(hit('UP'))stand('stand');if(hit('DOWN'))stand('kneel');if(hit('LEFT'))stand('cross');if(hit('RIGHT'))stand('laid');
+  const vy=me.vy;if(padVy<-1.2&&vy>padVy*.35&&(me.touch||me.ground)){const k=Math.min(1,(-padVy-.7)/4);rumble(k,60+100*k)}padVy=vy} // a soft thump as you land
+for(const e of ['keydown','pointerdown'])addEventListener(e,()=>{if(padOn)padMode(false)},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&padOn)stayAwake(true)});
+{const box=make('div'),d=make('dl');box.id='padHelp';box.hidden=true;box.append(make('div','lab','Controller'));
+ for(const [a,b] of [['Left stick','Walk'],['RB','Hold to run, or click the left stick'],['Right stick','Look'],['A','Jump, or stand up'],['RT','Push the skin, throw a ball'],['LT','Grab, hug a ball, let go'],['Y','Ways to stand, sit or lie down'],['D-pad','Up to stand, down to kneel, left to sit, right to lie back'],['X','Chat, when friends are here'],['View','See yourself'],[BARS+' Menu','Phone in and out'],['A, B','On the phone: choose, go back'],['Y, B','On a question: yes, no']])d.append(make('dt','',a),make('dd','',b));
+ box.append(d);$('helped').prepend(box);
+ const r=make('div'),l=make('label','','Controller rumble'),i=make('input');r.id='padRumble';r.hidden=true;l.htmlFor=i.id='c-rumble';Object.assign(i,{type:'range',min:0,max:1,step:.05});i.value=COMFY.rumble;i.oninput=()=>{COMFY.rumble=+i.value;keep();rumble(.6,120)};r.append(l,i,make('p','','A soft thump in your hands when you land. All the way left turns it off.'));$('comfy').append(r)}
+
+/* ---------- 12. Installed as an app ---------- */
+// Installing puts an icon with your other apps and opens the game in its own window. A small helper (sw.js) keeps a copy, so it also opens without a connection.
+const OWN_SITE=location.protocol==='https:'&&!/claude/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname),UA=navigator.userAgent;
+const APP=navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui)').matches;
+const APPLE=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
+const HOW=APPLE?['Tap Share, then Add to Home Screen.','The app keeps its own friends list, apart from the browser. Link the two with My device, using your computer or another device in between.']
+  :/Android/.test(UA)?['Open the browser’s menu and choose Install, or Add to Home screen.']
+  :/Firefox/.test(UA)?['If Firefox shows no install button in the address bar, open this page in Edge or Chrome and use the one there.']
+  :/Macintosh/.test(UA)&&!/Chrome/.test(UA)?['Choose File, then Add to Dock.']
+  :['Use the install button at the right of the address bar, or look for Install in the browser’s menu.'];
+{const b=make('button');b.id='install';b.hidden=true;b.innerHTML=svg('<path d="M20 6v18M12 17l8 8 8-8M7 33h26"/>');b.append('Install as an app');$('home').append(b);
+ b.onclick=async()=>{const a=ASK;if(a){ASK=null;try{a.prompt();const r=await a.userChoice;if(r?.outcome!=='accepted')showInstall();else b.hidden=true;return}catch{}}openApp('help');$('installHelp').scrollIntoView({block:'start'})};
+ const box=make('div'),v=make('p','','You have '+VER+'.'),u=make('button','quiet','Get the latest version'),h=make('div');box.append(make('div','lab','Version'),v,u);u.id='update';v.id='haveVer';
+ const go=()=>{u.textContent='Getting it…';location.reload()};u.onclick=()=>{if(net.role&&bodies.length>1&&!u.dataset.sure){u.dataset.sure=1;const was=u.textContent;u.textContent='This leaves your friends. Sure?';setTimeout(()=>{delete u.dataset.sure;if(u.textContent.startsWith('This'))u.textContent=was},4000)}else go()};
+ h.id='installHelp';h.hidden=APP||!OWN_SITE;h.append(make('div','lab','Install as an app'),...HOW.map(t=>make('p','',t)));$('helped').append(box,h)}
+function showInstall(){$('install').hidden=APP||!OWN_SITE}
+self.showInstall=showInstall;showInstall();
+addEventListener('appinstalled',()=>{$('install').hidden=true;say('Installed. Look for Inflatable Lab with your other apps.',7000)});
+if(OWN_SITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Everyone has to be on the same version, and an app has no refresh button, so look now and then for a newer one.
+let newVer='';const higher=(a,b)=>{const [x,y]=[a,b].map(v=>v.slice(1).split('.').map(Number));return x[0]-y[0]||x[1]-y[1]};
+async function newer(){if(!OWN_SITE||document.hidden||navigator.onLine===false)return;try{const r=await fetch('version.txt',{cache:'no-store'}),v=(await r.text()).trim();if(!r.ok||!/^v\d+\.\d+$/.test(v)||higher(v,VER)<=0||v===newVer)return;
+  newVer=v;$('haveVer').textContent='You have '+VER+'. '+v+' is ready.';$('update').textContent='Update to '+v;$('update').className='';say(v+' is ready. Open Help on your phone to update.',8000)}catch{}}
+setTimeout(newer,8000);setInterval(newer,12e5);document.addEventListener('visibilitychange',newer);
+
 /* ---------- 10. Loop ---------- */
 let dimmed=0;
 function draw(){
@@ -1576,13 +1703,13 @@ function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT
   while(acc>=DT){const a=performance.now();step();cost+=(performance.now()-a-cost)*.02;acc-=DT}
   if(cost>11&&passes>7)passes=7; // slower phones: fewer solver passes
   if(tick++%15===0)phoneBar();
-  mingle(t);
+  mingle(t);padTick(t);
   if(turn){let d=(turn[0]-yaw)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;yaw+=d*.08;pitch+=(turn[1]-pitch)*.08;if(me.blend>=1&&Math.abs(d)+Math.abs(turn[1]-pitch)<.02)turn=null}
   if(snd&&snd.ctx.state==='running')snd.update(Math.min(.1,snd.last?(t-snd.last)/1000:.016),heard());if(snd)snd.last=t;
   draw()}
 comfy();hint();self.CASTLE_UP=true;cv.addEventListener('webglcontextlost',()=>sorry('The graphics were interrupted. Refresh the page to carry on.'));
 size();reset();setAir(0);
-if(location.hash==='#test')Object.assign(self,{T:{pals,palAsk,listed,get ours(){return ours},get myId(){return myId},palsTick,announce,jumpIn,get openMode(){return openMode},get palOf(){return palOf},vote,endPoll,get ballot(){return ballot},talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
+if(location.hash==='#test')Object.assign(self,{T:{RISK,slidey,get ride(){return ride},newer,get APP(){return APP},padTick,padWalk,get padOn(){return padOn},get yaw(){return yaw},get pitch(){return pitch},get phoneOut(){return phoneOut},get appNow(){return appNow},pals,palAsk,listed,get ours(){return ours},get myId(){return myId},palsTick,announce,jumpIn,get openMode(){return openMode},get palOf(){return palOf},vote,endPoll,get ballot(){return ballot},talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
 else requestAnimationFrame(frame);
 </script></body></html>
 

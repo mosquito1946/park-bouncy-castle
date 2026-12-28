@@ -1,6 +1,6 @@
 # Inflatable Lab
 
-A 3D bouncy castle you can pump up, bounce on, squash and let down again, on your own or with friends. It's made with people with sensory needs in mind, and it runs in your web browser with nothing to install.
+A 3D bouncy castle you can pump up, bounce on, squash and let down again, on your own or with friends. It's made with people with sensory needs in mind, and it runs in your web browser. You can also install it as an app.
 
 **[Play it here](https://mosquito1946.github.io/park-bouncy-castle/)**
 
@@ -23,26 +23,31 @@ There are two to choose from in **Places** on the in-game phone:
 
 ### Controls
 
-| | Computer | Touch screen |
-|---|---|---|
-| Walk | W A S D | Drag on the left side |
-| Look around | Mouse (click to lock it in, Esc to get it back) | Drag on the right side |
-| Jump, or stand up | Space | **Jump** |
-| Stand, kneel, sit or lie down | 1 to 7 | **Stance** |
-| Push the skin, throw a ball | F | **Push** |
-| Grab, or hug a ball | G | **Grab** |
-| See yourself | V | **View** |
-| Air in, air out | E, Q | **Blower** on the phone |
-| Phone in and out | Tab | **Phone** |
-| Chat | T | **Chat** |
-| Mute | M | **Sound** on the phone |
-| Start again | R | **Blower** on the phone |
+| | Computer | Touch screen | Controller |
+|---|---|---|---|
+| Walk | W A S D | Drag on the left side | Left stick |
+| Run | Hold Shift | Drag further out | Hold RB, or click the left stick |
+| Look around | Mouse (click to lock it in, Esc to get it back) | Drag on the right side | Right stick |
+| Jump, or stand up | Space | **Jump** | A |
+| Stand, kneel, sit or lie down | 1 to 7 | **Stance** | Y, or the D-pad |
+| Push the skin, throw a ball | F | **Push** | RT |
+| Grab, or hug a ball | G | **Grab** | LT |
+| See yourself | V | **View** | View |
+| Phone in and out | Tab | **Phone** | Menu (☰) |
+| Chat | T | **Chat** | X |
+| Air in, air out | E, Q | **Blower** on the phone | **Blower** on the phone |
+| Mute | M | **Sound** on the phone | **Sound** on the phone |
+| Start again | R | **Blower** on the phone | **Blower** on the phone |
+
+Xbox pads, Backbone and other standard controllers should work. Press any button to wake one up. The whole phone works with the D-pad: **A** chooses and **B** goes back.
+
+On the way down a slide you'll lie back or sit with your knees up, whichever comes up. Once in a while you'll trip and go down on your front.
 
 ## Making it comfortable
 
 Everyone's senses are different, so most of it can be turned up or down.
 
-- **Comfort:** how much the castle wobbles, how much your view bounces, look speed, up and down flipped, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
+- **Comfort:** how much the castle wobbles, how much your view bounces, look speed, up and down flipped, whether you sit or lie down on slides, whether you ever trip over, controller rumble, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
 - **Sound:** separate sliders for the birds and traffic, blower air, blower motor hum, skin creaks and seam whistle, plus mute.
 - **Camera:** look through your own eyes, from behind, or from the front.
 - **The quiet cave** in the arena is dimmer, for a break.
@@ -79,9 +84,17 @@ There are no accounts, adverts or tracking.
 
 A recent browser with 3D graphics (WebGL) switched on. If it's slow, choose **Lighter** graphics in **Comfort**. On an iPhone or iPad, adding the page to your Home Screen lets it fill the screen and helps it remember your friends.
 
+## Installing it as an app
+
+Open the phone and press **Install as an app**. If your browser can't do it for you, **Help** says where to look: on an iPhone or iPad it's **Share**, then **Add to Home Screen**.
+
+Once it's opened online, the game also works without a connection when you're playing on your own. When there's a newer version it tells you, and **Help** has an update button.
+
 ## Running your own copy
 
-The whole game is one file, `index.html`. Open it in a browser to play on your own, or put it on any web host that uses https to play together. It loads two libraries from the internet, so it isn't an offline game.
+The game itself is one file, `index.html`. Open it in a browser to play on your own, or put it on any web host that uses https to play together. It loads two libraries from the internet the first time.
+
+The other files are for installing it as an app: `manifest.webmanifest`, `sw.js`, `version.txt` and the `icons` folder. If you change the version in `index.html`, change `version.txt` to match.
 
 `index.html` is built from smaller source files, which aren't in this repository yet.
 
