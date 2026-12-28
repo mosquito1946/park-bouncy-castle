@@ -8,7 +8,7 @@ A 3D bouncy castle you can pump up, bounce on, squash and let down again, on you
 
 ## What it does
 
-The inflatable is real simulated fabric, held up by simulated air. Switch the blowers off and it sags, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces.
+The inflatable is real simulated fabric, held up by simulated air. Switch the blowers off and it sags, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Now and then a light breeze makes the taller parts sway and creak a little.
 
 There are two to choose from in **Places** on the in-game phone:
 
@@ -33,6 +33,7 @@ There are two to choose from in **Places** on the in-game phone:
 | Push the skin, throw a ball | F | **Push** | RT |
 | Grab, or hug a ball | G | **Grab** | LT |
 | See yourself | V | **View** | View |
+| Take a picture | P, or the camera button | Camera button, top right | Click the right stick |
 | Phone in and out | Tab | **Phone** | Menu (☰) |
 | Chat | T | **Chat** | X |
 | Air in, air out | E, Q | **Blower** on the phone | **Blower** on the phone |
@@ -43,11 +44,13 @@ Xbox pads, Backbone and other standard controllers should work. Press any button
 
 On the way down a slide you'll lie back or sit with your knees up, whichever comes up. Once in a while you'll trip and go down on your front.
 
+Pictures show only what the camera sees, with no chat or buttons in them. They stay on your device unless you share them. On an iPhone or iPad, choose **Save Image** on the share screen to keep one.
+
 ## Making it comfortable
 
 Everyone's senses are different, so most of it can be turned up or down.
 
-- **Comfort:** how much the castle wobbles, how much your view bounces, look speed, up and down flipped, whether you sit or lie down on slides, whether you ever trip over, controller rumble, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
+- **Comfort:** how much the castle wobbles, how much your view bounces, look speed, up and down flipped, whether you sit or lie down on slides, whether you ever trip over, the light breeze, controller rumble, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
 - **Sound:** separate sliders for the birds and traffic, blower air, blower motor hum, skin creaks and seam whistle, plus mute.
 - **Camera:** look through your own eyes, from behind, or from the front.
 - **The quiet cave** in the arena is dimmer, for a break.
@@ -60,7 +63,7 @@ Up to six people can share one inflatable.
 - **Friends:** once you've played together, tap **Add** next to someone's colour. They're kept in **Friends** on the phone, where you can see when they're playing and jump in without a code.
 - **Your own devices:** choose **My device** instead, and your friends list is shared between your phone, tablet and computer.
 
-Everyone needs the same version of the game. It's shown in the top left corner, and refreshing the page gets the latest.
+Everyone needs the same version of the game. It's shown in the top left corner. The game looks for a newer one every five minutes and shows a card when there is one: choose **Update now**, or **Later** to be reminded in a while.
 
 ### Staying safe
 
@@ -88,7 +91,7 @@ A recent browser with 3D graphics (WebGL) switched on. If it's slow, choose **Li
 
 Open the phone and press **Install as an app**. If your browser can't do it for you, **Help** says where to look: on an iPhone or iPad it's **Share**, then **Add to Home Screen**.
 
-Once it's opened online, the game also works without a connection when you're playing on your own. When there's a newer version it tells you, and **Help** has an update button.
+Once it's opened online, the game also works without a connection when you're playing on your own. **Help** has an update button too.
 
 ## Running your own copy
 

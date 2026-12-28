@@ -71,7 +71,7 @@ body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-off
 .sayRow{display:flex;gap:8px}.sayRow input{flex:1;min-width:0;height:50px;border-radius:14px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:500 17px system-ui;padding:0 14px;user-select:text;-webkit-user-select:text}#talk button{background:#2b5a7a;border-radius:13px;min-height:46px;padding:7px 13px}#talk button:active{background:#39799c}#talk .sayRow button{background:#3d8f3f;min-width:78px}
 .phrases{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}#talk .sayRow[hidden]~.phrases{margin-top:0}.phrases kbd{display:none;font:600 13px system-ui;border:1px solid #ffffff80;border-radius:6px;padding:0 6px;margin-right:7px}#talk .numbered kbd{display:inline-block}
 .sayNote{margin:8px 2px 0;font-size:15px}.sayNote:empty{display:none}#talk .allow{margin-top:10px;background:none;border:1px solid #ffffff70}#talkEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}#talkEnd p{margin:0 2px;font-size:14px;color:#d6e3ea}#talkOff{margin-left:auto;flex:none}
-#talk:not([hidden])~#wide{display:none!important}
+#talk:not([hidden])~:is(#wide,#snap){display:none!important}
 @media(hover:none){#talk{bottom:auto;top:max(10px,env(safe-area-inset-top))}#feed{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 92px);max-width:64vw}}
 @media(hover:none) and (max-height:480px){.phrases{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;padding:6px;margin-inline:-6px}.phrases button{flex:none!important;white-space:nowrap}}
 #msgLog{display:flex;flex-direction:column;gap:7px;max-height:min(250px,34vh);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}#msgLog p{align-self:flex-start;max-width:86%;margin:0;background:#e9e2d3;border-radius:15px 15px 15px 4px;padding:6px 12px 7px;overflow-wrap:anywhere;line-height:1.3}#msgLog b{display:block;font-size:.8em}#msgLog .you{align-self:flex-end;background:#2f7733;color:#fff;border-radius:15px 15px 4px 15px}
@@ -81,15 +81,16 @@ body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-off
 #install{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:4px;border-radius:24px;background:#ffffffd9;color:#12313a;font-size:.95em}#install svg{width:24px;height:24px}#install:active{background:#fff}
 #home i{position:relative}#palBadge{background:#1d7a3a!important}.pip{position:absolute;right:-7px;top:-7px;min-width:25px;height:25px;border-radius:13px;background:#c22f2f;border:2px solid #fff;font:700 13px/21px system-ui;text-align:center;padding:0 4px}
 /* full screen, for small screens */
-#wide{display:none;position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:50px;height:50px;place-items:center;border-radius:14px;background:#173e59e6;border:1px solid #ffffff50;pointer-events:auto}#wide:active{background:#39799c}#wide svg{width:26px;height:26px}
-@media(hover:none),(max-width:700px),(max-height:500px){#wide{display:grid}#tip{left:14px;right:76px;transform:none;width:auto;max-width:none;text-align:left}}
-@media(max-height:500px){#phone:not(.away)~#wide{display:none}}
+#wide,#snap{display:none;position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:50px;height:50px;place-items:center;border-radius:14px;background:#173e59e6;border:1px solid #ffffff50;pointer-events:auto}#wide:active,#snap:active{background:#39799c}#wide svg,#snap svg{width:26px;height:26px}#snap{display:grid}
+#shot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 36px));background:#102a3cf7;border-radius:20px;padding:14px;text-align:center;pointer-events:auto;z-index:6}#shot img{display:block;max-width:100%;max-height:46vh;margin:0 auto 10px;border-radius:12px;-webkit-touch-callout:default;user-select:auto}#shot p{margin:0 0 12px;font-size:15px;color:#d6e3ea}#shot div{display:flex;gap:10px;justify-content:center}#shot button{flex:1;min-height:48px;border-radius:14px;border:0;background:#ffcf4d;color:#12313a;font:inherit;font-weight:700}#shot button:not(#shotSave){background:#2b5a7a;color:#fff}
+@media(hover:none),(max-width:700px),(max-height:500px){#wide{display:grid}#snap{right:calc(max(14px,env(safe-area-inset-right)) + 58px)}#tip{left:14px;right:134px;transform:none;width:auto;max-width:none;text-align:left}}
+@media(max-height:500px){#phone:not(.away)~#wide{display:none}}#phone:not(.away)~#snap{display:none}
 #sorry{position:fixed;inset:0;display:grid;place-items:center;background:#a9dcf2;color:#12313a;padding:24px;text-align:center;font-size:18px}#sorry div{max-width:440px}#sorry h1{font-size:26px;margin:0 0 8px}
 #ver{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));background:#102a3cb8;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.31</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.32</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -123,11 +124,12 @@ body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-off
  <label for="fill">Air <output id="fillv">0%</output></label><input id="fill" type="range" min="0" max="150" step="1" value="0"><p id="airhelp"></p>
  <label for="blow">Blower speed <output id="blowv">100%</output></label><input id="blow" type="range" min="20" max="100" step="5" value="100"><p>Full speed keeps the castle firm. Slow it down once it is full and it goes soft.</p><div id="unitBox" hidden><label>Blowers <output id="unitsv"></output></label><div id="units" role="group" aria-label="Blowers"></div><p>Switch some off and the rest can’t keep up, so everything goes softer.</p></div><button id="reset" class="quiet">Start again from flat</button></div></section>
 <section class="page" id="app-sound" style="--c:#a86400" hidden><header></header><div class="body" id="mixer"></div></section>
-<section class="page" id="app-camera" style="--c:#2d6fb0" hidden><header></header><div class="body"><div class="lab">See the castle</div><div class="seg" id="cams"></div><label for="reach">Distance</label><input id="reach" type="range" min="1.5" max="7" step="0.1" value="3.1"><p>Distance works when you’re looking from outside. The camera moves closer if something is in the way.</p></div></section>
+<section class="page" id="app-camera" style="--c:#2d6fb0" hidden><header></header><div class="body"><div class="lab">See the castle</div><div class="seg" id="cams"></div><button id="snap2" type="button">Take a picture</button><label for="reach">Distance</label><input id="reach" type="range" min="1.5" max="7" step="0.1" value="3.1"><p>Distance works when you’re looking from outside. The camera moves closer if something is in the way.</p></div></section>
 <section class="page" id="app-comfort" style="--c:#6a55c9" hidden><header></header><div class="body" id="comfy"></div></section>
 <section class="page" id="app-help" style="--c:#187f79" hidden><header></header><div class="body" id="helped"></div></section>
 <button id="stow">Put phone away</button></div></div>
-<button id="wide"></button></div>
+<button id="wide"></button><button id="snap" type="button" aria-label="Take a picture" title="Take a picture (P)"></button>
+<div id="shot" role="dialog" aria-label="Your picture" hidden><img id="shotImg" alt="The picture you just took"><p id="shotNote"></p><div><button id="shotSave" type="button">Save</button><button id="shotShare" type="button">Share</button><button id="shotOff" type="button">Close</button></div></div></div>
 <script>
 let ASK=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ASK=e;self.showInstall?.()}); // the browser may offer to install before the game has loaded
 // If the 3D part cannot start, say so instead of loading for ever.
@@ -299,7 +301,7 @@ function ARENA(){
     s.c=slab(s.name,'deck',{nu:s.nu,ribs:n*2,sub:3,rows:s.rows,puff:.07,side:TEAL,lean:true,ties:true,hem:true,brace:true,edgeOf:[.01,.06],opt:s.x0<-2?{into:[.55,0]}:s.x0>2?{into:[-.4,0]}:{},
       col:(r,u)=>{const z=lerp(s.back,s.end,u);return z>s.crest-.1&&s.lanes[r>>1]==='C'?SUN:CREAM},
       P:(u,v,top,p)=>{const z=lerp(s.back,s.end,u),x=lerp(s.x0,s.x1,v);return [x,top?s.y(z,laneAt(x))+p:BASE,z]}});
-    rails.push({x0:s.x0,x1:s.x1,back:s.back,crest:s.crest,top:s.top,end:s.end,y:s.y,sit:s.back+.68});
+    rails.push({x0:s.x0,x1:s.x1,back:s.back,crest:s.crest,top:s.top,end:s.end,y:s.y,sit:s.back+.68,mids:[...s.lanes].slice(1).map((_,k)=>s.x0+s.w*(k+1))});
     for(let k=0;k<n;k++){const x=s.x0+w*(k+.5);
       if(s.lanes[k]==='S'){glides.push({x0:x-w/2,x1:x+w/2,z0:s.crest+.1,z1:s.end,v:s.v});climbs.push({x,z:s.foot,dx:0,dz:-1,run,rise:s.top-s.low,half:w/2-.02,up:.95,ramp:true,pre:s.end-s.foot+.12,slick:true,c:s.c});continue}
       climbs.push({x,z:s.foot,dx:0,dz:-1,run,rise:s.top-s.low,half:w/2,up:1.75,ramp:true,pre:s.end-s.foot+.12,c:s.c});
@@ -590,13 +592,13 @@ function plant(b){
 function drive(b){
   const stand=b.stance==='stand',flat=b.ground||b.limp,slope=!flat&&b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=(stand?b.run?RUN:3.2:CRAWL[b.stance])*(b.limp?.85:1)*(M.squeeze&&b.touch&&!b.limp&&M.squeeze.some(([x0,x1,z0,z1])=>b.x>x0&&b.x<x1&&b.z>z0&&b.z<z1)?.5:1),tx=b.tx*sp,tz=b.tz*sp;
   // On the skin your feet do the walking: they grip it and push, so you move relative to the skin rather than to the ground.
-  const held=b.feet>0&&!flat;if(b.feet)b.feet--;b.wx=tx;b.wz=tz;hold2(b);plant(b);
+  const held=b.feet>0&&!flat&&!(b.borne&&b.l>.05);if(b.feet)b.feet--;b.wx=tx;b.wz=tz;hold2(b);plant(b);
   if(b.seat){const k=v=>Math.max(-3.5,Math.min(3.5,v));b.vx+=k((b.seat.x-b.x)*30-b.vx*7)*DT;b.vz+=k((b.seat.z-b.z)*30-b.vz*7)*DT}
   else if(climb(b)){b.wx=b.wz=0}
   else if(held){}
   else if(stand){
     const blocked=b.touch&&b.px*tx+b.pz*tz<-.05*b.l; // leaning on a wall: a person can only shove so hard
-    const acc=(b.l<.05&&slope?.6:blocked?6:on?16:5)*DT,dx=tx-b.vx,dz=tz-b.vz,m=Math.hypot(dx,dz);
+    const acc=(b.l<.05&&slope&&!b.borne?.6:blocked?6:on||b.borne?16:5)*DT,dx=tx-b.vx,dz=tz-b.vz,m=Math.hypot(dx,dz);
     if(m>acc){b.vx+=dx/m*acc;b.vz+=dz/m*acc}else{b.vx=tx;b.vz=tz}}
   else if(b.l>.05&&on){const dx=tx-b.vx,dz=tz-b.vz,m=Math.hypot(dx,dz)||1,a=Math.min(m,5*DT);b.vx+=dx/m*a;b.vz+=dz/m*a}
   // Wipe-clean slide lanes are slick: unless you are heading back up, you are carried down and over any bumps.
@@ -611,11 +613,12 @@ function hopped(){me.want=0;net.hops++;if(net.role)sendMove(performance.now())}
 // --- Contact between a body part and the actual cloth triangles, so small things like heels and elbows leave their own dents.
 const TN=T3.length/3,TR3=new Float32Array(TN);for(let i=0;i<TN;i++){const c=[0,1,2].map(j=>R0[T3[i*3]+j]/3+R0[T3[i*3+1]+j]/3+R0[T3[i*3+2]+j]/3);TR3[i]=Math.max(...[0,1,2].map(k=>Math.hypot(...[0,1,2].map(j=>R0[T3[i*3+k]+j]-c[j]))))}
 const mass=i=>1/(W[i/3]*INV[i/3]);
+const DIVIDE=new Set(chambers.flatMap((c,i)=>c.name==='Lane divider'?[i]:[]));
 function gather(b){ // once per step: which triangles could each part reach?
   const c=Math.cos(b.face),s=Math.sin(b.face),stand=b.stance==='stand',cx=new Float32Array(PARTS.length*3);
   PARTS.forEach((p,i)=>{b.near[i].length=0;const r=partL(b,p,0),f=partL(b,p,2);cx[i*3]=b.x+c*r-s*f;cx[i*3+1]=stand?b.y+partL(b,p,1):b.ys[i];cx[i*3+2]=b.z-s*r-c*f});
   if(Math.abs(b.x)>M.reach||Math.abs(b.z)>M.reach)return;const slack=.07+Math.hypot(b.vx,b.vy,b.vz)*DT; // the faster you go, the further ahead to look
-  for(let t=0;t<TN;t++){const i=T3[t*3],j=T3[t*3+1],k=T3[t*3+2];if(HM[i/3]===b.on||b.trod&&(b.trod[i/3]||b.trod[j/3]||b.trod[k/3]))continue;const x=(P[i]+P[j]+P[k])/3,z=(P[i+2]+P[j+2]+P[k+2])/3,dx=x-b.x,dz=z-b.z;if(dx*dx+dz*dz>2.4)continue;
+  for(let t=0;t<TN;t++){const i=T3[t*3],j=T3[t*3+1],k=T3[t*3+2];if(HM[i/3]===b.on||b.slip&&DIVIDE.has(HM[i/3])||b.trod&&(b.trod[i/3]||b.trod[j/3]||b.trod[k/3]))continue;const x=(P[i]+P[j]+P[k])/3,z=(P[i+2]+P[j+2]+P[k+2])/3,dx=x-b.x,dz=z-b.z;if(dx*dx+dz*dz>2.4)continue;
     const y=(P[i+1]+P[j+1]+P[k+1])/3;
     for(let q=0;q<PARTS.length;q++){if(stand&&!PARTS[q].foot)continue;const ex=x-cx[q*3],ey=y-cx[q*3+1],ez=z-cx[q*3+2],R=PARTS[q].r+TR3[t]+slack;if(ex*ex+ey*ey+ez*ez<R*R)b.near[q].push(t*3)}}}
 const hit=[0,0,0],rub=[0,0]; // how hard the skin pushes back, and how it drags along the surface
@@ -671,13 +674,13 @@ function touchBody(b,grip){
   const give=(jx,jy,jz)=>{b.vx+=jx/BODY;b.vz+=jz/BODY;b.hx+=jx/BODY;b.hy+=jy/BODY;b.hz+=jz/BODY};
   if(stand){
     // legs and torso as one upright shape: catches walls, slopes and deep landings
-    const R=RAD*(.35+.65*smooth(b.blend)),base=b.y+LIFT+R,top=b.y+TALL-R,near2=R*R,lo=b.y+(b.limp?.86:LIFT-.03),hi=b.y+TALL;
+    const R=RAD*(.35+.65*smooth(b.blend)),base=b.y+LIFT+R,top=b.y+TALL-R,near2=R*R,lo=b.y+(b.limp?.86:LIFT-.03),knee=b.up?b.y+.8:-9,hi=b.y+TALL;
     for(const i of b.close){const x=P[i]-b.x,z=P[i+2]-b.z,h=x*x+z*z;
-      if(h<near2&&P[i+1]>(b.trod&&b.trod[i/3]?b.y+.86:lo)&&P[i+1]<hi){const cy=Math.max(base,Math.min(top,P[i+1])),y=P[i+1]-cy,l=Math.sqrt(h+y*y)+1e-6;
+      if(h<near2&&P[i+1]>(b.trod&&b.trod[i/3]?b.y+.86:lo)&&P[i+1]<hi&&!(P[i+1]<knee&&PERCH.has(HM[i/3]))){const cy=Math.max(base,Math.min(top,P[i+1])),y=P[i+1]-cy,l=Math.sqrt(h+y*y)+1e-6;
         if(l<R){const k=(R-l)/l;P[i]+=x*k;P[i+1]+=y*k;P[i+2]+=z*k;const m=k*mass(i)/H;b.vy-=y*m/BODY;give(-x*m,-y*m,-z*m);touch++}}}
     if(b.limp||b.trod){for(const p of PARTS)if(p.foot){const r=partL(b,p,0),f=partL(b,p,2);touch+=tread(b,b.x+c*r-s*f,b.y+partL(b,p,1)-p.r,b.z-s*r-c*f,.1)}touch+=tread(b,b.x,b.y+.02,b.z,.12)}
     if(!b.limp)for(let q=0;q<PARTS.length;q++){if(!b.near[q].length)continue;const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
-      const n=pressPart(b.x+c*r-s*f,b.y+partL(b,p,1),b.z-s*r-c*f,p.r,b.near[q],b.mu,b.vx-b.wx,b.vz-b.wz);if(n){b.vy+=hit[1]/BODY;give(...hit);b.vx+=rub[0]/BODY;b.vz+=rub[1]/BODY;b.feet=4;touch+=n}}
+      const n=pressPart(b.x+c*r-s*f,b.y+partL(b,p,1),b.z-s*r-c*f,p.r,b.near[q],b.mu,b.vx-b.wx,b.vz-b.wz);if(n){b.fy+=hit[1];b.vy+=hit[1]/BODY;give(...hit);b.vx+=rub[0]/BODY;b.vz+=rub[1]/BODY;b.feet=4;touch+=n}}
     if(touch)b.vy*=M.slick&&b.vy<0&&b.ny<.93&&Math.hypot(b.vx,b.vz)>1?1-(1-grip)*.35:grip; // energy lost into the air and fabric, less when sliding along it
     if(b.y<=b.floor||b.limp&&b.vy<=0&&b.y<b.floor+.05){b.y+=Math.max(b.floor-b.y,-.002);b.y=Math.max(b.y,b.floor-.02);b.vy=Math.max(0,b.vy);b.ground=true}
   }else{
@@ -685,7 +688,7 @@ function touchBody(b,grip){
     for(let q=0;q<PARTS.length;q++){const p=PARTS[q],r=partL(b,p,0),f=partL(b,p,2);
       if(b.limp||b.trod)touch+=tread(b,b.x+c*r-s*f,b.ys[q]-p.r,b.z-s*r-c*f,p.r*.8);
       if(!b.limp&&b.near[q].length){const n=pressPart(b.x+c*r-s*f,b.ys[q],b.z-s*r-c*f,p.r,b.near[q],b.mu,b.vx-b.wx,b.vz-b.wz);
-        if(n){b.vx+=rub[0]/BODY;b.vz+=rub[1]/BODY;b.feet=4;const own=1/(p.m+3);b.vs[q]=(b.vs[q]+hit[1]*own)*grip;const all=hit[1]*3*own/BODY;for(let i=0;i<PARTS.length;i++)b.vs[i]+=all;give(...hit);touch+=n}}
+        if(n){b.fy+=hit[1];b.vx+=rub[0]/BODY;b.vz+=rub[1]/BODY;b.feet=4;const own=1/(p.m+3);b.vs[q]=(b.vs[q]+hit[1]*own)*grip;const all=hit[1]*3*own/BODY;for(let i=0;i<PARTS.length;i++)b.vs[i]+=all;give(...hit);touch+=n}}
       if(b.ys[q]<p.r+b.floor){b.ys[q]+=Math.min(.006,p.r+b.floor-b.ys[q]);if(b.vs[q]<0)b.vs[q]=0;down++}}
     // hold the pose: the low parts may tilt to follow the surface, limbs may sag a little
     let C=0,lm=0,sf=0,ff=0,sr=0,rr=0,mf=0,mr=0,me_=0;const e=b.err||(b.err=new Float32Array(PARTS.length));
@@ -700,24 +703,49 @@ function touchBody(b,grip){
     b.y=C+shift;b.vy=vm;b.ground=down>2}
   for(const w of M.blowers){const x=b.x-w.x-w.dx*.36,z=b.z-w.z-w.dz*.36,l=Math.hypot(x,z)||1;if(l<.68&&b.y<.75){b.x+=x/l*(.68-l);b.z+=z/l*(.68-l)}} // blowers are solid
   b.count+=touch}
+// Tops you were never meant to stand on, and will: the slide roofs and the cave. They are thin, so they would fold right round your legs.
+// Where such a top is level enough to stand on, its full shape is known, and once you have sunk in this far the rest of it bears you up.
+const PERCH=new Set(chambers.flatMap((c,i)=>/Cave|roof|side|Lane/.test(c.name)?[i]:[])),TOPS=(()=>{const m=new Map(),C=.1;
+  for(let t=0;t<T3.length;t+=3){const [a,b,c]=[T3[t],T3[t+1],T3[t+2]];if(!/Cave|roof/.test(chambers[HM[a/3]].name))continue;
+    const ux=R0[b]-R0[a],uy=R0[b+1]-R0[a+1],uz=R0[b+2]-R0[a+2],vx=R0[c]-R0[a],vy=R0[c+1]-R0[a+1],vz=R0[c+2]-R0[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(ny<.62*Math.hypot(nx,ny,nz))continue;
+    const X=[a,b,c].map(i=>R0[i]),Z=[a,b,c].map(i=>R0[i+2]),den=vz*ux-vx*uz;for(let i=Math.ceil(Math.min(...X)/C);i*C<=Math.max(...X);i++)for(let j=Math.ceil(Math.min(...Z)/C);j*C<=Math.max(...Z);j++){
+      const px=i*C-R0[a],pz=j*C-R0[a+2],u=(px*vz-pz*vx)/den,v=(pz*ux-px*uz)/den;if(u<-.01||v<-.01||u+v>1.01)continue;const k=i*4096+j,y=R0[a+1]+uy*u+vy*v;if(!(m.get(k)>=y))m.set(k,y)}}
+  return m})(),SAG=.17,topY=(x,z)=>TOPS.get(Math.round(x/.1)*4096+Math.round(z/.1))??-1;
+function perch(b){
+  b.up=b.borne=false;const h=taut<.5||steady<600||b.y<1.4?-1:topY(b.x,b.z);if(h<0||b.y>h+.35||b.y<h-1.05){b.met=false;b.sag=0;return}b.up=true;
+  const stand=b.stance==='stand',v=stand?b.vy:b.vs.reduce((a,v)=>a+v,0)/b.vs.length;if(b.touch||b.count)b.met=true;if(!b.met)return;
+  const dip=h-SAG*(stand?1:.7)-b.sag-(stand?b.y:Math.min(...b.ys));if(dip<=-.04)return;b.borne=true;if(b.rest>0)return;
+  if(!b.count&&Math.abs(v)<.4)b.sag=Math.min(.2,b.sag+.004); // held up but not touching? the top hangs a bit lower than drawn, so settle down onto it
+  if(dip<=0)return;const a=Math.max(0,Math.min(42,9.81*Math.min(1,dip*12)+dip*95-v*16))*DT; // a cushion, not a trampoline
+  if(stand)b.vy+=a;else for(let i=0;i<b.vs.length;i++)b.vs[i]+=a}
+// The skin should only ever push you up or aside up there. If it keeps pushing your feet down, they have gone through the top layer: slip them back out on top.
+const CAPS=new Set(chambers.flatMap((c,i)=>/Cave|roof/.test(c.name)?[i]:[]));
+function freeUp(b){
+  const stand=b.stance==='stand',low=stand?b.y:Math.min(...b.ys);
+  if(b.rise>0){const d=Math.min(.05,b.rise-low);if(d>.003&&b.riseN++<16){b.y+=d;b.vy=0;for(let i=0;i<b.ys.length;i++){b.ys[i]+=d;b.vs[i]=0}}else b.rise=0;return}
+  b.inside=b.fy<-.3&&b.count&&taut>.5&&low>1.4&&!b.limp?(b.inside||0)+1:0;if(b.inside<5)return;b.inside=0;let top=0;
+  for(let i=0;i<N*3;i+=3){if(!CAPS.has(HM[i/3])||P[i+1]<low||P[i+1]>low+.6)continue;const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<.12)top=Math.max(top,P[i+1])}
+  if(top){b.rise=top+.02;b.riseN=0;b.freed=(b.freed||0)+1}}
 function keepIn(b){
   // Up on a slide, the padded back and rails hold you in; near the bottom you can step off either side.
-  if(M.rails&&taut>.2)for(const r of M.rails){if(b.x<r.x0-.35||b.x>r.x1+.35||b.z<r.back||b.z>r.end)continue;const y=r.y(Math.max(b.z,r.sit),'C');if(y<1.35||b.y<y-(b.x>r.x0&&b.x<r.x1?1.2:.6))continue;
+  if(M.rails&&taut>.2)for(const r of M.rails){if(b.x<r.x0-.35||b.x>r.x1+.35||b.z<r.back||b.z>r.end)continue;const y=r.y(Math.max(b.z,r.sit),'C');if(y<1.35||b.y<y-(b.x>r.x0&&b.x<r.x1?1.2:.6)||b.y>y+1.6)continue; // up on the roof they let you go
+   
     const hold=(v,e,s)=>{if(e<=0)return;b[v]+=Math.min(45,e*200)*DT*s*Math.min(1,steady/900);if(b[v]*s<0)b[v]*=.8};hold('vx',r.x0+.44-b.x,1);hold('vx',b.x-r.x1+.44,-1);hold('vz',r.sit-b.z,1);
+    if(b.stance==='stand'&&b.touch&&b.z>r.crest-.1&&b.z<r.end)for(const m of r.mids){const o=b.x-m;if(Math.abs(o)<.24){const s=Math.sign(Math.abs(b.tx)>.2?b.tx:o)||1;if(b.vx*s<1)b.vx+=9*DT*s}} // nobody balances on a divider: off to one side
     if(b.stance==='stand'&&b.on<0){const dip=deckY(b.x,b.z)-(b.z<r.crest?.15:.24)-b.y;if(dip>0&&dip<1.3){b.vy+=Math.min(45,9.81+dip*130)*DT;if(b.vy<0)b.vy*=.78}}} // wedged into a corner or landing hard, the padding still bears you up
   if(b.y<(M.keepFrom||.95)||b.y>M.top||steady<20)return;const firm=Math.min(1,steady/900);
   for(const [axis,at,sign,from,to] of M.keep){const o=axis==='x'?b.z:b.x,e=(at-b[axis])*sign;if(e<=0||e>1.05||o<from||o>to)continue;
     const v='v'+axis;b[v]+=Math.min(22,e*70)*firm*DT*sign;if(b[v]*sign<0)b[v]*=1-.14*firm}}
-function beginStep(b){pose(b);footing(b);b.close.length=0;if(b.stance==='stand')for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<.36&&P[i+1]>b.y-.4&&P[i+1]<b.y+2.3)b.close.push(i)}drive(b);keepIn(b);if(b.on>=0)b.close=b.close.filter(i=>HM[i/3]!==b.on);gather(b);b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
+function beginStep(b){pose(b);footing(b);b.close.length=0;if(b.stance==='stand')for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<.36&&P[i+1]>b.y-.4&&P[i+1]<b.y+2.3)b.close.push(i)}drive(b);perch(b);keepIn(b);if(b.on>=0)b.close=b.close.filter(i=>HM[i/3]!==b.on);gather(b);b.fy=0;if(b.rise>0){b.close.length=0;for(const n of b.near)n.length=0}b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
 function endStep(b){
-  if(b.on>=0)b.count+=4;
+  if(b.on>=0)b.count+=4;freeUp(b);
   let h=-1;if(gauge>250)for(const d of decks){const [ux,uz,u0,vx,vz,v0]=d.map,s=ux*b.x+uz*b.z+u0,t=vx*b.x+vz*b.z+v0;if(s<0||s>1||t<0||t>1)continue; // beside or half into the edge of something: leave it to the skin
     if(d.home&&M.rails){if(!(s*d.lu>.35&&(1-s)*d.lu>.5&&t*d.lv>.45&&(1-t)*d.lv>.45)){h=-1;break}h=deckY(b.x,b.z);break}
     if(s*d.lu>.35&&(1-s)*d.lu>(d.home?.5:0)&&t*d.lv>.4&&(1-t)*d.lv>.4){h=deckY(b.x,b.z);if(!M.rails)break}}
   if(h>0){b.under=b.y<h-.42-(M.name==='arena'?.12:0)?b.under+1:0; // slipped through a seam: back up onto the skin
     if(b.under>5){const d=h+.04-b.y;b.y+=d;b.vy=0;for(let i=0;i<b.ys.length;i++){b.ys[i]+=d;b.vs[i]=0}b.under=0;ups++}}else b.under=0;
   const t=b.touch=b.count,c=v=>Math.max(-1.5,Math.min(1.5,v));if(b.stance==='stand')b.ground=b.y<=b.floor+(b.limp?.05:.001);
-  surge(b,t?c(b.hx):0,t?c(b.hy-.1635):0,t?c(b.hz):0);b.px=b.hx;b.pz=b.hz;b.rest=Math.max(0,(b.rest||0)-1);if(b===me&&b.want>0){b.want--;if(b.stance==='stand'&&t&&(b.ground||b.vy>.5||b.want<1)&&leap(b))hopped()}b.prop=t&&b.hy>.05&&b.hy>.6*Math.hypot(b.hx,b.hz)?Math.min(1,(b.prop||0)+.34):Math.max(0,(b.prop||0)-.08);b.soft=t?Math.min(1,b.soft+.34):Math.max(0,b.soft-.08);
+  surge(b,t?c(b.hx):0,t?c(b.hy-.1635):0,t?c(b.hz):0);b.px=b.hx;b.pz=b.hz;b.rest=Math.max(0,(b.rest||0)-1);if(b===me&&b.want>0){b.want--;if(b.stance==='stand'&&t&&(b.ground||b.vy>.5||b.want<1)&&leap(b))hopped()}b.prop=(t||b.borne)&&(b.borne||b.hy>.05&&b.hy>.6*Math.hypot(b.hx,b.hz))?Math.min(1,(b.prop||0)+.34):Math.max(0,(b.prop||0)-.08);b.soft=t?Math.min(1,b.soft+.34):Math.max(0,b.soft-.08);
   // The way the footing faces. With nothing pushing, the last slope is forgotten, or you would go on sliding off it.
   const len=Math.hypot(b.hx,b.hy,b.hz);if(len>1e-4){b.nx=b.hx/len;b.ny=b.hy/len;b.nz=b.hz/len}else{b.nx=b.nz=0;b.ny=1}listen(b)}
 const eye=new THREE.Vector3();
@@ -728,7 +756,7 @@ function step(){
   airflow();
   {const p=Math.max(0,gauge);{const a=addedAt(p);added+=(a-added)*(a>added?.3:.04)}taut+=(1-Math.exp(-p/350)-taut)*.04;weigh();recut()} // how taut the skin is, from 0 to 1
   const drag=Math.exp(-(2.2+(DRAG-2.2)*taut)*H),g=9.81*H*H,grip=Math.exp(-2.3*H);beatNo++;
-  beat+=DT*2*Math.PI*6.3;spun+=((level>0?1:0)-spun)*.02;intent();slidey();personalSpace();for(const b of bodies){if(b!==me)guide(b);beginStep(b)}if(balls.length)readyBalls();CORE.limits();sink();if(taut<.8)CORE.reach();if(!M.restPasses||beatNo&1||!nn)nn=CORE.neighbours(gauge<400?1:0); // slow-moving layers only need looking up every other step
+  beat+=DT*2*Math.PI*6.3;spun+=((level>0?1:0)-spun)*.02;breeze();intent();slidey();personalSpace();for(const b of bodies){if(b!==me)guide(b);beginStep(b)}if(balls.length)readyBalls();CORE.limits();sink();if(taut<.8)CORE.reach();if(!M.restPasses||beatNo&1||!nn)nn=CORE.neighbours(gauge<400?1:0); // slow-moving layers only need looking up every other step
   CORE.settle(.05+.2*(1-taut)**4);
   for(let q=0;q<SUB;q++){
     CORE.fly(drag,g);
@@ -753,6 +781,20 @@ function surge(b,jx,jy,jz){
     if(!q[2]&&!q[3]&&!q[4])continue;
     const dx=x-q[0],dz=z-q[1],d=Math.hypot(dx,dz)+.6,tip=(c.end-1)*3,swing=Math.hypot(P[tip]-Q[tip],P[tip+2]-Q[tip+2])/H,k=SURGE*COMFY.wobble*taut/(1+.18*d)*H/(1+(swing/.55)**2),vx=(dx/d*q[3]-q[2]*.8)*k,vz=(dz/d*q[3]-q[4]*.8)*k;
     for(let i=c.start;i<c.end;i++){const f=Math.max(0,Math.min(1.1,(R0[i*3+1]-BASE)/(h-BASE))),w=f*Math.sqrt(f);Q[i*3]-=vx*w;Q[i*3+2]-=vz*w}}}
+// A light breeze, now and then: a few seconds to a few minutes apart. It leans on whatever stands tall, more the higher up, and sets it swaying and creaking.
+// Only the fabric makes a sound, never the wind. Playing together, everyone gets the host's breeze.
+const BREEZE=3.6,NUDGE=.04,tall=chambers.map(c=>{let x=0,z=0,h=0,lo=9,top=0;const n=c.end-c.start;for(let i=c.start;i<c.end;i++){x+=R0[i*3]/n;z+=R0[i*3+2]/n;if(R0[i*3+1]>h){h=R0[i*3+1];top=i*3}lo=Math.min(lo,R0[i*3+1])}return {c,x,z,h,lo,top,pull:0,give:.02}}).filter(o=>o.h>BASE+1.5&&(M.sway.test(o.c.name)||/roof/.test(o.c.name)));
+let gust=null,calmFor=240+Math.random()*1200;
+function blow(way,force,secs){gust={x:Math.cos(way),z:Math.sin(way),force,secs,t:0};for(const o of tall){o.ph=Math.random()*6.3;o.k=.75+Math.random()*.5;o.x0=P[o.top];o.z0=P[o.top+2]}}
+function breeze(){
+  if(!gust){if(taut<.6||steady<300||!COMFY.breeze||net.role==='guest')return;if(--calmFor>0)return;
+    const g=[Math.random()*6.283,.45+.55*Math.random(),3+Math.random()*4].map(v=>Math.round(v*100)/100);blow(...g);if(net.role==='host')shout(['gust',...g])}
+  gust.t+=DT;const {t,secs,force}=gust;if(t>secs+4||taut<.4){gust=null;calmFor=60*4*45**Math.random();return}if(!COMFY.breeze)return;
+  if(!(beatNo%30)||t<.05)tall.map(o=>[Math.hypot(o.x-me.x,o.z-me.z),o]).sort((a,b)=>a[0]-b[0]).forEach(([d,o],i)=>{o.near=i<4&&d<8}); // only the nearest few are heard
+  for(const o of tall){const late=t-(o.x*gust.x+o.z*gust.z+10)/9,e=late>0&&late<secs?Math.sin(Math.PI*late/secs)**2:0,{c,top}=o,far=Math.hypot(P[top]-o.x0,P[top+2]-o.z0);
+    if(e>0){const a=BREEZE*Math.min(1,COMFY.wobble)*force*e*o.k*(.55+.35*Math.sin(late*2.7+o.ph)+.2*Math.sin(late*6.1+o.ph*2))/(1+(far/NUDGE)**2)*DT*H,ax=gust.x*a,az=gust.z*a;
+      for(let i=c.start;i<c.end;i++){const f=Math.max(0,Math.min(1.1,(R0[i*3+1]-BASE)/(o.h-BASE))),w=f*Math.sqrt(f);Q[i*3]-=ax*w;Q[i*3+2]-=az*w}}
+    rustle(o,Math.hypot(P[top]-Q[top],P[top+2]-Q[top+2])/H)}}
 function lay(){if(FLAT){const b=atob(FLAT),v=new DataView(new ArrayBuffer(b.length));for(let i=0;i<b.length;i++)v.setUint8(i,b.charCodeAt(i));for(let i=0;i<N*3;i++)P[i]=v.getInt16(i*2,true)/M.fine}else P.set(R0);Q.set(P);gas=Math.max(.02,volume());for(const s of own)s.gas=s.vol;steady=gauge=flow=0;store=-1;added=addedAt(0);taut=cut=0}
 
 
@@ -899,11 +941,15 @@ let ride=null,rideRest=0;const shown=()=>document.querySelectorAll('#stances but
 const RISK={slide:.08,run:1/(60*80)}; // one slide in twelve; about once in 80 seconds of running
 function goDown(k,face,trip){if(!setStance(me,k))return;ride={k,face,trip,slow:0,t:0};shown();if(trip){say('Whoops!',1400);thump()}}
 const thump=()=>rumble(.9,180);
+// Riding, the slide does the work: the stick is left alone, and if you came down across a divider you slip off it into the nearer lane rather than hang there.
+function settleIn(b){
+  b.tx=b.tz=b.l=0;if(!M.glides)return;let g=null,e=9;for(const q of M.glides){if(b.z<q.z0||b.z>q.z1)continue;const o=Math.abs(b.x-(q.x0+q.x1)/2)-(q.x1-q.x0)/2+.34;if(o<e){e=o;g=q}}
+  if(g&&e>0){const s=Math.sign((g.x0+g.x1)/2-b.x);if(b.vx*s<1.2)b.vx+=s*Math.min(16,7+e*30)*DT}}
 function slidey(){
-  const b=me,on=slippery(b)&&b.touch>0,[dx,dz]=LANE;
+  if(!ride)me.slip=false;const b=me,on=slippery(b)&&b.touch>0,[dx,dz]=LANE;
   if(ride){ // on the way down
     if(b.stance!==ride.k){ride=null;rideRest=30;return} // you chose something else: that stands until you are off the slide
-    const d=Math.atan2(Math.sin(ride.face-b.face),Math.cos(ride.face-b.face)),lane=slippery(b);b.face+=d*.16;ride.t++;ride.slow=Math.hypot(b.vx,b.vz)<.5||!lane&&!ride.trip?ride.slow+1:0;
+    const d=Math.atan2(Math.sin(ride.face-b.face),Math.cos(ride.face-b.face)),lane=slippery(b);b.face+=d*.16;ride.t++;if(lane)settleIn(b);b.slip=b.slip||lane&&ride.slow>4;ride.slow=Math.hypot(b.vx,b.vz)<.5||!lane&&!ride.trip?ride.slow+1:0;
     if(ride.slow>(lane&&b.y>1?70:ride.trip?45:18)||b.limp){ride=null;rideRest=30;setStance(b,'stand');shown()}return}
   if(b.stance!=='stand'||b.seat||b.limp||taut<.4||b.climb>.1){rideRest=Math.max(0,rideRest-1);return}
   if(COMFY.trips&&b.run&&b.feet>0&&!on&&!b.hug&&Math.hypot(b.vx,b.vz)>3.6&&Math.random()<RISK.run){goDown('prone',b.face,true);return}
@@ -1003,6 +1049,9 @@ function strain(b){
   while(b.pull>(b.give||.022)){b.pull-=b.give||.022;b.give=Math.max(.012,.022*spread(.45));at++;
     if(ears.creaks.length<30)ears.creaks.push([ears.now+Math.random()*DT,CREAK*(.22+.78*Math.min(1,v/2.4))*Math.min(1.6,spread(.5))*(b.limp?.3:.4),b.x,b.y,b.z,Math.max(0,bodies.indexOf(b))])}}
 const CREAK=.24,HUM=.027;
+// A wall or pillar swaying in the breeze: the same rubbing, softer, from its foot where it bends.
+function rustle(o,v){if(v<.02)return;o.pull+=Math.min(.35,v)*DT*1.6;while(o.pull>o.give){o.pull-=o.give;o.give=Math.max(.008,.018*spread(.6));
+  if(o.near&&ears.creaks.length<24)ears.creaks.push([ears.now+Math.random()*DT,CREAK*.42*Math.min(1,.3+v*3)*Math.min(1.6,spread(.5)),o.x,Math.max(1,o.lo+.4),o.z,1+tall.indexOf(o)%5])}}
 function listen(b){if(b===me)ears.now+=DT;if(b.touch)strain(b)} // once per physics step for each body
 function heard(){return Object.assign(ears,{cave:inCave(eye),x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PWORK})}
 
@@ -1066,7 +1115,7 @@ function clockTick(){$('clock').textContent=new Date().toLocaleTimeString([],{ho
 
 /* Comfort: how much things move, and how hard the device works. */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touchy=matchMedia('(hover:none)').matches;
-const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false,chat:true,rumble:.5,slidey:true,trips:true};
+const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false,chat:true,rumble:.5,slidey:true,trips:true,breeze:!calm};
 try{Object.assign(COMFY,JSON.parse(localStorage.getItem('castle-comfort')||'{}'))}catch{}
 const keep=()=>{try{localStorage.setItem('castle-comfort',JSON.stringify(COMFY))}catch{}};
 function comfy(){
@@ -1076,13 +1125,26 @@ function comfy(){
 {const box=$('comfy'),slide=(k,name,lo,hi,text)=>{const l=document.createElement('label'),i=document.createElement('input');l.htmlFor=i.id='c-'+k;l.textContent=name;Object.assign(i,{type:'range',min:lo,max:hi,step:.05});i.value=COMFY[k];i.oninput=()=>{COMFY[k]=+i.value;keep()};box.append(l,i);if(text){const p=document.createElement('p');p.textContent=text;box.append(p)}};
  const pick=(k,name,a,b)=>{const l=document.createElement('div'),s=document.createElement('div');l.className='lab';l.textContent=name;s.className='seg';s.setAttribute('role','group');s.setAttribute('aria-label',name);[[false,a],[true,b]].forEach(([v,t])=>{const x=document.createElement('button');x.textContent=t;x.setAttribute('aria-pressed',COMFY[k]===v);x.onclick=()=>{COMFY[k]=v;for(const y of s.children)y.setAttribute('aria-pressed',y===x);keep();comfy()};s.append(x)});box.append(l,s)};
  slide('wobble','Castle wobble',0,1.5,'How far the walls and towers sway when anyone bounces.');slide('bob','View bounce',0,1,'Lower keeps your view steadier while you bounce.');slide('look','Look speed',.3,2);
- pick('slidey','Going down slides','Stay standing','Sit or lie down');pick('trips','Tripping over','Never','Now and then');pick('flip','Looking up and down','Normal','Flipped');pick('light','Graphics','Full','Lighter');pick('buttons','Buttons on screen','Hide','Show');pick('big','Phone text','Normal','Larger')}
+ pick('slidey','Going down slides','Stay standing','Sit or lie down');pick('trips','Tripping over','Never','Now and then');pick('breeze','A light breeze','None','Now and then');pick('flip','Looking up and down','Normal','Flipped');pick('light','Graphics','Full','Lighter');pick('buttons','Buttons on screen','Hide','Show');pick('big','Phone text','Normal','Larger')}
 
 /* Camera */
 let front=false,reach=3.1;const CAMS=[['Your eyes',false,false],['Behind you',true,false],['Your front',true,true]];
 CAMS.forEach(([name,o,f])=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>look3(o,f);$('cams').append(b)});
 function look3(o,f){outside=o;front=f;$('view').setAttribute('aria-pressed',o);[...$('cams').children].forEach((b,i)=>b.setAttribute('aria-pressed',CAMS[i][1]===o&&CAMS[i][2]===f))}
 function view(){look3(!outside,false)}$('view').onclick=view;look3(false,false);$('reach').oninput=e=>{reach=+e.target.value};
+
+/* Pictures: just what the camera sees, so no chat, names or buttons. It stays on this device until you save or share it. */
+let snapping=null,shot=null;const snap=()=>{snapping=got};
+const saveAs=f=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
+const shareable=f=>{try{return !!navigator.canShare?.({files:[f]})}catch{return false}};
+function got(blob){if(!blob){say('That picture didn’t work. Try again.');return}
+  const n=new Date(),two=v=>String(v).padStart(2,'0'),f=new File([blob],`inflatable-lab-${n.getFullYear()}-${two(n.getMonth()+1)}-${two(n.getDate())}-${two(n.getHours())}${two(n.getMinutes())}${two(n.getSeconds())}.png`,{type:'image/png'});
+  if(!touchy){saveAs(f);say('Picture taken. It’s in your downloads.',5000);return}
+  shotAway();shot={f,u:URL.createObjectURL(blob)};$('shotImg').src=shot.u;const can=shareable(f),one=can&&APPLE;$('shotSave').textContent=one?'Save or share':'Save';$('shotShare').hidden=!can||one;$('shotNote').textContent=one?'Choose Save Image on the next screen to keep it with your photos.':can?'':'It goes to your downloads.';$('shot').hidden=false}
+function shotAway(){if(shot)URL.revokeObjectURL(shot.u);shot=null;$('shot').hidden=true;$('shotImg').removeAttribute('src')}
+$('snap').innerHTML=svg('<path d="M5 13h7l3-5h10l3 5h7v20H5z"/><circle cx="20" cy="22" r="6.5"/>');$('snap').onclick=$('snap2').onclick=snap;$('shotOff').onclick=shotAway;
+$('shotShare').onclick=()=>keepShot(true);$('shotSave').onclick=()=>keepShot(APPLE); // an iPhone saves pictures from its share sheet, others straight away
+async function keepShot(share){if(!shot)return;const {f}=shot;if(share&&shareable(f)){try{await navigator.share({files:[f]});shotAway();return}catch(e){if(e.name==='AbortError')return}}saveAs(f);shotAway();say('Picture saved to your downloads.',5000)}
 
 /* Full screen */
 {const b=$('wide'),now=()=>document.fullscreenElement||document.webkitFullscreenElement,root=document.documentElement,go=root.requestFullscreen||root.webkitRequestFullscreen,
@@ -1096,7 +1158,7 @@ function view(){look3(!outside,false)}$('view').onclick=view;look3(false,false);
 {const box=$('helped'),list=rows=>{const d=document.createElement('dl');for(const [a,b] of rows){const t=document.createElement('dt'),x=document.createElement('dd');t.textContent=a;x.textContent=b;d.append(t,x)}box.append(d)},say2=t=>{const p=document.createElement('div');p.className='lab';p.textContent=t;box.append(p)};
  say2('Getting started');list([['1','Open Blower and press Inflate'],['2','Wait for the towers to stand up'],['3','Walk up the front step and bounce']]);if(balls.length){say2('Soft balls');list([[touchy?'Grab':'G','Hug the nearest ball, or let go'],[touchy?'Push':'F','Throw it, or give it a shove']])}
  if(touchy)list([['Left side','Drag to walk, further out to run'],['Right side','Drag to look'],['Push, Grab','Aim the dot at the skin']]);
- else list([['Tab','Phone in and out'],['Click, any key','Lock the mouse in'],['Esc','Get the mouse back'],['W A S D','Walk'],['Shift','Hold to run'],['Space','Jump, or stand up'],['F','Push the skin, throw a ball'],['G','Grab, hug a ball, let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['T','Chat, when friends are here'],['R','Start again']]);
+ else list([['Tab','Phone in and out'],['Click, any key','Lock the mouse in'],['Esc','Get the mouse back'],['W A S D','Walk'],['Shift','Hold to run'],['Space','Jump, or stand up'],['F','Push the skin, throw a ball'],['G','Grab, hug a ball, let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['P','Take a picture'],['T','Chat, when friends are here'],['R','Start again']]);
  say2('Stand, sit or lie down');STANCES.forEach(([k,name],i)=>{const b=document.createElement('button');b.className='quiet';b.textContent=touchy?name:`${i+1}  ${name}`;b.onclick=()=>stand(k);box.append(b)});
  const g=document.createElement('button');g.textContent='Take me back to the grass';g.onclick=()=>{home2();say('Back on the grass')};box.append(g)}
 
@@ -1149,11 +1211,11 @@ addEventListener('keydown',e=>{
   if(e.code==='Tab'){e.preventDefault();if(!e.repeat){byKeys=true;phone(!phoneOut)}return}
   if(talking){talkKeys(e);return}
   if(phoneKeys(e)||e.target.matches('input[type=text]'))return;
-  if((again||offer||ballot&&!ballot.hide)&&!e.repeat&&(e.code==='KeyY'||e.code==='KeyN')){if(e.code==='KeyN'||!again&&!offer&&ballot.done)notNow();else agree();return}
+  if(card()&&!e.repeat&&(e.code==='KeyY'||e.code==='KeyN')){if(e.code==='KeyN'||card()==='vote'&&ballot.done)notNow();else agree();return}
   if(e.code==='KeyT'&&!e.repeat){e.preventDefault();if(phoneOut)openApp('messages');else talk(true);return}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump();return}
   if(e.target.matches('input')&&/^Arrow/.test(e.code))return;keys.add(e.code);if(e.repeat)return;
-  ({KeyF:push,KeyG:grab,KeyR:reset,KeyM:mute,KeyV:view,...Object.fromEntries(STANCES.map(([k],i)=>['Digit'+(i+1),()=>stand(k)])),KeyE:()=>setAir(150),KeyQ:()=>setAir(0)})[e.code]?.()});
+  ({KeyF:push,KeyG:grab,KeyR:reset,KeyM:mute,KeyP:snap,KeyV:view,...Object.fromEntries(STANCES.map(([k],i)=>['Digit'+(i+1),()=>stand(k)])),KeyE:()=>setAir(150),KeyQ:()=>setAir(0)})[e.code]?.()});
 addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 function size(){camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?82:68;camera.updateProjectionMatrix();gl.setSize(innerWidth,innerHeight)}
@@ -1217,17 +1279,20 @@ function endPoll(how){if(!poll)return;clearTimeout(poll.timer);const {pid,l}=pol
 function hearPoll(d){const pid=num(d[1],1,LINK.max-1),n=num(d[2],-2,LINK.max),need=num(d[3],1,LINK.max);if(pid===null||n===null||need===null||pid===net.id)return;
   if(n<1){if(ballot?.pid===pid)ballot=null;if(n===-1)say(nameOf(pid)+' was voted off');else if(n===0)say('Not enough votes, so '+nameOf(pid)+' stays')}
   else ballot={pid,n,need,done:ballot?.pid===pid&&ballot.done,hide:ballot?.pid===pid&&ballot.hide};drawBallot()}
-function drawBallot(){const b=ballot,on=!!again||!!offer||!!b&&!b.hide;$('vote').hidden=!on;if(!on)return;$('voteYes').lastChild.textContent=again?'Rejoin':'Yes, vote them off';
+// One card, for whatever needs an answer: getting back in, a friend request, a vote, or a newer version of the game.
+let fresh=null;const card=()=>again?'again':offer?'offer':ballot&&!ballot.hide?'vote':fresh&&!fresh.hide?'fresh':'';
+function drawBallot(){const b=ballot,on=!!card();$('vote').hidden=!on;if(!on)return;$('voteYes').lastChild.textContent=again?'Rejoin':'Yes, vote them off';
   if(again){$('voteAsk').textContent='You’ve lost connection to the castle.';$('voteTally').textContent='Want to go back in?';$('voteYes').hidden=false;$('voteNo').lastChild.textContent='Stay on my own';return}
   if(offer){$('voteAsk').textContent=offer.own?'Is '+nameOf(offer.pid)+' your other device?':nameOf(offer.pid)+' wants to be friends.';$('voteTally').textContent=offer.own?'Your friends list will be shared between the two. Only say yes if you’re holding both.':'You’ll each see when the other is playing, and can jump in. Only say yes to people you know.';$('voteYes').hidden=false;$('voteYes').lastChild.textContent=offer.own?'Yes, it’s mine':'Add friend';$('voteNo').lastChild.textContent=offer.own?'No':'No thanks';return}
+  if(card()==='fresh'){const n=net.role&&bodies.length>1;$('voteAsk').textContent='A newer version is ready: '+fresh.v+'.';$('voteTally').textContent=n?'Everyone in the castle needs it to play together. Updating closes the game for a moment, so say so first.':'It only takes a moment. Your settings and friends stay.';$('voteYes').hidden=false;$('voteYes').lastChild.textContent='Update now';$('voteNo').lastChild.textContent='Later';return}
   $('voteAsk').textContent=b.done?'You voted for '+nameOf(b.pid)+' to leave.':'Someone wants '+nameOf(b.pid)+' to leave. Do you agree?';$('voteTally').textContent=b.n+' of '+b.need+' votes needed';$('voteYes').hidden=b.done;$('voteNo').lastChild.textContent=b.done?'Close':'No, keep them'}
 // Who has come and gone. Leaving on purpose and dropping out are told apart.
 const NEWS=['left','lost connection','was removed by the host',''];
 function news(pid,text){if(!text)return;const l=feed(pid,text);l.className='news';const p=make('p','news',nameOf(pid)+' '+text);chatLog.push({pid,text:'('+text+')',at:new Date()});$('msgLog').append(p);$('msgLog').scrollTop=1e6;netSay(nameOf(pid)+' '+text+'.')}
 // Lost the castle by accident? Offer the way back in, with the code already known.
 let again='';const lostIt=code=>{again=code;drawBallot()},rejoin=()=>{const c=again;again='';drawBallot();$('codeIn').value=pretty(c);phone(true,'together');join()};
-const notNow=()=>{if(again){again='';drawBallot()}else if(offer){offer=null;drawBallot()}else if(ballot){ballot.hide=true;drawBallot()}};
-const agree=()=>again?rejoin():offer?palYes():ballot&&vote(ballot.pid);$('voteYes').onclick=agree;$('voteNo').onclick=notNow;
+const notNow=()=>{if(again){again='';drawBallot()}else if(offer){offer=null;drawBallot()}else if(card()==='vote'){ballot.hide=true;drawBallot()}else if(fresh)later()};
+const agree=()=>({again:rejoin,offer:palYes,vote:()=>vote(ballot.pid),fresh:()=>getNew()})[card()]?.();$('voteYes').onclick=agree;$('voteNo').onclick=notNow;
 // The host can also send someone out at once. Either way the castle locks behind them, or the same code would let them straight back in.
 function kick(pid,voted){const l=[...net.links.values()].find(l=>l.pid===pid);if(!l||net.role!=='host')return;l.c.send(['out',voted?1:0]);setTimeout(()=>l.c.close(),300);locked=true;drop(l,voted?3:2);netSay(HUES[pid]+(voted?' was voted off':' has been removed')+', and the castle is locked.');showNet()}
 
@@ -1429,7 +1494,7 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='vote'&&host){if(Number.isInteger(d[1])&&d[1]>0)count(d[1],link.pid,link);return}
   if(host)return; // the rest only ever comes from the host
   if(k==='hi'){
-    if(d[1]!==LINK.build){const [ver,place]=String(d[1]).split(' ');if(ver===LINK.build.split(' ')[0]&&place!==PLACE&&(place==='castle'||place==='arena')){netSay('Your friend is on the '+place+'. Going there…');goTo(place,net.code);return}fault(new Error('Your friend has a different version of the game. Both refresh the page and try again.'));leave(true);return}
+    if(d[1]!==LINK.build){const [ver,place]=String(d[1]).split(' ');if(ver===LINK.build.split(' ')[0]&&place!==PLACE&&(place==='castle'||place==='arena')){netSay('Your friend is on the '+place+'. Going there…');goTo(place,net.code);return}setTimeout(newer,500);fault(new Error('Your friend has a different version of the game. Both refresh the page and try again.'));leave(true);return}
     const v=d.slice(2,10).map(n=>num(n,-1e4,1e4)),o=Array.isArray(d[10])?d[10].map(n=>num(n,0,50)):[],w=Array.isArray(d[11])?d[11].slice(0,NBL).map(n=>!!n):[];if(v.includes(null)||o.includes(null)||o.length!==own.length||w.length!==NBL)return;v.push(o,w);net.id=v[0];me.pid=net.id;paint(me,net.id);net.start=v;parts=[];
     const [x,z]=spawnAt(net.id);stand('stand');Object.assign(me,{x,y:0,z,vx:0,vy:0,vz:0});return}
   if(k==='cloth'&&net.start){const i=num(d[1],0,39),n=num(d[2],1,40);if(i===null||n===null||typeof d[3]!=='string'||d[3].length>12000)return;parts[i]=d[3];if(parts.filter(Boolean).length<n)return;
@@ -1439,6 +1504,7 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='bye'){const p=num(d[1],1,LINK.max-1),w=num(d[2],0,3);if(p!==null&&p!==net.id){depart(p);news(p,NEWS[w])}return}
   if(k==='came'){const p=num(d[1],1,LINK.max-1);if(p!==null&&p!==net.id)news(p,'joined');return}
   if(k==='end'){ended();return}
+  if(k==='gust'){blow(num(d[1],0,7)||0,num(d[2],0,1)||0,num(d[3],1,8)||4);return}
   if(k==='cut'){cutOff();return}
   if(k==='sync'&&net.ready){const g=num(d[1],0,900),o=Array.isArray(d[2])&&d[2].length===own.length?d[2].map(n=>num(n,0,50)):null;if(g!==null&&o&&!o.includes(null)){const more=Math.max(-.4*NBL,Math.min(.4*NBL,g-gas));gas+=more;if(store>=0)store+=more;own.forEach((s,k)=>{s.gas+=(o[k]-s.gas)*.5})}return}
   if(k==='balls'&&net.ready){if(!Array.isArray(d[1])||d[1].length!==balls.length*6)return;const v=d[1].map(n=>num(n,-60,60));if(v.includes(null))return;balls.forEach((o,i)=>{if(o.by===me)return;const [x,y,z,vx,vy,vz]=v.slice(i*6,i*6+6),far=Math.hypot(x-o.x,y-o.y,z-o.z)>1.5?1:.25;o.x+=(x-o.x)*far;o.y+=(y-o.y)*far;o.z+=(z-o.z)*far;o.vx+=(vx-o.vx)*far;o.vy+=(vy-o.vy)*far;o.vz+=(vz-o.vz)*far});return}
@@ -1524,9 +1590,10 @@ async function linkUp(pub,b){try{const key=await crypto.subtle.importKey('raw',a
 async function openKit(b,t){if(!b.kitKey){b.kit=t;return}let m;try{m=await unscramble(b.kitKey,t)}catch{return}b.kitKey=null;if(!isKey(m.k))return;
   const had=ours.had??(ours.had=!!load('castle-mine'));if(m.k!==ours.k&&(m.had&&!had||!!m.had===had&&m.k<ours.k)){if(had)await palNote(ours,{t:'sync',d:myId,f:listed(),k:m.k});await newMine(m.k)} // settle on one shared secret
   ours.had=true;palOf.set(b.pid,ours);await mergePals(m.f);keepPals();listenPals();say('Linked. Your friends are now on both devices.',6000);showNet()}
-// Friends recognise each other in any castle, by showing they know the secret without saying it.
-const proof=async(p,as)=>hex((await sha(p.k+'|'+as+'|'+net.code)).slice(0,12)),palTags=()=>Promise.all(everyone().map(p=>proof(p,'guest')));
-async function palIs(pid,tags,as){if(!Array.isArray(tags)||tags.length>PAL_MAX+1)return;for(const p of everyone())if(tags.includes(await proof(p,as))){palOf.set(pid,p);if(as==='guest'){const l=[...net.links.values()].find(l=>l.pid===pid);l?.c.send(['iam',await proof(p,'host')])}else showNet();return}}
+// Friends recognise each other in any castle, by showing they know the secret without saying it. Your own devices know your friends' secrets too,
+// so the proof also says which side of the friendship is speaking: only the friend can be taken for the friend.
+const proof=async(p,as,side)=>hex((await sha(p.k+'|'+as+'|'+side+'|'+net.code)).slice(0,12)),mySide=p=>p.me?0:p.side,theirSide=p=>p.me?0:1-p.side,palTags=()=>Promise.all(everyone().map(p=>proof(p,'guest',mySide(p))));
+async function palIs(pid,tags,as){if(!Array.isArray(tags)||tags.length>PAL_MAX+1)return;for(const p of everyone())if(tags.includes(await proof(p,as,theirSide(p)))){palOf.set(pid,p);if(as==='guest'){const l=[...net.links.values()].find(l=>l.pid===pid);l?.c.send(['iam',await proof(p,'host',mySide(p))])}else showNet();return}}
 
 // --- Who is playing
 const doing=()=>!openMode?null:net.role==='host'&&net.code?{s:1,c:net.code,p:PLACE,n:bodies.length,l:locked?1:0,v:VER}:net.role==='guest'&&net.ready?{s:2}:null;
@@ -1584,7 +1651,7 @@ palsUp=true;showNet();listenPals();setInterval(palsTick,2000);
 
 /* ---------- 11. Game controllers ---------- */
 // Xbox pads, Backbone and anything else the browser calls a standard gamepad. It works the game, the phone, the chat and the cards that ask you things.
-const BTN={A:0,B:1,X:2,Y:3,LT:6,RT:7,VIEW:8,MENU:9,LB:4,RB:5,L3:10,UP:12,DOWN:13,LEFT:14,RIGHT:15},BARS='\u2630';
+const BTN={A:0,B:1,X:2,Y:3,LT:6,RT:7,VIEW:8,MENU:9,LB:4,RB:5,L3:10,R3:11,UP:12,DOWN:13,LEFT:14,RIGHT:15},BARS='\u2630';
 let padSprint=false,padWas=null,padAt=0,padIx=-1,padUsed=-1e9,padHeld='',padNext=0,padVy=0,padMet=false,padAwake=null,dialAt=-1,soundTip=false;
 const ease=(x,y,dead=.15)=>{const l=Math.hypot(x,y);if(l<dead)return [0,0,0];const m=Math.min(1,(l-dead)/(.95-dead));return [x/l*m,y/l*m,m]};
 const padBusy=g=>g.buttons.some(b=>b.pressed||b.value>.5)||g.axes.slice(0,4).some(v=>Math.abs(v)>.35);
@@ -1637,7 +1704,7 @@ function padTick(t){
   if(!padOn)return;if(padBusy(g)&&!padAwake)stayAwake(true);
   const hit=n=>now[BTN[n]]&&!was[BTN[n]],[lx,ly,lm]=ease(g.axes[0]||0,g.axes[1]||0),[rx,ry,rm]=ease(g.axes[2]||0,g.axes[3]||0),root=padRoot();
   if(now.some((v,i)=>v&&!was[i])){wake();if(!soundTip&&!muted)setTimeout(()=>{if(!soundTip&&snd&&snd.ctx.state!=='running'){soundTip=true;say(touchy?'Tap the screen once to turn the sound on':'Click or press a key once to turn the sound on',6000)}},500)}
-  const card=!$('vote').hidden;if(card&&(hit('Y')||hit('B'))){if(hit('B')||!again&&!offer&&ballot?.done)notNow();else agree();return}
+  if(card()&&(hit('Y')||hit('B'))){if(hit('B')||card()==='vote'&&ballot.done)notNow();else agree();return}
   if(hit('MENU')){byKeys=true;phone(!phoneOut);if(phoneOut)padFirst($('glass'));return}
   if(lm<.4)padSprint=false;else if(hit('L3'))padSprint=!padSprint;padWalk.x=root?0:lx;padWalk.y=root?0:-ly;padWalk.run=padSprint||now[BTN.RB];
   if(root){ // something is open
@@ -1648,7 +1715,7 @@ function padTick(t){
     if(hit('A')){byKeys=true;dialAt>=0?dial('right'):padPick(root)}else if(hit('B')||hit('X')&&talking||hit('Y')&&!$('stances').hidden)padBack();return}
   padHeld='';if(dialAt>=0)dialling(false);
   if(rm){turn=null;const v=rm**.7*COMFY.look;yaw-=rx*v*2.8*dt;pitch=Math.max(-1.4,Math.min(1.4,pitch-ry*v*2*dt*(COMFY.flip?-1:1)))}
-  if(hit('A'))jump();if(hit('RT'))push();if(hit('LT'))grab();if(hit('VIEW'))view();
+  if(hit('A'))jump();if(hit('RT'))push();if(hit('LT'))grab();if(hit('VIEW'))view();if(hit('R3'))snap();
   if(hit('B')){if(held||me.hug)grab();else if(me.stance!=='stand')stand('stand')}
   if(hit('X')){talk(true);if(talking)padFirst($('talk'))}if(hit('Y')){strip(true);padFocus($('stances').querySelector('[aria-pressed=true]')||$('stances').firstChild)}
   if(hit('UP'))stand('stand');if(hit('DOWN'))stand('kneel');if(hit('LEFT'))stand('cross');if(hit('RIGHT'))stand('laid');
@@ -1656,7 +1723,7 @@ function padTick(t){
 for(const e of ['keydown','pointerdown'])addEventListener(e,()=>{if(padOn)padMode(false)},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&padOn)stayAwake(true)});
 {const box=make('div'),d=make('dl');box.id='padHelp';box.hidden=true;box.append(make('div','lab','Controller'));
- for(const [a,b] of [['Left stick','Walk'],['RB','Hold to run, or click the left stick'],['Right stick','Look'],['A','Jump, or stand up'],['RT','Push the skin, throw a ball'],['LT','Grab, hug a ball, let go'],['Y','Ways to stand, sit or lie down'],['D-pad','Up to stand, down to kneel, left to sit, right to lie back'],['X','Chat, when friends are here'],['View','See yourself'],[BARS+' Menu','Phone in and out'],['A, B','On the phone: choose, go back'],['Y, B','On a question: yes, no']])d.append(make('dt','',a),make('dd','',b));
+ for(const [a,b] of [['Left stick','Walk'],['RB','Hold to run, or click the left stick'],['Right stick','Look'],['A','Jump, or stand up'],['RT','Push the skin, throw a ball'],['LT','Grab, hug a ball, let go'],['Y','Ways to stand, sit or lie down'],['D-pad','Up to stand, down to kneel, left to sit, right to lie back'],['X','Chat, when friends are here'],['View','See yourself'],['Right stick','Click to take a picture'],[BARS+' Menu','Phone in and out'],['A, B','On the phone: choose, go back'],['Y, B','On a question: yes, no']])d.append(make('dt','',a),make('dd','',b));
  box.append(d);$('helped').prepend(box);
  const r=make('div'),l=make('label','','Controller rumble'),i=make('input');r.id='padRumble';r.hidden=true;l.htmlFor=i.id='c-rumble';Object.assign(i,{type:'range',min:0,max:1,step:.05});i.value=COMFY.rumble;i.oninput=()=>{COMFY.rumble=+i.value;keep();rumble(.6,120)};r.append(l,i,make('p','','A soft thump in your hands when you land. All the way left turns it off.'));$('comfy').append(r)}
 
@@ -1679,12 +1746,17 @@ function showInstall(){$('install').hidden=APP||!OWN_SITE}
 self.showInstall=showInstall;showInstall();
 addEventListener('appinstalled',()=>{$('install').hidden=true;say('Installed. Look for Inflatable Lab with your other apps.',7000)});
 if(OWN_SITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-// Everyone has to be on the same version, and an app has no refresh button, so look now and then for a newer one.
-let newVer='';const higher=(a,b)=>{const [x,y]=[a,b].map(v=>v.slice(1).split('.').map(Number));return x[0]-y[0]||x[1]-y[1]};
-async function newer(){if(!OWN_SITE||document.hidden||navigator.onLine===false)return;try{const r=await fetch('version.txt',{cache:'no-store'}),v=(await r.text()).trim();if(!r.ok||!/^v\d+\.\d+$/.test(v)||higher(v,VER)<=0||v===newVer)return;
-  newVer=v;$('haveVer').textContent='You have '+VER+'. '+v+' is ready.';$('update').textContent='Update to '+v;$('update').className='';say(v+' is ready. Open Help on your phone to update.',8000)}catch{}}
-setTimeout(newer,8000);setInterval(newer,12e5);document.addEventListener('visibilitychange',newer);
-
+// Everyone has to be on the same version, and an app has no refresh button, so look for a newer one every few minutes, and whenever you come back to the game.
+// The card stays until you answer. Say Later and the corner still shows it, and the card comes back in a while.
+const LOOK=3e5,REMIND=12e5;let looked=-1e9;const higher=(a,b)=>{const [x,y]=[a,b].map(v=>v.slice(1).split('.').map(Number));return x[0]-y[0]||x[1]-y[1]};
+async function newer(){
+  if(!OWN_SITE||document.hidden||navigator.onLine===false)return;looked=performance.now();
+  try{const r=await fetch('version.txt',{cache:'no-store'}),v=(await r.text()).trim();if(!r.ok||!/^v\d+\.\d+$/.test(v)||higher(v,VER)<=0||v===fresh?.v)return;
+    const p=await fetch(location.pathname,{cache:'no-store'});if(!p.ok||!(await p.text()).includes('>'+v+'<'))return; // the note can arrive before the game itself does: wait for both
+    fresh={v,hide:false};$('haveVer').textContent='You have '+VER+'. '+v+' is ready.';$('update').textContent='Update to '+v;$('update').className='';$('ver').textContent=VER+' ('+v+' is ready)';drawBallot()}catch{}}
+function later(){fresh.hide=true;drawBallot();say('No rush. It’s in Help on your phone.',4000);setTimeout(()=>{if(fresh){fresh.hide=false;drawBallot()}},REMIND)}
+function getNew(){$('voteYes').lastChild.textContent='Getting it…';location.reload()}
+setTimeout(newer,8000);setInterval(newer,LOOK);document.addEventListener('visibilitychange',()=>{if(performance.now()-looked>6e4)newer()});
 /* ---------- 10. Loop ---------- */
 let dimmed=0;
 function draw(){
@@ -1697,7 +1769,7 @@ function draw(){
   if(outside){camera.getWorldDirection(dir);const o=va.set(me.x,me.y+Math.max(.35,me.L[1]*.62)+bobY-e.y,me.z); // step in closer when the castle or the ground is in the way
     if(tick%4===0){if(me.stance==='stand'||tick%8===0)geo.computeBoundingSphere();ray.set(o,vb.copy(dir).negate());ray.near=.35;ray.far=reach+.3;const h=ray.intersectObject(solid)[0];ray.near=0;clear=h?Math.max(.9,h.distance-.3):9}
     zoom+=(Math.min(clear,dir.y>.02?(o.y-.2)/dir.y:9,reach)-zoom)*.12;camera.position.copy(o).addScaledVector(dir,-zoom)}
-  for(const b of bodies)drawBody(b,b===me&&!outside);gl.render(scene,camera);drawBubbles(performance.now())}
+  for(const b of bodies)drawBody(b,b===me&&!outside);gl.render(scene,camera);if(snapping){const f=snapping;snapping=null;gl.domElement.toBlob(f,'image/png')}drawBubbles(performance.now())}
 let last=performance.now(),acc=0,tick=0,cost=0;
 function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT*2.5);last=t;
   while(acc>=DT){const a=performance.now();step();cost+=(performance.now()-a-cost)*.02;acc-=DT}
@@ -1709,7 +1781,7 @@ function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT
   draw()}
 comfy();hint();self.CASTLE_UP=true;cv.addEventListener('webglcontextlost',()=>sorry('The graphics were interrupted. Refresh the page to carry on.'));
 size();reset();setAir(0);
-if(location.hash==='#test')Object.assign(self,{T:{RISK,slidey,get ride(){return ride},newer,get APP(){return APP},padTick,padWalk,get padOn(){return padOn},get yaw(){return yaw},get pitch(){return pitch},get phoneOut(){return phoneOut},get appNow(){return appNow},pals,palAsk,listed,get ours(){return ours},get myId(){return myId},palsTick,announce,jumpIn,get openMode(){return openMode},get palOf(){return palOf},vote,endPoll,get ballot(){return ballot},talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
+if(location.hash==='#test')Object.assign(self,{T:{T3,HM,snap,get shot(){return shot},blow,tall,get gust(){return gust},set calmFor(v){calmFor=v},ears,RISK,slidey,freshAgain(){fresh.hide=false;drawBallot()},get ride(){return ride},newer,get APP(){return APP},padTick,padWalk,get padOn(){return padOn},get yaw(){return yaw},get pitch(){return pitch},get phoneOut(){return phoneOut},get appNow(){return appNow},pals,palAsk,listed,get ours(){return ours},get myId(){return myId},palsTick,announce,jumpIn,get openMode(){return openMode},get palOf(){return palOf},vote,endPoll,get ballot(){return ballot},talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
 else requestAnimationFrame(frame);
 </script></body></html>
 
