@@ -64,7 +64,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="ver">v0.24</div><div id="dot"></div>
+<div id="hud"><div id="ver">v0.25</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button>
@@ -546,9 +546,9 @@ function plant(b){
   if(!b.spot){const n=(stand?b.close:Array.from({length:NT},(_,k)=>k*3)).filter(i=>{const x=P[i]-b.x,z=P[i+2]-b.z;return x*x+z*z<(stand?.16:.36)&&Math.abs(P[i+1]-b.y)<(stand?.25:.4)});if(n.length<4)return;const [x,z]=mid(n);b.spot={n,x:b.x-x,z:b.z-z,stance:b.stance}}
   const [x,z]=mid(b.spot.n),ex=x+b.spot.x-b.x,ez=z+b.spot.z-b.z,d=Math.hypot(ex,ez);if(d>.6){b.spot=null;return}if(d>.01){const k=Math.min(.9,d*5)/d;b.wx+=ex*k;b.wz+=ez*k}}
 function drive(b){
-  const stand=b.stance==='stand',slope=b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=(stand?3.2:CRAWL[b.stance])*(b.limp?.85:1)*(M.squeeze&&b.touch&&!b.limp&&M.squeeze.some(([x0,x1,z0,z1])=>b.x>x0&&b.x<x1&&b.z>z0&&b.z<z1)?.5:1),tx=b.tx*sp,tz=b.tz*sp;
+  const stand=b.stance==='stand',flat=b.ground||b.limp,slope=!flat&&b.touch&&b.ny<.95,on=b.ground||b.soft>.3,sp=(stand?3.2:CRAWL[b.stance])*(b.limp?.85:1)*(M.squeeze&&b.touch&&!b.limp&&M.squeeze.some(([x0,x1,z0,z1])=>b.x>x0&&b.x<x1&&b.z>z0&&b.z<z1)?.5:1),tx=b.tx*sp,tz=b.tz*sp;
   // On the skin your feet do the walking: they grip it and push, so you move relative to the skin rather than to the ground.
-  const held=b.feet>0&&!b.limp;if(b.feet)b.feet--;b.wx=tx;b.wz=tz;hold2(b);plant(b);
+  const held=b.feet>0&&!flat;if(b.feet)b.feet--;b.wx=tx;b.wz=tz;hold2(b);plant(b);
   if(b.seat){const k=v=>Math.max(-3.5,Math.min(3.5,v));b.vx+=k((b.seat.x-b.x)*30-b.vx*7)*DT;b.vz+=k((b.seat.z-b.z)*30-b.vz*7)*DT}
   else if(climb(b)){b.wx=b.wz=0}
   else if(held){}
@@ -676,7 +676,8 @@ function endStep(b){
     if(b.under>5){const d=h+.04-b.y;b.y+=d;b.vy=0;for(let i=0;i<b.ys.length;i++){b.ys[i]+=d;b.vs[i]=0}b.under=0;ups++}}else b.under=0;
   const t=b.touch=b.count,c=v=>Math.max(-1.5,Math.min(1.5,v));if(b.stance==='stand')b.ground=b.y<=b.floor+(b.limp?.05:.001);
   surge(b,t?c(b.hx):0,t?c(b.hy-.1635):0,t?c(b.hz):0);b.px=b.hx;b.pz=b.hz;b.rest=Math.max(0,(b.rest||0)-1);if(b===me&&b.want>0){b.want--;if(b.stance==='stand'&&t&&(b.ground||b.vy>.5||b.want<1)&&leap(b))hopped()}b.prop=t&&b.hy>.05&&b.hy>.6*Math.hypot(b.hx,b.hz)?Math.min(1,(b.prop||0)+.34):Math.max(0,(b.prop||0)-.08);b.soft=t?Math.min(1,b.soft+.34):Math.max(0,b.soft-.08);
-  const len=Math.hypot(b.hx,b.hy,b.hz);if(len>1e-4){b.nx=b.hx/len;b.ny=b.hy/len;b.nz=b.hz/len}listen(b)}
+  // The way the footing faces. With nothing pushing, the last slope is forgotten, or you would go on sliding off it.
+  const len=Math.hypot(b.hx,b.hy,b.hz);if(len>1e-4){b.nx=b.hx/len;b.ny=b.hy/len;b.nz=b.hz/len}else{b.nx=b.nz=0;b.ny=1}listen(b)}
 const eye=new THREE.Vector3();
 function lookFrom(b){const c=Math.cos(b.face),s=Math.sin(b.face),r=b.L[0],f=b.L[2]+(b.stance==='laid'?0:.06),k=b.stance==='stand'?1:0;return eye.set(b.x+c*r-s*f*(1-k),(k?b.y+b.L[1]:b.ys[0])-.02+(b.stance==='laid'?.09:0),b.z-s*r-c*f*(1-k))}
 
