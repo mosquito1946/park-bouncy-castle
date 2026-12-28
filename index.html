@@ -64,7 +64,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="ver">v0.23</div><div id="dot"></div>
+<div id="hud"><div id="ver">v0.24</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button>
@@ -1094,6 +1094,13 @@ addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>key
 function size(){camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<1?82:68;camera.updateProjectionMatrix();gl.setSize(innerWidth,innerHeight)}
 addEventListener('resize',size);
 
+/* ---------- Signing for the backup matchmaking relays: @noble/secp256k1 3.x, (c) Paul Miller, MIT licence ---------- */
+var SEAL=(()=>{var I=Object.defineProperty;var vt=Object.getOwnPropertyDescriptor;var Tt=Object.getOwnPropertyNames;var Rt=Object.prototype.hasOwnProperty;var Ut=(t,n)=>{for(var e in n)I(t,e,{get:n[e],enumerable:!0})},Vt=(t,n,e,r)=>{if(n&&typeof n=="object"||typeof n=="function")for(let s of Tt(n))!Rt.call(t,s)&&s!==e&&I(t,s,{get:()=>n[s],enumerable:!(r=vt(n,s))||r.enumerable});return t};var Ot=t=>Vt(I({},"__esModule",{value:!0}),t);var Ft={};Ut(Ft,{schnorr:()=>St,utils:()=>yt});var K=Object.freeze,B=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn,O=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n,nt=0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,et=0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n,Nt=K({p:B,n:O,h:1n,a:0n,b:7n,Gx:nt,Gy:et}),m=32,D=t=>t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"&&t.BYTES_PER_ELEMENT===1,h=(t,n,e="")=>{if(D(t)&&(n===void 0||t.length===n))return t;let r=D(t),s=n!==void 0?` of length ${n}`:"",c=r?`length=${t.length}`:`type=${typeof t}`,i=(e?`"${e}" `:"")+"expected Uint8Array"+s+", got "+c;throw r?new RangeError(i):new TypeError(i)},k=(t,n)=>{if(typeof t!="boolean")throw new TypeError(`"${n}" expected boolean, got type=${typeof t}`);return t},_t=t=>Uint8Array.from(t),H=(t,n,e)=>_t(h(t,e,n)),rt=(t,n)=>t.toString(16).padStart(n,"0"),Pt=Array.from({length:256},(t,n)=>rt(n,2)),st=t=>{let n=[],e="";for(let r of h(t))n.push(Pt[r]),n.length===4096&&(e+=n.join(""),n.length=0);return e+n.join("")},ot=t=>{let n="hex invalid";if(typeof t!="string")throw new TypeError(n);if(t.length%2||!/^[\da-f]*$/i.test(t))throw new RangeError(n);let e=new Uint8Array(t.length/2);for(let r=0,s=0;r<e.length;r++,s+=2){let c=t.charCodeAt(s),i=t.charCodeAt(s+1);e[r]=((c&15)+(c>>6)*9)*16+(i&15)+(i>>6)*9}return e},F=()=>{let t=globalThis?.crypto?.subtle;if(t)return t;throw new Error("crypto.subtle must be defined, consider polyfill")},R=(...t)=>{let n=0;for(let s of t)n+=h(s).length;let e=new Uint8Array(n),r=0;for(let s of t)e.set(s,r),r+=s.length;return e},G=(t=m)=>{if(typeof t!="number")throw new TypeError('"len" expected number, got '+typeof t);if(!Number.isSafeInteger(t)||t<0)throw new RangeError('"len" expected non-negative safe integer, got '+t);let n=globalThis?.crypto;if(typeof n?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined, consider polyfill");return n.getRandomValues(new Uint8Array(t))},Kt=BigInt,N=(t,n,e,r="bad number: out of range")=>{if(typeof t!="bigint")throw new TypeError("bad number: expected bigint, got "+typeof t);if(n<=t&&t<e)return t;throw new RangeError(r)},o=(t,n=B)=>(t%=n)>=0n?t:n+t,Z=t=>o(t,O),Zt=(t,n)=>{if(t===0n)throw new Error("invert: expected non-zero number");if(n<=1n)throw new Error("invert: expected modulus > 1, got "+n);let e=o(t,n),r=n,s=0n,c=1n;for(;e!==0n;){let a=r/e,u=r-e*a,d=s-c*a;r=e,e=u,s=c,c=d}if(r!==1n)throw new Error("invert: does not exist");return o(s,n)},ct=t=>{let n=kt[t];if(typeof n!="function")throw new Error("hashes."+t+" not set");return n},L=(t,n,e)=>h(ct(t)(n,e),m,"digest"),q=async(t,n,e)=>h(await ct(t)(n,e),m,"digest");var X=t=>{if(t instanceof x)return t;throw new TypeError("Point expected")},j="bad point: not on curve",it=t=>o(o(t*t)*t+7n),Q=t=>N(t,0n,B),V=t=>N(t,1n,B),ft=t=>N(t,1n,O),Y=t=>!(t&1n),Yt=t=>Uint8Array.of(Y(t)?2:3),at=t=>{let n=it(V(t)),e=1n;for(let r=n,s=(B+1n)/4n;s>0n;s>>=1n)s&1n&&(e=e*r%B),r=r*r%B;if(o(e*e)!==n)throw new Error("sqrt invalid");return new x(t,Y(e)?e:o(-e),1n)},x=class t{static BASE;static ZERO;X;Y;Z;constructor(n,e,r){this.X=Q(n),this.Y=V(e),this.Z=Q(r),K(this)}static CURVE(){return Nt}static fromAffine(n){let{x:e,y:r}=n;return e===0n&&r===0n?T:new t(e,r,1n)}static fromBytes(n){h(n);let e=n.length,r=n[0],s=P(n,1,33);try{if(e===33&&(r===2||r===3)){let c=at(s);return r===3?c.negate():c}if(e===65&&r===4)return new t(s,P(n,33,65),1n).assertValidity()}catch{throw new Error(j)}throw new Error(j)}static fromHex(n){return t.fromBytes(ot(n))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(n){let{X:e,Y:r,Z:s}=this,{X:c,Y:i,Z:a}=X(n);return o(e*a)===o(c*s)&&o(r*a)===o(i*s)}is0(){return this.Z===0n}negate(){return new t(this.X,o(-this.Y),this.Z)}double(){return this.add(this)}add(n){let{X:e,Y:r,Z:s}=this,{X:c,Y:i,Z:a}=X(n),u=0n,d=7n,f=0n,E=0n,l=0n,_=o(d*3n),g=o(e*c),w=o(r*i),p=o(s*a),v=o(e+r),y=o(c+i);v=o(v*y),y=o(g+w),v=o(v-y),y=o(e+s);let b=o(c+a);return y=o(y*b),b=o(g+p),y=o(y-b),b=o(r+s),f=o(i+a),b=o(b*f),f=o(w+p),b=o(b-f),l=o(u*y),f=o(_*p),l=o(f+l),f=o(w-l),l=o(w+l),E=o(f*l),w=o(g+g),w=o(w+g),p=o(u*p),y=o(_*y),w=o(w+p),p=o(g-p),p=o(u*p),y=o(y+p),g=o(w*y),E=o(E+g),g=o(b*y),f=o(v*f),f=o(f-g),g=o(v*w),l=o(b*l),l=o(l+g),new t(f,E,l)}subtract(n){return this.add(X(n).negate())}multiply(n,e=!0){if(k(e,"safe"),!e&&n===0n)return T;if(ft(n),n===1n)return this;if(this.equals(U))return Dt(n).p;let r=T,s=T,c=this;for(let i=0;e?i<256:n>0n;i++)n&1n?r=r.add(c):e&&(s=s.add(c)),c=c.double(),n>>=1n;return r}multiplyUnsafe(n){return this.multiply(n,!1)}toAffine(){let{X:n,Y:e,Z:r}=this;if(r===0n)return{x:0n,y:0n};if(r===1n)return{x:n,y:e};let s=Zt(r,B);if(o(r*s)!==1n)throw new Error("inverse invalid");return{x:o(n*s),y:o(e*s)}}assertValidity(){if(this.is0())throw new RangeError("bad point: ZERO");let{x:n,y:e}=this.toAffine();if(V(n),V(e),o(e*e)!==it(n))throw new RangeError(j);return this}toBytes(n=!0){k(n,"isCompressed");let{x:e,y:r}=this.assertValidity().toAffine(),s=A(e);return n?R(Yt(r),s):R(Uint8Array.of(4),s,A(r))}toHex(n){return st(this.toBytes(n))}},U=new x(nt,et,1n),T=new x(0n,1n,0n);x.BASE=U;x.ZERO=T;var It=(t,n,e)=>U.multiply(n,!1).add(t.multiply(e,!1)).assertValidity(),S=t=>Kt("0x"+(st(t)||"0")),P=(t,n,e)=>S(t.subarray(n,e)),A=t=>ot(rt(N(t,0n,2n**256n),m*2)),ut=t=>{let n=S(h(t,m,"secret key"));return N(n,1n,O,"invalid secret key: outside of range")};var Xt=t=>{try{return!!ut(t)}catch{return!1}},jt=(t,n)=>{n!==void 0&&k(n,"isCompressed");try{let e=t.length;return n===!0&&e!==33||n===!1&&e!==65?!1:!!x.fromBytes(t)}catch{return!1}};var W="SHA-256",kt={hmacSha256Async:async(t,n)=>{h(t,void 0,"key");let e=F(),r=H(n,"message");try{let s={name:"HMAC",hash:W,length:t.length*8},c=await e.importKey("raw",t,s,!1,["sign"]);return new Uint8Array(await e.sign("HMAC",c,r))}finally{r.fill(0)}},hmacSha256:void 0,sha256Async:async t=>new Uint8Array(await F().digest(W,h(t,void 0,"message"))),sha256:void 0};var lt=t=>{if(t=t===void 0?G(48):t,h(t),t.length<48||t.length>1024)throw new RangeError("expected 48-1024b");let n=o(S(t),O-1n);return A(n+1n)},Ht=t=>n=>{let e=lt(n);return{secretKey:e,publicKey:t(e)}};var yt=K({isValidSecretKey:Xt,isValidPublicKey:jt,randomSecretKey:lt}),ht=t=>Uint8Array.from("BIP0340/"+t,n=>n.charCodeAt(0)),M=(t,...n)=>{let e=L("sha256",ht(t));return L("sha256",R(e,e,...n))},C=(t,...n)=>q("sha256Async",ht(t)).then(e=>q("sha256Async",R(e,e,...n))),z=t=>{let n=ut(t),e=U.multiply(n),{x:r,y:s}=e.assertValidity().toAffine(),c=Y(s)?n:Z(-n),i=A(r);return{d:c,px:i}},$=t=>Z(S(t)),dt=(...t)=>$(M("challenge",...t)),gt=async(...t)=>$(await C("challenge",...t)),wt=t=>z(t).px,Mt=Ht(wt),pt=(t,n,e)=>{let r=H(t,"message"),{px:s,d:c}=z(n);return{m:r,px:s,d:c,a:H(e,"auxRand",m)}},mt=t=>{let n=$(t);if(n===0n)throw new Error("sign failed: k is zero");let{px:e,d:r}=z(A(n));return{rx:e,k:r}},bt=(t,n,e,r)=>R(n,A(Z(t+e*r))),Et="invalid signature produced",Ct=(t,n,e=G(m))=>{let{m:r,px:s,d:c,a:i}=pt(t,n,e),a=A(c^S(M("aux",i))),{rx:u,k:d}=mt(M("nonce",a,s,r)),f=bt(d,u,dt(u,s,r),c);if(!At(f,r,s))throw new Error(Et);return f},Gt=async(t,n,e=G(m))=>{let{m:r,px:s,d:c,a:i}=pt(t,n,e),a=A(c^S(await C("aux",i))),{rx:u,k:d}=mt(await C("nonce",a,s,r)),f=bt(d,u,await gt(u,s,r),c);if(!await Bt(f,r,s))throw new Error(Et);return f},zt=(t,n)=>t instanceof Promise?t.then(n):n(t),xt=(t,n,e,r)=>{let s=h(t,64,"signature"),c=h(n,void 0,"message"),i=h(e,m,"publicKey"),a,u,d,f;try{let E=S(i);a=at(E),u=V(P(s,0,m)),d=ft(P(s,m,64)),f=R(A(u),i,c)}catch{return!1}return zt(r(f),E=>{try{let{x:l,y:_}=It(a,d,Z(-E)).toAffine();return!(!Y(_)||l!==u)}catch{return!1}})},At=(t,n,e)=>xt(t,n,e,dt),Bt=async(t,n,e)=>xt(t,n,e,gt),St=K({keygen:Mt,getPublicKey:wt,sign:Ct,verify:At,signAsync:Gt,verifyAsync:Bt}),$t=()=>{let t=[],n=U,e=n;for(let r=0;r<33;r++){e=n,t.push(e);for(let s=1;s<128;s++)e=e.add(n),t.push(e);n=e.double()}return t},J,tt=(t,n)=>{let e=n.negate();return t?e:n},Dt=t=>{let n=J||(J=$t()),e=T,r=U;for(let s=0;s<33;s++){let c=Number(t&255n);t>>=8n,c>128&&(c-=256,t+=1n);let i=s*128,a=i+Math.abs(c)-1,u=s%2!==0,d=c<0;c===0?r=r.add(tt(u,n[i])):e=e.add(tt(d,n[a]))}if(t!==0n)throw new Error("invalid wnaf");return{p:e,f:r}};return Ot(Ft);})();
+/*! Bundled license information:
+
+@noble/secp256k1/index.js:
+  (*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
+*/
 /* ---------- 9. Playing together ---------- */
 // Browsers link directly to whoever started the castle (WebRTC). A public matchmaking service introduces them by code.
 // Nobody streams the castle: each browser runs its own, and only players' movements, pushes and the blower are shared.
@@ -1111,18 +1118,74 @@ function showNet(){
   $('code').textContent=net.code?pretty(net.code):'';$('crowd').textContent=on?`${bodies.length} of ${LINK.max} places taken`:'';
   $('reset').hidden=on;$('who').replaceChildren(...(on?bodies:[]).map(b=>{const l=document.createElement('li'),c=document.createElement('span');c.style.background='#'+COATS[(b.pid||0)%COATS.length].toString(16).padStart(6,'0');l.append(c,b===me?'You':b.pid===0?'Host':'Friend');return l}))}
 function loadLib(){return self.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=LINK.lib;s.integrity=LINK.sri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.append(s)})}
-const TROUBLE={'peer-unavailable':'No castle found with that code. Check it, or ask for a new one.','network':'Can’t reach the matchmaking service. Check your connection and try again.','server-error':'The matchmaking service isn’t answering. Try again in a minute.','browser-incompatible':'This browser can’t link to other players.','lib':'Couldn’t load the connection library. Check your connection and try again.','webrtc':'This network blocks direct links. Another network, such as home Wi-Fi, may work.'};
-async function openPeer(id){
-  if(/claude/.test(location.hostname))throw new Error('Playing together is blocked on this Claude page. It works from your own site.');
-  await loadLib();return new Promise((ok,no)=>{const p=new Peer(id,{debug:0,...(self.PARK_PEER||{})});const t=setTimeout(()=>{p.destroy();no(new Error('server-error'))},15000);
-    p.on('open',()=>{clearTimeout(t);ok(p)});p.on('error',e=>{clearTimeout(t);if(net.peer===p)fault(e);else no(e)})})}
+const TROUBLE={'peer-unavailable':'No castle found with that code. Check it, and make sure your friend’s page is still open.','network':'Can’t reach any matchmaking service. Check your connection and try again.','browser-incompatible':'This browser can’t link to other players.','webrtc':'Found your friend, but one of the networks blocks direct links. Try another network, such as home Wi-Fi.'};
+// Two ways to be introduced, tried side by side, so no single service can stop you playing. Once introduced, players link directly and neither is needed.
+//  1. Matchmaking servers. Your own can go first in this list, for example {host:'match.example.com',port:443,path:'/',secure:true}. {} is the free public one.
+//  2. A handful of public relays (Nostr). They only ever see scrambled notes: what is in them can be read only with the code.
+const SERVERS=[].concat(self.PARK_PEER||[{}]),RELAYS=self.PARK_RELAYS||['wss://relay.primal.net','wss://relay.damus.io','wss://nos.lol','wss://relay.snort.social','wss://nostr.data.haus','wss://relay.nostr.net','wss://yabu.me','wss://nostr-pub.wellorder.net'];
+const ICE=SERVERS[0].config||{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),token=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>v.toString(16).padStart(2,'0')).join('');
+// One attempt at hosting or joining. 'up' is called when a way in is working, 'down' when one has had several goes and is not.
+function session(ways){const s={dead:false,won:false,none:0,met:false,off:{server:[],relay:[]},tidy(k){for(const f of s.off[k].splice(0))try{f()}catch{}},destroy(){s.dead=true;s.tidy('server');s.tidy('relay')}};
+  s.ready=new Promise((ok,no)=>{let bad=0;s.up=ok;s.down=()=>{if(++bad>=ways)no(new Error('network'))}});s.ready.catch(()=>{});return s}
+async function byServer(s,where,code,found){
+  const hosting=net.role==='host',id=hosting?LINK.prefix+code:undefined,key=token(8);let p,q,tries=0;s.off.server.push(()=>q?.destroy());
+  while(!s.dead&&!p){
+    try{await loadLib();if(s.dead)return;p=await new Promise((ok,no)=>{const u=q=new Peer(id,{debug:0,token:key,...where}),t=setTimeout(()=>no(new Error('slow')),9000);
+      u.on('open',()=>{clearTimeout(t);if(!p)ok(u)});u.on('error',e=>{if(p)u.trouble?.(e);else{clearTimeout(t);no(e)}})})}
+    catch{q?.destroy();q=null;if(++tries===3)s.down();await wait(tries<3?1200:12000)}}
+  if(s.dead||!p)return;s.up();
+  p.on('disconnected',()=>{if(!s.dead&&!p.destroyed)setTimeout(()=>{if(!s.dead&&!p.destroyed&&p.disconnected)p.reconnect()},1500)});
+  if(hosting){p.on('connection',c=>c.on('open',()=>found(c)));return}
+  while(!s.dead&&!s.won){const c=p.connect(LINK.prefix+code,{reliable:true,serialization:'json'});if(!c){await wait(2000);continue}
+    await new Promise(r=>{const t=setTimeout(r,14000);c.on('open',()=>{clearTimeout(t);found(c,'server');r()});p.trouble=e=>{if(e.type==='peer-unavailable'){s.none++;clearTimeout(t);r()}}});
+    if(s.won||s.dead)return;if(c.peerConnection?.remoteDescription)s.met=true;c.close();await wait(2500)}}
+// A direct link made through the relays, behaving like the ones the matchmaking library makes.
+function line(dc,pc,id){
+  const on={},fire=(k,v)=>{for(const f of on[k]||[])f(v)};let ended=false;const end=()=>{if(!ended){ended=true;fire('close');setTimeout(()=>pc.close(),100)}};
+  dc.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>65536)return;let d;try{d=JSON.parse(e.data)}catch{return}fire('data',d)};dc.onclose=end;dc.onopen=()=>fire('open');
+  pc.addEventListener('connectionstatechange',()=>{if(/failed|closed/.test(pc.connectionState))end()});if(dc.readyState==='open')queueMicrotask(()=>fire('open'));
+  return {peer:id,get open(){return dc.readyState==='open'},send(m){if(dc.readyState==='open')dc.send(JSON.stringify(m))},on(k,f){(on[k]||=[]).push(f)},close(){setTimeout(()=>{dc.close();pc.close()},60);end()}}}
+const gathered=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();let quiet;setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')r()});pc.addEventListener('icecandidate',e=>{if(e.candidate&&!/ typ host/.test(e.candidate.candidate)){clearTimeout(quiet);quiet=setTimeout(r,500)}})}); // enough ways to reach us, or time's up
+async function byRelays(s,code,found){
+  const hosting=net.role==='host',KIND=21946,te=new TextEncoder(),hex=u=>[...u].map(v=>v.toString(16).padStart(2,'0')).join(''),b64=u=>btoa(String.fromCharCode(...u)),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  // The room's name and its key both come from the code, stretched so they cannot be guessed back into it.
+  const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('inflatable-lab-room-1'),iterations:200000},await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']),384));
+  const room=hex(raw.slice(0,16)),key=await crypto.subtle.importKey('raw',raw.slice(16),'AES-GCM',false,['encrypt','decrypt']),sk=SEAL.utils.randomSecretKey(),pub=hex(SEAL.schnorr.getPublicKey(sk));
+  if(s.dead)return;let me_=hosting?'host':token(8),hears=()=>{};const wires=new Set(),seen=new Set(),now=()=>Math.floor(Date.now()/1000);
+  const listen=w=>w.send(JSON.stringify(['REQ','park',{kinds:[KIND],'#x':[room+me_]}]));
+  const say=async(to,m)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(m)))),box=new Uint8Array(12+ct.length);box.set(iv);box.set(ct,12);
+    const at=now(),tags=[['x',room+to]],content=b64(box),id=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(JSON.stringify([0,pub,at,KIND,tags,content])))),sig=hex(await SEAL.schnorr.signAsync(id,sk));
+    const out=JSON.stringify(['EVENT',{id:hex(id),pubkey:pub,created_at:at,kind:KIND,tags,content,sig}]);for(const w of wires)if(w.readyState===1)w.send(out)};
+  const got=async e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(!Array.isArray(d))return;if(!any){any=true;s.up()}if(d[0]!=='EVENT'||typeof d[2]?.content!=='string'||d[2].content.length>30000||seen.has(d[2].id))return;seen.add(d[2].id);if(seen.size>400)seen.clear();
+    try{const box=un64(d[2].content);hears(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12)},key,box.slice(12)))))}catch{}};
+  let any=false,done=false;const dial=(url,n)=>{if(s.dead||s.won||done)return;let w;try{w=new WebSocket(url)}catch{return}const t=setTimeout(()=>w.close(),9000);
+    w.onopen=()=>{clearTimeout(t);wires.add(w);listen(w)};w.onmessage=e=>{n=0;got(e)};w.onclose=()=>{clearTimeout(t);wires.delete(w);if(!s.dead&&!s.won&&!done)setTimeout(()=>dial(url,n+1),3000*2**Math.min(n,5))};s.off.relay.push(()=>w.close())};
+  for(const u of RELAYS)dial(u,0);setTimeout(()=>{if(!any)s.down()},12000);
+  if(hosting){const guests=new Map();
+    hears=async m=>{if(m?.t!=='offer'||typeof m.g!=='string'||typeof m.sdp!=='string'||m.g.length>40)return;const old=guests.get(m.g);if(old){if(old.answer)say(m.g,old.answer);return}
+      if(guests.size>=12)return;const pc=new RTCPeerConnection(ICE),g={};guests.set(m.g,g);s.off.relay.push(()=>pc.close());
+      const t=setTimeout(()=>{guests.delete(m.g);pc.close()},45000);pc.ondatachannel=e=>{const c=line(e.channel,pc,'relay-'+m.g);c.on('open',()=>{clearTimeout(t);found(c)});c.on('close',()=>guests.delete(m.g))};
+      try{await pc.setRemoteDescription({type:'offer',sdp:m.sdp});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);g.answer={t:'answer',sdp:pc.localDescription.sdp};say(m.g,g.answer)}catch{clearTimeout(t);guests.delete(m.g);pc.close()}};
+    return}
+  await wait(2000); // the server is usually quicker, and one link is enough
+  while(!s.dead&&!s.won){
+    me_=token(8);for(const w of wires)if(w.readyState===1)listen(w);
+    const pc=new RTCPeerConnection(ICE),c=line(pc.createDataChannel('park',{ordered:true}),pc,'host');let answered=false,opened=false;const shut=()=>pc.close();s.off.relay.push(shut);
+    c.on('open',()=>{opened=true;s.off.relay=s.off.relay.filter(f=>f!==shut);found(c,'relay');if(s.won===c){s.off.link=shut;done=true;for(const w of wires)w.close()}});
+    hears=async m=>{if(answered||m?.t!=='answer'||typeof m.sdp!=='string')return;answered=s.met=true;try{await pc.setRemoteDescription({type:'answer',sdp:m.sdp})}catch{}};
+    try{await pc.setLocalDescription(await pc.createOffer());await gathered(pc);const offer={t:'offer',g:me_,sdp:pc.localDescription.sdp};
+      for(let i=0;i<10&&!answered&&!s.dead&&!s.won;i++){say('host',offer);for(let k=0;k<6&&!answered&&!s.dead&&!s.won;k++)await wait(500)}
+      for(let k=0;k<30&&!opened&&!s.dead&&!s.won;k++)await wait(500)}catch{}
+    if(opened||s.dead||s.won)return;shut();await wait(1000)}}
+function introduce(code,found){const s=session(SERVERS.length+1);net.peer=s;for(const w of SERVERS)byServer(s,w,code,found).catch(()=>s.down());byRelays(s,code,found).catch(()=>s.down());return s}
 function fault(e){netSay(TROUBLE[e.type]||TROUBLE[e.message]||(e.type?'The link failed. Please try again.':e.message));if(net.role==='guest'&&!net.ready)leave(true)}
 function newCode(){const a=crypto.getRandomValues(new Uint32Array(8));return [...a].map(v=>LETTERS[v%LETTERS.length]).join('')}
+const blocked=()=>{if(/claude/.test(location.hostname)){netSay('Playing together is blocked on this Claude page. It works from your own site.');return true}if(!self.RTCPeerConnection){netSay(TROUBLE['browser-incompatible']);return true}};
 async function host(){
-  if(net.role)return;net.role='host';net.id=0;showNet();netSay('Getting a code…');
-  try{const code=newCode();const p=await openPeer(LINK.prefix+code);if(net.role!=='host'){p.destroy();return}net.peer=p;net.code=code;me.pid=0;paint(me,0);netSay('Ready. Send friends this code, and keep this page open.');showNet();
-    p.on('connection',c=>{c.on('open',()=>welcome(c))});p.on('disconnected',()=>{if(net.peer===p&&!p.destroyed)p.reconnect()})}
-  catch(e){net.role=null;showNet();fault(e)}}
+  if(net.role||blocked())return;net.role='host';net.id=0;showNet();netSay('Getting a code…');const code=newCode(),s=introduce(code,c=>setTimeout(()=>{if(net.peer===s&&c.open)welcome(c);else c.close()},300)),t=setTimeout(()=>{if(net.peer===s&&!net.code)netSay('Still trying. One of the services is slow to answer…')},7000);
+  try{await s.ready;if(net.peer!==s)return;net.code=code;me.pid=0;paint(me,0);netSay('Ready. Send friends this code, and keep this page open.');showNet()}
+  catch(e){if(net.peer===s){leave(true);fault({type:'network'})}}finally{clearTimeout(t)}}
 function welcome(c){
   const used=new Set([0,...[...net.links.values()].map(l=>l.pid)]);let pid=1;while(used.has(pid))pid++;
   if(pid>=LINK.max){c.send(['full']);setTimeout(()=>c.close(),500);return}
@@ -1136,14 +1199,17 @@ function welcome(c){
 function drop(link){if(!net.links.delete(link.c.peer))return;depart(link.pid);shout(['bye',link.pid]);netSay('A friend left.');showNet()}
 async function join(){
   if(net.role)return;const code=tidy($('codeIn').value);if(code.length!==8){netSay('Codes are 8 letters and numbers, like ABCD-2345.');return}
-  net.role='guest';net.ready=false;showNet();netSay('Looking for that castle…');
-  try{const p=await openPeer(undefined);if(net.role!=='guest'){p.destroy();return}net.peer=p;const c=p.connect(LINK.prefix+code,{reliable:true,serialization:'json'});net.up=c;net.code=code;
-    const t=setTimeout(()=>{if(!net.ready&&net.peer===p)fault({type:'webrtc'})},20000);
-    c.on('data',d=>{if(d?.[0]==='hi')clearTimeout(t);hear(d,null)});c.on('close',()=>{if(net.up===c)leave(false,'The castle’s host has left. You’re back on your own.')})}
-  catch(e){net.role=null;showNet();fault(e)}}
+  if(blocked())return;net.role='guest';net.ready=false;net.code=code;showNet();netSay('Looking for that castle…');
+  const s=introduce(code,(c,way)=>{ // whichever way in opens first is the one we use
+    if(net.peer!==s||s.won){c.close();return}s.won=c;net.up=c;c.on('data',d=>{if(net.up===c)hear(d,null)});c.on('close',()=>{if(net.up===c)leave(false,net.ready?'The link to the castle’s host has ended. You’re back on your own.':'The link dropped. Press Join to try again.')});
+    setTimeout(()=>s.tidy(way==='server'?'relay':'server'),50);began=performance.now();netSay('Found it. Joining…')});
+  let began=performance.now(),said=false;const watch=setInterval(()=>{if(net.peer!==s||net.ready){clearInterval(watch);return}const age=performance.now()-began,end=type=>{clearInterval(watch);fault({type})};
+    if(s.won){if(age>25000)end('webrtc');return}if(age>8000&&!said){said=true;netSay('Still looking. Trying other ways in…')}
+    if(s.none>1&&!s.met&&age>15000)end('peer-unavailable');else if(age>45000)end(s.met?'webrtc':'peer-unavailable')},500);
+  s.ready.catch(()=>{if(net.peer===s&&!s.won){clearInterval(watch);fault({type:'network'})}})}
 function leave(quiet,why){
-  const p=net.peer;net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
-  if(p)setTimeout(()=>p.destroy(),50);paint(me,0);showNet();if(!quiet)netSay(why||'You left.')}
+  const p=net.peer,up=net.up;net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
+  const c=up;if(p)setTimeout(()=>{c?.close();p.destroy();p.off.link?.()},50);paint(me,0);showNet();if(!quiet)netSay(why||'You left.')}
 function paint(b,i){if(b.look)scene.remove(b.look.g);b.look=newAvatar(COATS[i%COATS.length])}
 function arrive(pid){const old=bodies.find(b=>b!==me&&b.pid===pid);if(old)return old;const [x,z]=spawnAt(pid),b=newBody(x,z);b.pid=pid;b.net={x,y:0,z,vx:0,vy:0,vz:0,face:0,at:performance.now()};paint(b,pid);bodies.push(b);showNet();return b}
 function depart(pid){const i=bodies.findIndex(b=>b!==me&&b.pid===pid);if(i>0){letGo(bodies[i]);scene.remove(bodies[i].look.g);bodies.splice(i,1)}showNet()}
@@ -1194,7 +1260,7 @@ function mingle(now){if(!net.role)return;if(now-net.sent>66)sendMove(now);
 $('hostBtn').onclick=host;$('joinBtn').onclick=join;$('leaveBtn').onclick=()=>leave();
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
 $('copyBtn').onclick=async()=>{const link=location.href.split(/[?#]/)[0]+'?place='+PLACE+'#'+pretty(net.code);try{await navigator.clipboard.writeText(link);netSay('Link copied. It opens the page with the code filled in.')}catch{netSay('Couldn’t copy. Read the code out instead.')}};
-addEventListener('pagehide',()=>net.peer?.destroy());
+addEventListener('pagehide',()=>{net.up?.close();net.peer?.destroy()});
 if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();phone(true,'friends');netSay('Press Join when you’re ready.');let auto=null;try{auto=sessionStorage.getItem('castle-join');sessionStorage.removeItem('castle-join')}catch{}if(auto)setTimeout(join,0)}
 showNet();
 
