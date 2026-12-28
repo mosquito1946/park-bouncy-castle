@@ -17,12 +17,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffcf4d;outline-offse
 #joy{position:absolute;width:130px;height:130px;border:2px solid #ffffff88;border-radius:50%;background:#132c3b66;transform:translate(-50%,-50%);display:none}
 #stick{position:absolute;width:56px;height:56px;border-radius:50%;background:#ffffffc0;left:50%;top:50%;margin:-28px}
 /* on-screen actions, for thumbs */
-#acts,#stances,#call{pointer-events:auto}#acts button,#stances button,#call{background:#173e59e6;border:1px solid #ffffff50;border-radius:14px;min-height:52px;padding:8px 10px}
-#acts button:active,#stances button:active,#call:active,#acts [aria-pressed=true],#stances [aria-pressed=true],#acts [aria-expanded=true]{background:#39799c}
+#acts,#stances,#call,#chatBtn{pointer-events:auto}#acts button,#stances button,#call,#chatBtn{background:#173e59e6;border:1px solid #ffffff50;border-radius:14px;min-height:52px;padding:8px 10px}
+#acts button:active,#stances button:active,#call:active,#chatBtn:active,#acts [aria-pressed=true],#stances [aria-pressed=true],#acts [aria-expanded=true]{background:#39799c}
 #dock{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:end}
 #acts{display:grid;grid-template-columns:84px 84px;gap:8px}#jump{grid-column:1/-1;min-height:64px!important;font-size:19px}
-#call{display:flex;align-items:center;gap:9px;padding-inline:14px 16px}#call svg{width:20px;height:28px}#call kbd{font:600 13px system-ui;border:1px solid #ffffff70;border-radius:6px;padding:1px 7px}
-@media(hover:none){#call kbd{display:none}}
+#pair{display:flex;gap:8px}#call,#chatBtn{display:flex;align-items:center;gap:9px;padding-inline:14px 16px}#chatBtn svg{width:25px;height:23px}#call svg{width:20px;height:28px}#call kbd,#chatBtn kbd{font:600 13px system-ui;border:1px solid #ffffff70;border-radius:6px;padding:1px 7px}
+@media(hover:none){#call kbd,#chatBtn kbd,.phrases kbd{display:none!important}}
 #stances{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:7px;width:190px;max-height:calc(100vh - 32px);overflow:auto;touch-action:pan-y;background:#102a3cd9;padding:10px;border-radius:18px}#stances button{text-align:left;min-height:46px}
 /* the phone */
 #phone{--pw:334px;position:absolute;right:max(22px,env(safe-area-inset-right));bottom:18px;width:var(--pw);height:min(670px,calc(100vh - 36px));padding:11px;border-radius:44px;background:#15191d;box-shadow:inset 0 0 0 2px #4a545c,0 18px 50px #0008;pointer-events:auto;display:flex;transition:transform .28s cubic-bezier(.2,.8,.3,1);font-size:16px}
@@ -55,6 +55,23 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(max-width:600px){#phone{right:50%;margin-right:calc(var(--pw)/-2);--pw:min(92vw,360px);height:min(76vh,620px);bottom:max(8px,env(safe-area-inset-bottom))}#phone.big{--pw:94vw;height:84vh}}
 @media(max-height:480px){#phone{height:calc(100vh - 12px);bottom:6px;border-radius:30px;padding:7px}#glass{border-radius:24px}#home{padding:12px;gap:8px}.app i{width:56px;height:56px;border-radius:16px}#stances{grid-template-columns:1fr 1fr;width:330px}#acts button{min-height:46px}#jump{min-height:52px!important}}
 @media(prefers-reduced-motion:reduce){#phone,#phone.away{transition:none}}
+/* castle chat */
+#bubs{position:absolute;inset:0;overflow:hidden}
+.bub{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,62vw);background:#fffdf6;color:#16242b;border:3px solid var(--b);border-radius:18px;padding:7px 13px 8px;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere;transform-origin:50% 100%;visibility:hidden}
+.bub::before,.bub::after{content:"";position:absolute;left:50%;border:solid transparent;border-bottom:0}.bub::before{top:100%;margin-left:-10px;border-width:12px 10px 0;border-top-color:var(--b)}.bub::after{top:calc(100% - 1px);margin-left:-6px;border-width:8px 6px 0;border-top-color:#fffdf6}
+#feed{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:start;max-width:min(360px,56vw)}#feed p{margin:0;background:#102a3cd9;border-radius:12px;padding:6px 12px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}#feed b::before,#msgLog b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--b);margin-right:6px}
+#talk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;touch-action:pan-y;background:#102a3cf2;border-radius:18px;padding:12px;pointer-events:auto}
+.sayRow{display:flex;gap:8px}.sayRow input{flex:1;min-width:0;height:50px;border-radius:14px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:500 17px system-ui;padding:0 14px;user-select:text;-webkit-user-select:text}#talk button{background:#2b5a7a;border-radius:13px;min-height:46px;padding:7px 13px}#talk button:active{background:#39799c}#talk .sayRow button{background:#3d8f3f;min-width:78px}
+.phrases{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}#talk .sayRow[hidden]~.phrases{margin-top:0}.phrases kbd{display:none;font:600 13px system-ui;border:1px solid #ffffff80;border-radius:6px;padding:0 6px;margin-right:7px}#talk .numbered kbd{display:inline-block}
+.sayNote{margin:8px 2px 0;font-size:15px}.sayNote:empty{display:none}#talk .allow{margin-top:10px;background:none;border:1px solid #ffffff70}#talkEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}#talkEnd p{margin:0 2px;font-size:14px;color:#d6e3ea}#talkOff{margin-left:auto;flex:none}
+#talk:not([hidden])~#wide{display:none!important}
+@media(hover:none){#talk{bottom:auto;top:max(10px,env(safe-area-inset-top))}#feed{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 92px);max-width:64vw}}
+@media(hover:none) and (max-height:480px){.phrases{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x}.phrases button{flex:none!important;white-space:nowrap}}
+#msgLog{display:flex;flex-direction:column;gap:7px;max-height:min(250px,34vh);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}#msgLog p{align-self:flex-start;max-width:86%;margin:0;background:#e9e2d3;border-radius:15px 15px 15px 4px;padding:6px 12px 7px;overflow-wrap:anywhere;line-height:1.3}#msgLog b{display:block;font-size:.8em}#msgLog .you{align-self:flex-end;background:#2f7733;color:#fff;border-radius:15px 15px 4px 15px}
+#msgSay .sayRow{margin-top:12px}#msgSay button{width:auto;margin:0;min-height:44px;padding:6px 12px}#msgSay .phrases button{background:#e4ded0;color:#1c2a30}
+#msgWho{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#msgWho li{display:flex;align-items:center;gap:8px}#msgWho span{width:20px;height:20px;border-radius:50%;flex:none}#msgWho strong{flex:1;min-width:0}#msgWho button{width:auto;margin:0;min-height:44px;padding:6px 12px}
+.body .tick{justify-content:flex-start;align-items:center;margin-top:16px}.tick input{width:24px;height:24px;flex:none;accent-color:var(--c)}
+#home i{position:relative}#msgBadge{position:absolute;right:-7px;top:-7px;min-width:25px;height:25px;border-radius:13px;background:#c22f2f;border:2px solid #fff;font:700 13px/21px system-ui;text-align:center;padding:0 4px}
 /* full screen, for small screens */
 #wide{display:none;position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:50px;height:50px;place-items:center;border-radius:14px;background:#173e59e6;border:1px solid #ffffff50;pointer-events:auto}#wide:active{background:#39799c}#wide svg{width:26px;height:26px}
 @media(hover:none),(max-width:700px),(max-height:500px){#wide{display:grid}#tip{left:14px;right:76px;transform:none;width:auto;max-width:none;text-align:left}}
@@ -64,19 +81,26 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="ver">v0.25</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.26</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
-<div id="dock"><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button>
+<div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
 <div id="acts" hidden><button id="stance" aria-expanded="false">Stance</button><button id="view" aria-pressed="false">View</button><button id="push">Push</button><button id="grab" aria-pressed="false">Grab</button><button id="jump">Jump</button></div></div>
 <div id="stances" hidden></div>
+<div id="talk" role="dialog" aria-label="Chat" hidden><div id="quick"></div><div id="talkEnd"><p id="talkNote"></p><button id="talkOff" type="button">Close</button></div></div>
 <div id="phone" class="away" role="dialog" aria-label="Your phone"><div id="glass" class="onhome">
 <div id="bar"><span id="clock"></span><span id="mini"></span></div>
 <div id="home"></div>
 <section class="page" id="app-places" style="--c:#a83c80" hidden><header></header><div class="body" id="spots"></div></section>
 <section class="page" id="app-friends" style="--c:#c9432f" hidden><header></header><div class="body">
  <div id="netOut"><button id="hostBtn">Start a castle</button><p>You’ll get a code to give your friends.</p><label for="codeIn">Or join with a code</label><input id="codeIn" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="joinBtn">Join</button><p>You link straight to each other, so the people you play with could find your internet address. Only share codes with people you trust.</p></div>
- <div id="netIn" hidden><div id="codeBox"><p>Your code</p><output id="code"></output><button id="copyBtn">Copy link</button></div><ul id="who"></ul><p id="crowd"></p><button id="leaveBtn" class="quiet">Leave</button></div><p id="netState" role="status"></p></div></section>
+ <div id="netIn" hidden><div id="codeBox"><p>Your code</p><output id="code"></output><button id="copyBtn">Copy link</button></div><ul id="who"></ul><p id="crowd"></p><button id="lockBtn" class="quiet" hidden>Lock the castle</button><button id="leaveBtn" class="quiet">Leave</button></div><p id="netState" role="status"></p></div></section>
+<section class="page" id="app-messages" style="--c:#2f7733" hidden><header></header><div class="body">
+ <div id="msgNone"><p>Chat with the people in your castle. Start one, or join a friend’s, to begin.</p><button id="msgGo">Open Friends</button></div>
+ <div id="msgOn" hidden><div id="msgLog" role="log" aria-label="Messages"></div><p id="msgOff" hidden>Chat is switched off.</p><div id="msgSay"></div></div>
+ <div id="msgHost"><div class="lab">In castles you start, people can use</div><div class="seg" id="msgMode" role="group" aria-label="In castles you start, people can use"></div><p id="msgModeHelp"></p></div>
+ <ul id="msgWho"></ul><label class="tick"><input type="checkbox" id="msgShow">Show speech bubbles and messages while I play</label><button id="msgCopy" class="quiet">Copy this chat</button>
+ <div class="lab">Staying safe</div><p>Be kind. Don’t share your real name, address, school, phone number or plans to meet. If someone upsets you, mute them or leave, and tell someone you trust.</p><p>Messages go only to the people in your castle. Nothing is saved: they’re gone when you leave, so copy the chat first if you need to show someone.</p></div></section>
 <section class="page" id="app-blower" style="--c:#187f79" hidden><header></header><div class="body">
  <div class="dial"><span id="kpa">0</span> <small>kPa</small></div><div class="mano" id="mano" role="meter" aria-label="Pressure in kPa" aria-valuemin="0" aria-valuemax="2.4" aria-valuenow="0"><i id="safe"></i><u id="work"></u><b id="needle"></b></div><p id="limits"></p>
  <p id="state">Loading…</p><div class="two"><span>How full</span><output id="fullv">0%</output></div><div class="tank"><div id="full"></div></div>
@@ -965,13 +989,14 @@ const svg=p=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-
 const THING=PLACE; // 'castle' or 'arena', for the words on screen
 const APPS=[['places','Places','#b8478f','<path d="M6 33V15h5v5h5v-5h8v5h5v-5h5v18z"/><path d="M16 33v-6a4 4 0 0 1 8 0v6M20 15V6l7 3-7 3"/>'],
   ['friends','Friends','#e0604c','<circle cx="14" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M4 32c0-7 4-11 10-11s10 4 10 11M27 24c5 0 9 3 9 8"/>'],
+  ['messages','Messages','#3d8f3f','<path d="M7 8h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H20l-8 6v-6H7a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M12 17.5h.1M20 17.5h.1M28 17.5h.1"/>'],
   ['blower','Blower','#1f948d','<circle cx="17" cy="20" r="12"/><path d="M17 20c-5-1-7-5-5-9M17 20c4-4 8-3 10 0M17 20c1 5-2 8-6 8M29 14h7v12h-7"/>'],
   ['sound','Sound','#c27a08','<path d="M6 16h6l9-7v22l-9-7H6zM27 15c3 3 3 7 0 10M32 10c6 6 6 14 0 20"/>'],
   ['camera','Camera','#2d6fb0','<path d="M5 13h7l3-4h10l3 4h7v18H5z"/><circle cx="20" cy="21" r="6"/>'],
   ['comfort','Comfort','#6a55c9','<path d="M6 12h14M28 12h6M6 28h6M20 28h14"/><circle cx="24" cy="12" r="4"/><circle cx="16" cy="28" r="4"/>'],
   ['help','Help','#3f6f4a','<path d="M14 15c0-4 3-6 6-6s6 2 6 6c0 5-6 5-6 10"/><path d="M20 31v.1"/>']];
 for(const [k,name,c,p] of APPS){
-  const b=document.createElement('button');b.className='app';b.innerHTML=`<i style="background:${c}">${svg(p)}</i>${name}`;b.onclick=()=>openApp(k);$('home').append(b);
+  const b=document.createElement('button');b.className='app';b.innerHTML=`<i style="background:${c}">${svg(p)}${k==='messages'?'<b id="msgBadge" hidden></b>':''}</i>${name}`;b.onclick=()=>openApp(k);$('home').append(b);
   const h=$('app-'+k).firstElementChild;h.innerHTML=`<button class="back" aria-label="Back to apps">${svg('<path d="M24 8L12 20l12 12"/>')}</button><h2>${name}</h2>`;h.firstChild.onclick=()=>openApp('')}
 // Switching between inflatables rebuilds everything, so the page starts again with the new one.
 function goTo(place,code){if(place===PLACE&&!code)return;self.name='place:'+place;try{localStorage.setItem('castle-place',place);if(code)sessionStorage.setItem('castle-join','1')}catch{}
@@ -983,10 +1008,10 @@ function goTo(place,code){if(place===PLACE&&!code)return;self.name='place:'+plac
 function showBlowers(){[...$('units').children].forEach((b,k)=>{b.setAttribute('aria-pressed',running[k]);b.setAttribute('aria-label','Blower '+(k+1)+(running[k]?', on':', off'))});const n=running.filter(Boolean).length;$('unitsv').value=n+' of '+NBL+' on'}
 if(NBL>1){$('unitBox').hidden=false;running.forEach((_,k)=>{const b=document.createElement('button');b.textContent=k+1;b.onclick=()=>{running[k]=!running[k];showBlowers();tellAir()};$('units').append(b)});showBlowers()}
 let phoneOut=false,appNow='',usedPhone=false;
-function openApp(k){appNow=k;$('home').hidden=!!k;$('glass').classList.toggle('onhome',!k);for(const [a] of APPS)$('app-'+a).hidden=a!==k;if(byKeys)focusFirst()}
+function openApp(k){appNow=k;$('home').hidden=!!k;$('glass').classList.toggle('onhome',!k);for(const [a] of APPS)$('app-'+a).hidden=a!==k;if(k==='messages')chatShow();if(byKeys)focusFirst()}
 function phone(out,k){
   if(out===phoneOut){if(out&&k)openApp(k);return}
-  phoneOut=out;$('phone').classList.toggle('away',!out);$('call').setAttribute('aria-expanded',out);$('dock').hidden=out;$('stances').hidden=true;$('stance').setAttribute('aria-expanded',false);
+  if(out&&talking)talk(false,true);phoneOut=out;$('phone').classList.toggle('away',!out);$('call').setAttribute('aria-expanded',out);$('dock').hidden=out;$('feed').hidden=out&&touchy;$('stances').hidden=true;$('stance').setAttribute('aria-expanded',false);
   if(out){usedPhone=true;if(document.pointerLockElement===cv)document.exitPointerLock();keys.clear();openApp(k??appNow);clockTick()}
   else{document.activeElement?.blur();if(!touchy)lockMouse()}
   if(net.role)sendMove(performance.now());hint()}
@@ -1005,7 +1030,7 @@ function clockTick(){$('clock').textContent=new Date().toLocaleTimeString([],{ho
 
 /* Comfort: how much things move, and how hard the device works. */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touchy=matchMedia('(hover:none)').matches;
-const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false};
+const COMFY={wobble:1,bob:calm?.25:1,look:1,flip:false,light:false,buttons:touchy,big:false,chat:true};
 try{Object.assign(COMFY,JSON.parse(localStorage.getItem('castle-comfort')||'{}'))}catch{}
 const keep=()=>{try{localStorage.setItem('castle-comfort',JSON.stringify(COMFY))}catch{}};
 function comfy(){
@@ -1035,12 +1060,12 @@ function view(){look3(!outside,false)}$('view').onclick=view;look3(false,false);
 {const box=$('helped'),list=rows=>{const d=document.createElement('dl');for(const [a,b] of rows){const t=document.createElement('dt'),x=document.createElement('dd');t.textContent=a;x.textContent=b;d.append(t,x)}box.append(d)},say2=t=>{const p=document.createElement('div');p.className='lab';p.textContent=t;box.append(p)};
  say2('Getting started');list([['1','Open Blower and press Inflate'],['2','Wait for the towers to stand up'],['3','Walk up the front step and bounce']]);if(balls.length){say2('Soft balls');list([[touchy?'Grab':'G','Hug the nearest ball, or let go'],[touchy?'Push':'F','Throw it, or give it a shove']])}
  if(touchy)list([['Left side','Drag to walk'],['Right side','Drag to look'],['Push, Grab','Aim the dot at the skin']]);
- else list([['Tab','Phone in and out'],['Click, any key','Lock the mouse in'],['Esc','Get the mouse back'],['W A S D','Walk'],['Space','Jump, or stand up'],['F','Push the skin, throw a ball'],['G','Grab, hug a ball, let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['R','Start again']]);
+ else list([['Tab','Phone in and out'],['Click, any key','Lock the mouse in'],['Esc','Get the mouse back'],['W A S D','Walk'],['Space','Jump, or stand up'],['F','Push the skin, throw a ball'],['G','Grab, hug a ball, let go'],['V','See yourself'],['E, Q','Air in, air out'],['M','Mute'],['T','Chat, when friends are here'],['R','Start again']]);
  say2('Stand, sit or lie down');STANCES.forEach(([k,name],i)=>{const b=document.createElement('button');b.className='quiet';b.textContent=touchy?name:`${i+1}  ${name}`;b.onclick=()=>stand(k);box.append(b)});
  const g=document.createElement('button');g.textContent='Take me back to the grass';g.onclick=()=>{home2();say('Back on the grass')};box.append(g)}
 
 function hint(){ // one short line, only while it helps
-  const locked=document.pointerLockElement===cv,t=phoneOut?'':!usedPhone?(touchy?'Tap Phone, then Blower, to pump up the '+THING:'Press Tab for your phone, then open Blower to pump up the '+THING):!touchy&&!locked?'Click to look around with the mouse':'';
+  const locked=document.pointerLockElement===cv,t=phoneOut||talking?'':!usedPhone?(touchy?'Tap Phone, then Blower, to pump up the '+THING:'Press Tab for your phone, then open Blower to pump up the '+THING):!touchy&&!locked?'Click to look around with the mouse':'';
   $('tip').textContent=t;$('tip').hidden=!t}
 const kP=p=>String(+(p/1000).toFixed(1)),SCALE=2400,BLOWERS=NBL>1?'the blowers':'the blower'; // the gauge runs from 0 to 2.4 kPa
 $('safe').style.cssText=`left:${PMIN/SCALE*100}%;width:${(PTOP-PMIN)/SCALE*100}%`;$('work').style.left=PWORK/SCALE*100+'%';
@@ -1072,8 +1097,8 @@ cv.addEventListener('pointerdown',e=>{if(document.pointerLockElement===cv||e.but
 // Mouse lock: click the scene to capture the cursor, Esc gives it back (the browser handles Esc itself).
 async function lockMouse(){try{await cv.requestPointerLock()}catch{}} // if the browser refuses, dragging still works
 // Locked in is the normal state while playing: any click or game key does it. The cursor comes alive for the phone, or with Esc.
-cv.addEventListener('click',e=>{if(e.pointerType!=='mouse')return;if(phoneOut)phone(false);else if(document.pointerLockElement!==cv)lockMouse()});
-addEventListener('keydown',e=>{if(!touchy&&!phoneOut&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^(Key|Digit|Arrow|Space)/.test(e.code)&&document.pointerLockElement!==cv)lockMouse()});
+cv.addEventListener('click',e=>{if(e.pointerType!=='mouse')return;if(phoneOut)phone(false);else if(talking)talk(false);else if(document.pointerLockElement!==cv)lockMouse()});
+addEventListener('keydown',e=>{if(!touchy&&!phoneOut&&!talking&&e.code!=='KeyT'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^(Key|Digit|Arrow|Space)/.test(e.code)&&document.pointerLockElement!==cv)lockMouse()});
 document.addEventListener('pointerlockchange',()=>{lp=null;if(document.pointerLockElement!==cv)keys.clear();hint()});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===cv){turn=null;yaw-=Math.max(-200,Math.min(200,e.movementX))*.0025*COMFY.look;pitch=Math.max(-1.4,Math.min(1.4,pitch-Math.max(-200,Math.min(200,e.movementY))*.0025*COMFY.look*(COMFY.flip?-1:1)))}});
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -1086,7 +1111,9 @@ for(const t of ['pointerup','pointercancel','lostpointercapture'])cv.addEventLis
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='Tab'){e.preventDefault();if(!e.repeat){byKeys=true;phone(!phoneOut)}return}
+  if(talking){talkKeys(e);return}
   if(phoneKeys(e)||e.target.matches('input[type=text]'))return;
+  if(e.code==='KeyT'&&!e.repeat){e.preventDefault();if(phoneOut)openApp('messages');else talk(true);return}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump();return}
   if(e.target.matches('input')&&/^Arrow/.test(e.code))return;keys.add(e.code);if(e.repeat)return;
   ({KeyF:push,KeyG:grab,KeyR:reset,KeyM:mute,KeyV:view,...Object.fromEntries(STANCES.map(([k],i)=>['Digit'+(i+1),()=>stand(k)])),KeyE:()=>setAir(150),KeyQ:()=>setAir(0)})[e.code]?.()});
@@ -1102,6 +1129,94 @@ var SEAL=(()=>{var I=Object.defineProperty;var vt=Object.getOwnPropertyDescripto
 @noble/secp256k1/index.js:
   (*! noble-secp256k1 - MIT License (c) 2019 Paul Miller (paulmillr.com) *)
 */
+/* ---------- 8. Castle chat ---------- */
+// Only for people in the same castle, who all came in by code. Messages go straight between the players' browsers and are never stored anywhere.
+// Players are known by the colour they wear, never by name. The host decides what can be said, and every browser checks what it sends and what it hears.
+const HUES=['Purple','Orange','Blue','Pink','Green','Gold'],PHRASES=['Hi!','Yes','No','Follow me','Wait for me','Let’s bounce!','That was fun!','Too bouncy for me','I need a quiet break','Bye!'];
+const MODES=[['Off','Nobody can chat in your castle.'],['Phrases','Everyone picks from a short list of friendly phrases. No typing.'],['Typing','Everyone can type, or pick a phrase. Best with people you know.']];
+let chatMode=0,hostMode=1,talking=false,unread=0,chatLog=[],locked=false;const hushed=new Set(),mine=[];
+try{const m=localStorage.getItem('castle-chat');if(/^[012]$/.test(m))hostMode=+m}catch{}
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const coat=pid=>'#'+COATS[pid%COATS.length].toString(16).padStart(6,'0'),nameOf=pid=>pid===(net.role?net.id:0)?'You':HUES[pid%6]+(pid===0?' (host)':'');
+
+// --- What may be said
+const tidyText=t=>[...String(t).normalize('NFKC').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,' ').replace(/(\p{M}{2})\p{M}+/gu,'$1').replace(/\s+/g,' ').trim()].slice(0,120).join('');
+const PRIVATE=[/\S@\S+\.\S/,/https?:|www\./i,/\b[a-z0-9-]+\.(com|co|net|org|uk|io|gg|tv|app|xyz|ly|info|link|site|online)\b/i,/(\d[\s().+-]*){7,}/,/\b[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}\b/i,/\b(snapchat|insta(gram)?|whats ?app|telegram|discord|tik ?tok|kik)\b/i];
+const isPrivate=t=>PRIVATE.some(r=>r.test(t)),KEEP_OUT='For your safety, phone numbers, emails, postcodes, links and other apps can’t be sent.';
+const [RUDE,CROSS]=atob('ZnVjayBuaWdnZXIgbmlnZ2EgZmFnZ290fGN1bnQrIHNoaXQrIGJpdGNoKyB3YW5rKyBwaXNzKyB0d2F0KyBib2xsb2NrKyBiYXN0YXJkIHdhbmtlciBwcmljayBkaWNrIGRpY2toZWFkIGNvY2sgcHVzc3kgc2x1dCB3aG9yZSBib2xsb2NrcyBhcnNlaG9sZSBhc3Nob2xlIG1vdGhlcmZ1Y2tlciBwYWtpIGNoaW5rIHNwaWMga2lrZSBmYWcgdHJhbm55IGR5a2UgcmV0YXJkIHJldGFyZGVkIHNwYXN0aWMgc3BheiBtb25nIGdvb2sgd29nIHJhZ2hlYWQgY29vbiBwb3JuIG51ZGUgc2V4IHNleHkgc2V4dGluZyByYXBlIHJhcGVkIHJhcGluZyByYXBpc3QgcGVuaXMgdmFnaW5hIGJvb2IgdGl0IGJsb3dqb2IgY3VtIGN1bW1pbmcga3lzIGJ1bGxzaGl0').split('|').map(l=>l.split(' ')),LEET={0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b','@':'a',$:'s','!':'i','|':'i'}; // unkind words, kept out of plain sight
+function rude(w){const l=w.toLowerCase().normalize('NFKD').replace(/[0134578@$!|]/g,c=>LEET[c]).replace(/[^a-z]/g,'');if(l.length<3)return false;
+  return [l,l.replace(/(.)\1{2,}/g,'$1$1'),l.replace(/(.)\1+/g,'$1')].some(f=>RUDE.some(r=>f.includes(r))||CROSS.some(r=>{const w=r.replace('+',''),end=f.slice(w.length);return f.startsWith(w)&&(w===r?/^(s|z|)$/:/^(s|es|z|ed|er|ers|ing|in|ty|ted|ting|head|heads|face|)$/).test(end)}))} // whole words, so Scunthorpe, cocker spaniels and spicy food are fine
+const mask=t=>t.replace(/\S+/g,w=>rude(w)?'•'.repeat(Math.min(6,w.length)):w).replace(/(^|\s)((?:\S\s+){2,}\S)(?=\s|$)/g,(a,b,c)=>rude(c)?b+'••••':a).replace(/k+i+l+ +(yo?u?r?|ur) *s+e+l+f+/gi,'••••');
+
+// --- Sending and hearing
+const canChat=()=>chatMode>0&&(net.role==='host'||net.role==='guest'&&!!net.ready);
+function sendChat(kind,v){ // returns why not, if it was not sent
+  if(!canChat())return 'Chat is switched off here.';const now=performance.now();while(mine.length&&now-mine[0]>1e4)mine.shift();if(mine.length>4)return 'Slow down a moment, then try again.';
+  if(kind){if(chatMode<2)return 'Typing is switched off here.';v=tidyText(v);if(!v)return '';if(isPrivate(v))return KEEP_OUT;v=mask(v)}
+  mine.push(now);tell(['say',net.id,kind,v]);chatIn(net.id,kind,v)}
+function hearSay(d,link){
+  const host=net.role==='host',pid=host?link.pid:num(d[1],0,LINK.max-1),kind=d[2]===1?1:0;let v=d[3];if(pid===null||pid%1||pid===net.id||!chatMode)return;
+  if(kind){if(chatMode<2||typeof v!=='string'||v.length>600)return;v=tidyText(v);if(!v||isPrivate(v))return;v=mask(v)}else if(!Number.isInteger(v)||!PHRASES[v])return;
+  if(host){const now=performance.now();link.said=(link.said||[]).filter(t=>now-t<1e4);if(link.said.length>5)return;link.said.push(now);shout(['say',pid,kind,v],link)}
+  chatIn(pid,kind,v)}
+function chatIn(pid,kind,v){
+  const text=kind?v:PHRASES[v];if(hushed.has(pid))return;chatLog.push({pid,text,at:new Date()});if(chatLog.length>100)chatLog.shift();
+  const seen=phoneOut&&appNow==='messages';if(pid!==net.id&&!seen)unread++;if(COMFY.chat){const b=bodies.find(b=>(b===me?net.id:b.pid)===pid);if(b)bubble(b,text,pid);if(!seen)feed(pid,text)}logRow(chatLog[chatLog.length-1]);badge()}
+function setChat(m,told){if(net.role==='host'||!net.role)hostMode=m;chatMode=net.role?m:0;if(!told){try{localStorage.setItem('castle-chat',m)}catch{}if(net.role==='host')tell(['chat',m])}if(!m){talk(false);hushAll()}chatShow()}
+function endChat(){chatMode=0;chatLog=[];unread=0;locked=false;hushed.clear();$('msgLog').replaceChildren();$('feed').replaceChildren();hushAll();if(talking)talk(false)}
+const hushAll=()=>{for(const b of bodies)unbubble(b)};
+// The host can send someone out. The castle locks behind them, or the same code would let them straight back in.
+function kick(pid){const l=[...net.links.values()].find(l=>l.pid===pid);if(!l||net.role!=='host')return;l.c.send(['out']);setTimeout(()=>l.c.close(),300);locked=true;drop(l);netSay(HUES[pid]+' has been removed, and the castle is locked.');showNet()}
+
+// --- Speech bubbles, and the last few messages at the edge of the screen
+function bubble(b,text,pid){unbubble(b);const el=make('div','bub',text);el.style.setProperty('--b',coat(pid));$('bubs').append(el);b.bub={el,until:performance.now()+Math.min(1e4,3500+text.length*70)}}
+function unbubble(b){b.bub?.el.remove();b.bub=null}
+const bubAt=new THREE.Vector3();
+function drawBubbles(now){for(const b of bodies){const s=b.bub;if(!s)continue;if(now>s.until){unbubble(b);continue}
+  const far=camera.position.distanceTo(bubAt.copy(b.look.head.position));bubAt.y+=.2;bubAt.project(camera);const on=bubAt.z<1&&far<45&&!(b===me&&!outside)&&Math.abs(bubAt.x)<1.25&&bubAt.y>-1.2;s.el.style.visibility=on?'visible':'hidden';if(!on)continue;
+  const w=s.el.offsetWidth/2,h=s.el.offsetHeight,k=Math.max(.72,Math.min(1.05,1.15-far*.025)),x=Math.max(w*k+8,Math.min(innerWidth-w*k-8,(bubAt.x+1)/2*innerWidth)),y=Math.max(h*k+20,(1-bubAt.y)/2*innerHeight);
+  s.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) translateY(-10px) scale(${k.toFixed(3)})`}}
+function feed(pid,text){const l=make('p'),n=make('b','',nameOf(pid));n.style.setProperty('--b',coat(pid));l.append(n,' '+text);$('feed').append(l);while($('feed').children.length>4)$('feed').firstChild.remove();setTimeout(()=>l.remove(),9000)}
+
+// --- The same controls in the quick bar and in the Messages app
+function composer(box,done){
+  const form=make('form','sayRow'),inp=make('input'),go=make('button','','Send'),list=make('div','phrases'),note=make('p','sayNote');Object.assign(inp,{type:'text',maxLength:120,autocomplete:'off',placeholder:'Type a message',enterKeyHint:'send'});inp.setAttribute('aria-label','Message');note.setAttribute('role','status');go.type='submit';
+  let pick=-1;const out=(kind,v)=>{const why=sendChat(kind,v);note.textContent=why||'';if(why===undefined){inp.value='';pick=-1;done()}else if(why==='')done()};
+  form.onsubmit=e=>{e.preventDefault();out(1,inp.value)};inp.oninput=()=>{note.textContent='';pick=-1};
+  PHRASES.forEach((t,i)=>{const b=make('button'),k=make('kbd','',(i+1)%10);b.type='button';b.append(k,t);b.onclick=()=>out(0,i);list.append(b)});
+  form.append(inp,go);box.append(form,note,list);
+  return {inp,note,say:i=>out(0,i),show(){form.hidden=chatMode<2;list.classList.toggle('numbered',chatMode<2)},turn(d){pick=(pick+d+PHRASES.length+(pick<0&&d<0?1:0))%PHRASES.length;inp.value=PHRASES[pick]}}}
+const quick=composer($('quick'),()=>talk(false)),inApp=composer($('msgSay'),()=>{});
+{const b=make('button','allow','Let everyone type');b.id='allow';b.type='button';b.onclick=()=>{setChat(2);quick.inp.focus()};$('quick').append(b)}
+function talk(on,quiet){
+  if(on===talking)return;
+  if(on){if(!net.role)return say('Chat works once you’re playing with friends');if(!chatMode)return say(net.role==='host'?'You’ve switched chat off. Turn it on in Messages.':'The host has switched chat off');if(!canChat())return;if(bodies.length<2)return say('Nobody else is here yet');
+    if(phoneOut)phone(false);if(document.pointerLockElement===cv)document.exitPointerLock();keys.clear();strip(false)}
+  talking=on;$('talk').hidden=!on;$('dock').hidden=on||phoneOut;$('feed').hidden=on&&touchy;quick.note.textContent='';
+  if(on){chatShow();if(chatMode>1)quick.inp.focus()}else{quick.inp.blur();document.activeElement?.blur();if(!quiet&&!touchy&&!phoneOut)lockMouse()}hint()}
+function talkKeys(e){ // while the quick bar is open, keys belong to it
+  const typing=e.target===quick.inp;if(e.code==='Escape'){e.preventDefault();talk(false);return}
+  if(typing&&/^Arrow(Up|Down)$/.test(e.code)){e.preventDefault();quick.turn(e.code==='ArrowUp'?-1:1);return}
+  if(!typing&&/^(Digit|Numpad)\d$/.test(e.code)&&!e.repeat){e.preventDefault();quick.say((+e.code.slice(-1)+9)%10)}
+  else if(!typing&&e.code==='Enter'&&!e.target.matches('button'))talk(false)}
+$('talk').onclick=e=>{if(e.target===$('talk'))talk(false)};$('chatBtn').onclick=()=>talk(true);$('talkOff').onclick=()=>talk(false);
+
+// --- The Messages app
+function badge(){const b=$('msgBadge');b.hidden=!unread;b.textContent=unread>9?'9+':unread;b.setAttribute('aria-label',unread+' new')}
+function logRow(m){const box=$('msgLog'),you=m.pid===net.id,p=make('p',you?'you':'');p.style.setProperty('--b',coat(m.pid));if(!you)p.append(make('b','',nameOf(m.pid)));p.append(make('span','',m.text));box.append(p);while(box.children.length>100)box.firstChild.remove();box.scrollTop=1e6}
+MODES.forEach(([t],i)=>{const b=make('button','',t);b.onclick=()=>setChat(i);$('msgMode').append(b)});
+$('msgGo').onclick=()=>openApp('friends');$('msgShow').onchange=e=>{COMFY.chat=e.target.checked;keep();if(!COMFY.chat){hushAll();$('feed').replaceChildren()}};$('msgShow').checked=COMFY.chat;
+$('msgCopy').onclick=async()=>{const t=chatLog.map(m=>m.at.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'  '+nameOf(m.pid)+': '+m.text).join('\n');try{await navigator.clipboard.writeText('Inflatable Lab chat, '+new Date().toLocaleDateString()+'\n'+t);$('msgCopy').textContent='Copied'}catch{$('msgCopy').textContent='Couldn’t copy here'}setTimeout(()=>{$('msgCopy').textContent='Copy this chat'},2500)};
+$('lockBtn').onclick=()=>{locked=!locked;netSay(locked?'Locked. Nobody new can join.':'Unlocked. Friends with the code can join.');showNet()};
+function chatShow(){
+  const host=net.role==='host',on=!!net.role&&(host||!!net.ready),m=net.role?chatMode:hostMode;
+  $('chatBtn').hidden=!canChat()||bodies.length<2;$('msgNone').hidden=on;$('msgOn').hidden=!on;$('msgHost').hidden=!!net.role&&!host;$('msgSay').hidden=!chatMode;$('msgOff').hidden=!!chatMode;$('allow').hidden=!host||chatMode!==1;
+  [...$('msgMode').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));$('msgModeHelp').textContent=MODES[m][1];$('talkNote').textContent=chatMode===1&&!host?'The host has chosen phrases only.':chatMode>1&&!touchy?'Enter sends. Up and down arrows pick a phrase.':'';$('lockBtn').hidden=!host;$('lockBtn').textContent=locked?'Let new people in':'Lock the castle';
+  quick.show();inApp.show();
+  $('msgWho').replaceChildren(...bodies.filter(b=>b!==me).map(b=>{const l=make('li'),c=make('span'),n=make('strong','',nameOf(b.pid)),h=make('button','quiet',hushed.has(b.pid)?'Unmute':'Mute');c.style.background=coat(b.pid);h.setAttribute('aria-label',h.textContent+' '+n.textContent);
+    h.onclick=()=>{if(!hushed.delete(b.pid)){hushed.add(b.pid);unbubble(b)}chatShow()};l.append(c,n,h);
+    if(host){const r=make('button','quiet','Remove');r.setAttribute('aria-label','Remove '+n.textContent);r.onclick=()=>{if(r.dataset.sure)kick(b.pid);else{r.dataset.sure=1;r.textContent='Sure?';setTimeout(()=>{delete r.dataset.sure;r.textContent='Remove'},4000)}};l.append(r)}return l}));
+  if(phoneOut&&appNow==='messages'){unread=0;badge();$('msgLog').scrollTop=1e6}}
 /* ---------- 9. Playing together ---------- */
 // Browsers link directly to whoever started the castle (WebRTC). A public matchmaking service introduces them by code.
 // Nobody streams the castle: each browser runs its own, and only players' movements, pushes and the blower are shared.
@@ -1117,7 +1232,7 @@ const pretty=c=>c.slice(0,4)+'-'+c.slice(4);
 function showNet(){
   const on=!!net.role;$('netOut').hidden=on;$('netIn').hidden=!on;$('codeBox').hidden=net.role!=='host'||!net.code;
   $('code').textContent=net.code?pretty(net.code):'';$('crowd').textContent=on?`${bodies.length} of ${LINK.max} places taken`:'';
-  $('reset').hidden=on;$('who').replaceChildren(...(on?bodies:[]).map(b=>{const l=document.createElement('li'),c=document.createElement('span');c.style.background='#'+COATS[(b.pid||0)%COATS.length].toString(16).padStart(6,'0');l.append(c,b===me?'You':b.pid===0?'Host':'Friend');return l}))}
+  $('reset').hidden=on;$('who').replaceChildren(...(on?bodies:[]).map(b=>{const l=document.createElement('li'),c=document.createElement('span');c.style.background=coat(b.pid||0);l.append(c,nameOf(b.pid||0));return l}));chatShow()}
 function loadLib(){return self.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=LINK.lib;s.integrity=LINK.sri;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.append(s)})}
 const TROUBLE={'peer-unavailable':'No castle found with that code. Check it, and make sure your friend’s page is still open.','network':'Can’t reach any matchmaking service. Check your connection and try again.','browser-incompatible':'This browser can’t link to other players.','webrtc':'Found your friend, but one of the networks blocks direct links. Try another network, such as home Wi-Fi.'};
 // Two ways to be introduced, tried side by side, so no single service can stop you playing. Once introduced, players link directly and neither is needed.
@@ -1184,16 +1299,17 @@ function fault(e){netSay(TROUBLE[e.type]||TROUBLE[e.message]||(e.type?'The link 
 function newCode(){const a=crypto.getRandomValues(new Uint32Array(8));return [...a].map(v=>LETTERS[v%LETTERS.length]).join('')}
 const blocked=()=>{if(/claude/.test(location.hostname)){netSay('Playing together is blocked on this Claude page. It works from your own site.');return true}if(!self.RTCPeerConnection){netSay(TROUBLE['browser-incompatible']);return true}};
 async function host(){
-  if(net.role||blocked())return;net.role='host';net.id=0;showNet();netSay('Getting a code…');const code=newCode(),s=introduce(code,c=>setTimeout(()=>{if(net.peer===s&&c.open)welcome(c);else c.close()},300)),t=setTimeout(()=>{if(net.peer===s&&!net.code)netSay('Still trying. One of the services is slow to answer…')},7000);
+  if(net.role||blocked())return;net.role='host';net.id=0;chatMode=hostMode;locked=false;showNet();netSay('Getting a code…');const code=newCode(),s=introduce(code,c=>setTimeout(()=>{if(net.peer===s&&c.open)welcome(c);else c.close()},300)),t=setTimeout(()=>{if(net.peer===s&&!net.code)netSay('Still trying. One of the services is slow to answer…')},7000);
   try{await s.ready;if(net.peer!==s)return;net.code=code;me.pid=0;paint(me,0);netSay('Ready. Send friends this code, and keep this page open.');showNet()}
   catch(e){if(net.peer===s){leave(true);fault({type:'network'})}}finally{clearTimeout(t)}}
 function welcome(c){
   const used=new Set([0,...[...net.links.values()].map(l=>l.pid)]);let pid=1;while(used.has(pid))pid++;
+  if(locked){c.send(['locked']);setTimeout(()=>c.close(),500);return}
   if(pid>=LINK.max){c.send(['full']);setTimeout(()=>c.close(),500);return}
   const link={c,pid,b:null,seen:performance.now(),n:0,t:0};net.links.set(c.peer,link);
-  c.on('data',d=>{link.seen=performance.now();if(performance.now()-link.t>1000){link.t=performance.now();link.n=0}if(++link.n>80)return;hear(d,link)}); // a flood from one player is ignored
+  c.on('data',d=>{if(net.links.get(c.peer)!==link)return;link.seen=performance.now();if(performance.now()-link.t>1000){link.t=performance.now();link.n=0}if(++link.n>80)return;hear(d,link)}); // a flood from one player is ignored
   c.on('close',()=>drop(link));c.on('error',()=>drop(link));
-  c.send(['hi',LINK.build,pid,level,SPEED,gas,steady,added,taut,cut,own.map(s=>r2(s.gas)),running.map(Number)]);
+  c.send(['hi',LINK.build,pid,level,SPEED,gas,steady,added,taut,cut,own.map(s=>r2(s.gas)),running.map(Number)]);c.send(['chat',chatMode]);
   const v=new Int16Array(N*3);for(let i=0;i<v.length;i++)v[i]=Math.max(-32767,Math.min(32767,Math.round(P[i]*M.fine)));const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode(...u.subarray(i,i+4096));s=btoa(s);
   const n=Math.ceil(s.length/12000);for(let i=0;i<n;i++)c.send(['cloth',i,n,s.slice(i*12000,(i+1)*12000)]);
   link.b=arrive(pid);netSay('A friend joined.');showNet()}
@@ -1209,11 +1325,11 @@ async function join(){
     if(s.none>1&&!s.met&&age>15000)end('peer-unavailable');else if(age>45000)end(s.met?'webrtc':'peer-unavailable')},500);
   s.ready.catch(()=>{if(net.peer===s&&!s.won){clearInterval(watch);fault({type:'network'})}})}
 function leave(quiet,why){
-  const p=net.peer,up=net.up;net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
+  const p=net.peer,up=net.up;endChat();net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
   const c=up;if(p)setTimeout(()=>{c?.close();p.destroy();p.off.link?.()},50);paint(me,0);showNet();if(!quiet)netSay(why||'You left.')}
 function paint(b,i){if(b.look)scene.remove(b.look.g);b.look=newAvatar(COATS[i%COATS.length])}
 function arrive(pid){const old=bodies.find(b=>b!==me&&b.pid===pid);if(old)return old;const [x,z]=spawnAt(pid),b=newBody(x,z);b.pid=pid;b.net={x,y:0,z,vx:0,vy:0,vz:0,face:0,at:performance.now()};paint(b,pid);bodies.push(b);showNet();return b}
-function depart(pid){const i=bodies.findIndex(b=>b!==me&&b.pid===pid);if(i>0){letGo(bodies[i]);scene.remove(bodies[i].look.g);bodies.splice(i,1)}showNet()}
+function depart(pid){const i=bodies.findIndex(b=>b!==me&&b.pid===pid);if(i>0){hushed.delete(pid);unbubble(bodies[i]);letGo(bodies[i]);scene.remove(bodies[i].look.g);bodies.splice(i,1)}showNet()}
 const shout=(m,except)=>{for(const l of net.links.values())if(l!==except&&l.c.open)l.c.send(m)};
 const tell=m=>{if(net.role==='host')shout(m);else if(net.role==='guest'&&net.ready&&net.up?.open)net.up.send(m)};
 const tellAir=()=>tell(['air',level,SPEED,running.map(Number)]);
@@ -1233,6 +1349,7 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
     if(host)shout(['m',pid,...d.slice(2,14),d[14]===1?1:0,num(d[15],0,99)||0],link);return}
   if(k==='air'){const v=num(d[1],0,150),f=num(d[2],.2,1);if(v===null||f===null)return;setAir(v,true);setSpeed(f);if(Array.isArray(d[3])&&d[3].length===NBL){d[3].forEach((n,k)=>{running[k]=!!n});showBlowers()}if(host)shout(d,link);return}
   if(k==='push'){const v=d.slice(1,7).map(n=>num(n,-45,45));if(v.length<6||v.includes(null))return;shove(...v);if(host)shout(d,link);return}
+  if(k==='say'){hearSay(d,link);return}
   if(host)return; // the rest only ever comes from the host
   if(k==='hi'){
     if(d[1]!==LINK.build){const [ver,place]=String(d[1]).split(' ');if(ver===LINK.build.split(' ')[0]&&place!==PLACE&&(place==='castle'||place==='arena')){netSay('Your friend is on the '+place+'. Going there…');goTo(place,net.code);return}fault(new Error('Your friend has a different version of the game. Both refresh the page and try again.'));leave(true);return}
@@ -1245,6 +1362,9 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='bye'){const p=num(d[1],1,LINK.max);if(p!==null){depart(p);netSay('A friend left.')}return}
   if(k==='sync'&&net.ready){const g=num(d[1],0,900),o=Array.isArray(d[2])&&d[2].length===own.length?d[2].map(n=>num(n,0,50)):null;if(g!==null&&o&&!o.includes(null)){const more=Math.max(-.4*NBL,Math.min(.4*NBL,g-gas));gas+=more;if(store>=0)store+=more;own.forEach((s,k)=>{s.gas+=(o[k]-s.gas)*.5})}return}
   if(k==='balls'&&net.ready){if(!Array.isArray(d[1])||d[1].length!==balls.length*6)return;const v=d[1].map(n=>num(n,-60,60));if(v.includes(null))return;balls.forEach((o,i)=>{if(o.by===me)return;const [x,y,z,vx,vy,vz]=v.slice(i*6,i*6+6),far=Math.hypot(x-o.x,y-o.y,z-o.z)>1.5?1:.25;o.x+=(x-o.x)*far;o.y+=(y-o.y)*far;o.z+=(z-o.z)*far;o.vx+=(vx-o.vx)*far;o.vy+=(vy-o.vy)*far;o.vz+=(vz-o.vz)*far});return}
+  if(k==='chat'){const m=num(d[1],0,2);if(m!==null&&m%1===0)setChat(m,true);return}
+  if(k==='out'){leave(false,'The host has removed you from that castle.');return}
+  if(k==='locked'){fault(new Error('That castle is locked. Ask the host to let new people in.'));leave(true);return}
   if(k==='full'){fault(new Error('That castle is full.'));leave(true)}}
 // Friends' bodies obey the same physics here as at home; this only steers them gently back towards where they say they are.
 function guide(b){
@@ -1277,7 +1397,7 @@ function draw(){
   if(outside){camera.getWorldDirection(dir);const o=va.set(me.x,me.y+Math.max(.35,me.L[1]*.62)+bobY-e.y,me.z); // step in closer when the castle or the ground is in the way
     if(tick%4===0){if(me.stance==='stand'||tick%8===0)geo.computeBoundingSphere();ray.set(o,vb.copy(dir).negate());ray.near=.35;ray.far=reach+.3;const h=ray.intersectObject(solid)[0];ray.near=0;clear=h?Math.max(.9,h.distance-.3):9}
     zoom+=(Math.min(clear,dir.y>.02?(o.y-.2)/dir.y:9,reach)-zoom)*.12;camera.position.copy(o).addScaledVector(dir,-zoom)}
-  for(const b of bodies)drawBody(b,b===me&&!outside);gl.render(scene,camera)}
+  for(const b of bodies)drawBody(b,b===me&&!outside);gl.render(scene,camera);drawBubbles(performance.now())}
 let last=performance.now(),acc=0,tick=0,cost=0;
 function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT*2.5);last=t;
   while(acc>=DT){const a=performance.now();step();cost+=(performance.now()-a-cost)*.02;acc-=DT}
@@ -1289,7 +1409,7 @@ function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT
   draw()}
 comfy();hint();self.CASTLE_UP=true;cv.addEventListener('webglcontextlost',()=>sorry('The graphics were interrupted. Refresh the page to carry on.'));
 size();reset();setAir(0);
-if(location.hash==='#test')Object.assign(self,{T:{balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
+if(location.hash==='#test')Object.assign(self,{T:{talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
 else requestAnimationFrame(frame);
 </script></body></html>
 
