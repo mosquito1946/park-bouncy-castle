@@ -61,6 +61,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 .bub::before,.bub::after{content:"";position:absolute;left:50%;border:solid transparent;border-bottom:0}.bub::before{top:100%;margin-left:-10px;border-width:12px 10px 0;border-top-color:var(--b)}.bub::after{top:calc(100% - 1px);margin-left:-6px;border-width:8px 6px 0;border-top-color:#fffdf6}
 #feed{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:start;max-width:min(360px,56vw)}#feed p{margin:0;background:#102a3cd9;border-radius:12px;padding:6px 12px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}#feed b::before,#msgLog b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--b);margin-right:6px}
 #talk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;touch-action:pan-y;background:#102a3cf2;border-radius:18px;padding:12px;pointer-events:auto}
+#vote{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 50px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:#102a3cf2;border-radius:18px;padding:12px 16px 14px;text-align:center;pointer-events:auto}#vote p{margin:0 0 4px;font-weight:600}#voteTally{font-weight:400!important;font-size:15px;color:#d6e3ea}#vote div{display:flex;gap:9px;justify-content:center;margin-top:10px}#vote button{background:#2b5a7a;border-radius:13px;min-height:48px;padding:7px 17px}#vote button:active{background:#39799c}#vote kbd{font:600 13px system-ui;border:1px solid #ffffff80;border-radius:6px;padding:0 6px;margin-right:8px}@media(hover:none){#vote kbd{display:none}#vote{top:calc(max(10px,env(safe-area-inset-top)) + 96px)}}@media(hover:none) and (max-height:480px){#vote{top:calc(max(10px,env(safe-area-inset-top)) + 34px)}}
 .sayRow{display:flex;gap:8px}.sayRow input{flex:1;min-width:0;height:50px;border-radius:14px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:500 17px system-ui;padding:0 14px;user-select:text;-webkit-user-select:text}#talk button{background:#2b5a7a;border-radius:13px;min-height:46px;padding:7px 13px}#talk button:active{background:#39799c}#talk .sayRow button{background:#3d8f3f;min-width:78px}
 .phrases{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}#talk .sayRow[hidden]~.phrases{margin-top:0}.phrases kbd{display:none;font:600 13px system-ui;border:1px solid #ffffff80;border-radius:6px;padding:0 6px;margin-right:7px}#talk .numbered kbd{display:inline-block}
 .sayNote{margin:8px 2px 0;font-size:15px}.sayNote:empty{display:none}#talk .allow{margin-top:10px;background:none;border:1px solid #ffffff70}#talkEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}#talkEnd p{margin:0 2px;font-size:14px;color:#d6e3ea}#talkOff{margin-left:auto;flex:none}
@@ -81,12 +82,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.26</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.27</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
 <div id="acts" hidden><button id="stance" aria-expanded="false">Stance</button><button id="view" aria-pressed="false">View</button><button id="push">Push</button><button id="grab" aria-pressed="false">Grab</button><button id="jump">Jump</button></div></div>
 <div id="stances" hidden></div>
+<div id="vote" role="alertdialog" aria-labelledby="voteAsk" hidden><p id="voteAsk"></p><p id="voteTally"></p><div><button id="voteYes" type="button"><kbd>Y</kbd>Yes, vote them off</button><button id="voteNo" type="button"><kbd>N</kbd><span>No, keep them</span></button></div></div>
 <div id="talk" role="dialog" aria-label="Chat" hidden><div id="quick"></div><div id="talkEnd"><p id="talkNote"></p><button id="talkOff" type="button">Close</button></div></div>
 <div id="phone" class="away" role="dialog" aria-label="Your phone"><div id="glass" class="onhome">
 <div id="bar"><span id="clock"></span><span id="mini"></span></div>
@@ -99,8 +101,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
  <div id="msgNone"><p>Chat with the people in your castle. Start one, or join a friend’s, to begin.</p><button id="msgGo">Open Friends</button></div>
  <div id="msgOn" hidden><div id="msgLog" role="log" aria-label="Messages"></div><p id="msgOff" hidden>Chat is switched off.</p><div id="msgSay"></div></div>
  <div id="msgHost"><div class="lab">In castles you start, people can use</div><div class="seg" id="msgMode" role="group" aria-label="In castles you start, people can use"></div><p id="msgModeHelp"></p></div>
- <ul id="msgWho"></ul><label class="tick"><input type="checkbox" id="msgShow">Show speech bubbles and messages while I play</label><button id="msgCopy" class="quiet">Copy this chat</button>
- <div class="lab">Staying safe</div><p>Be kind. Don’t share your real name, address, school, phone number or plans to meet. If someone upsets you, mute them or leave, and tell someone you trust.</p><p>Messages go only to the people in your castle. Nothing is saved: they’re gone when you leave, so copy the chat first if you need to show someone.</p></div></section>
+ <ul id="msgWho"></ul><p id="voteHelp" hidden></p><button id="msgLeave" class="quiet" hidden>Leave this castle</button><label class="tick"><input type="checkbox" id="msgShow">Show speech bubbles and messages while I play</label><button id="msgCopy" class="quiet">Copy this chat</button>
+ <div class="lab">Staying safe</div><p>Be kind. Don’t share your real name, address, school, phone number or plans to meet. If someone upsets you, mute them, vote them off or leave, and tell someone you trust.</p><p>Messages go only to the people in your castle. Nothing is saved: they’re gone when you leave, so copy the chat first if you need to show someone.</p></div></section>
 <section class="page" id="app-blower" style="--c:#187f79" hidden><header></header><div class="body">
  <div class="dial"><span id="kpa">0</span> <small>kPa</small></div><div class="mano" id="mano" role="meter" aria-label="Pressure in kPa" aria-valuemin="0" aria-valuemax="2.4" aria-valuenow="0"><i id="safe"></i><u id="work"></u><b id="needle"></b></div><p id="limits"></p>
  <p id="state">Loading…</p><div class="two"><span>How full</span><output id="fullv">0%</output></div><div class="tank"><div id="full"></div></div>
@@ -1113,6 +1115,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Tab'){e.preventDefault();if(!e.repeat){byKeys=true;phone(!phoneOut)}return}
   if(talking){talkKeys(e);return}
   if(phoneKeys(e)||e.target.matches('input[type=text]'))return;
+  if(ballot&&!ballot.hide&&!e.repeat&&(e.code==='KeyY'||e.code==='KeyN')){if(e.code==='KeyN'||ballot.done)notNow();else vote(ballot.pid);return}
   if(e.code==='KeyT'&&!e.repeat){e.preventDefault();if(phoneOut)openApp('messages');else talk(true);return}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump();return}
   if(e.target.matches('input')&&/^Arrow/.test(e.code))return;keys.add(e.code);if(e.repeat)return;
@@ -1163,10 +1166,27 @@ function chatIn(pid,kind,v){
   const text=kind?v:PHRASES[v];if(hushed.has(pid))return;chatLog.push({pid,text,at:new Date()});if(chatLog.length>100)chatLog.shift();
   const seen=phoneOut&&appNow==='messages';if(pid!==net.id&&!seen)unread++;if(COMFY.chat){const b=bodies.find(b=>(b===me?net.id:b.pid)===pid);if(b)bubble(b,text,pid);if(!seen)feed(pid,text)}logRow(chatLog[chatLog.length-1]);badge()}
 function setChat(m,told){if(net.role==='host'||!net.role)hostMode=m;chatMode=net.role?m:0;if(!told){try{localStorage.setItem('castle-chat',m)}catch{}if(net.role==='host')tell(['chat',m])}if(!m){talk(false);hushAll()}chatShow()}
-function endChat(){chatMode=0;chatLog=[];unread=0;locked=false;hushed.clear();$('msgLog').replaceChildren();$('feed').replaceChildren();hushAll();if(talking)talk(false)}
+function endChat(){if(poll)clearTimeout(poll.timer);poll=ballot=null;drawBallot();chatMode=0;chatLog=[];unread=0;locked=false;hushed.clear();$('msgLog').replaceChildren();$('feed').replaceChildren();hushAll();if(talking)talk(false)}
 const hushAll=()=>{for(const b of bodies)unbubble(b)};
-// The host can send someone out. The castle locks behind them, or the same code would let them straight back in.
-function kick(pid){const l=[...net.links.values()].find(l=>l.pid===pid);if(!l||net.role!=='host')return;l.c.send(['out']);setTimeout(()=>l.c.close(),300);locked=true;drop(l);netSay(HUES[pid]+' has been removed, and the castle is locked.');showNet()}
+// Voting someone off: more than half of everybody else has to agree, within 45 seconds. The host's browser counts, one vote at a time.
+// The person it is about is not told until it passes. The castle runs on the host's device, so the host cannot be voted off: leave instead.
+let poll=null,ballot=null;const needed=()=>Math.floor((bodies.length-1)/2)+1,POLL=45000,REST=120000;
+function vote(pid){if(bodies.length<3||pid===0||pid===net.id)return;if(ballot?.pid===pid)ballot.done=true;if(net.role==='host')count(pid,0);else tell(['vote',pid]);drawBallot()}
+function count(pid,by,link){
+  const l=[...net.links.values()].find(l=>l.pid===pid),now=performance.now();if(!l||by===pid||bodies.length<3)return;
+  if(poll?poll.pid!==pid:now<(l.spared||0)){const t='Another vote has just been held. Try again in a couple of minutes.';link?link.c.send(['wait']):say(t);return}
+  if(!poll)poll={pid,by:new Set(),l,timer:setTimeout(()=>endPoll(0),POLL)};poll.by.add(by);tally()}
+function tally(){if(!poll)return;const here=new Set([0,...[...net.links.values()].map(l=>l.pid)]);if(!here.has(poll.pid)||bodies.length<3){endPoll(null);return}for(const v of poll.by)if(!here.has(v))poll.by.delete(v);
+  if(poll.by.size>=needed()){const pid=poll.pid;endPoll(-1);kick(pid,true);return}const m=['poll',poll.pid,poll.by.size,needed()];shout(m,poll.l);hearPoll(m);if(poll.by.has(0)&&ballot)ballot.done=true;drawBallot()}
+function endPoll(how){if(!poll)return;clearTimeout(poll.timer);const {pid,l}=poll;l.spared=performance.now()+REST;poll=null;const m=['poll',pid,how===null?-2:how,1];shout(m,l);hearPoll(m)}
+function hearPoll(d){const pid=num(d[1],1,LINK.max-1),n=num(d[2],-2,LINK.max),need=num(d[3],1,LINK.max);if(pid===null||n===null||need===null||pid===net.id)return;
+  if(n<1){if(ballot?.pid===pid)ballot=null;if(n===-1)say(HUES[pid]+' was voted off');else if(n===0)say('Not enough votes, so '+HUES[pid]+' stays')}
+  else ballot={pid,n,need,done:ballot?.pid===pid&&ballot.done,hide:ballot?.pid===pid&&ballot.hide};drawBallot()}
+function drawBallot(){const b=ballot,on=!!b&&!b.hide;$('vote').hidden=!on;if(!on)return;$('voteAsk').textContent=b.done?'You voted for '+HUES[b.pid]+' to leave.':'Someone wants '+HUES[b.pid]+' to leave. Do you agree?';$('voteTally').textContent=b.n+' of '+b.need+' votes needed';$('voteYes').hidden=b.done;$('voteNo').lastChild.textContent=b.done?'Close':'No, keep them'}
+const notNow=()=>{if(ballot){ballot.hide=true;drawBallot()}};
+$('voteYes').onclick=()=>ballot&&vote(ballot.pid);$('voteNo').onclick=notNow;
+// The host can also send someone out at once. Either way the castle locks behind them, or the same code would let them straight back in.
+function kick(pid,voted){const l=[...net.links.values()].find(l=>l.pid===pid);if(!l||net.role!=='host')return;l.c.send(['out',voted?1:0]);setTimeout(()=>l.c.close(),300);locked=true;drop(l);netSay(HUES[pid]+(voted?' was voted off':' has been removed')+', and the castle is locked.');showNet()}
 
 // --- Speech bubbles, and the last few messages at the edge of the screen
 function bubble(b,text,pid){unbubble(b);const el=make('div','bub',text);el.style.setProperty('--b',coat(pid));$('bubs').append(el);b.bub={el,until:performance.now()+Math.min(1e4,3500+text.length*70)}}
@@ -1205,7 +1225,7 @@ $('talk').onclick=e=>{if(e.target===$('talk'))talk(false)};$('chatBtn').onclick=
 function badge(){const b=$('msgBadge');b.hidden=!unread;b.textContent=unread>9?'9+':unread;b.setAttribute('aria-label',unread+' new')}
 function logRow(m){const box=$('msgLog'),you=m.pid===net.id,p=make('p',you?'you':'');p.style.setProperty('--b',coat(m.pid));if(!you)p.append(make('b','',nameOf(m.pid)));p.append(make('span','',m.text));box.append(p);while(box.children.length>100)box.firstChild.remove();box.scrollTop=1e6}
 MODES.forEach(([t],i)=>{const b=make('button','',t);b.onclick=()=>setChat(i);$('msgMode').append(b)});
-$('msgGo').onclick=()=>openApp('friends');$('msgShow').onchange=e=>{COMFY.chat=e.target.checked;keep();if(!COMFY.chat){hushAll();$('feed').replaceChildren()}};$('msgShow').checked=COMFY.chat;
+$('msgLeave').onclick=()=>{leave();openApp('friends')};$('msgGo').onclick=()=>openApp('friends');$('msgShow').onchange=e=>{COMFY.chat=e.target.checked;keep();if(!COMFY.chat){hushAll();$('feed').replaceChildren()}};$('msgShow').checked=COMFY.chat;
 $('msgCopy').onclick=async()=>{const t=chatLog.map(m=>m.at.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'  '+nameOf(m.pid)+': '+m.text).join('\n');try{await navigator.clipboard.writeText('Inflatable Lab chat, '+new Date().toLocaleDateString()+'\n'+t);$('msgCopy').textContent='Copied'}catch{$('msgCopy').textContent='Couldn’t copy here'}setTimeout(()=>{$('msgCopy').textContent='Copy this chat'},2500)};
 $('lockBtn').onclick=()=>{locked=!locked;netSay(locked?'Locked. Nobody new can join.':'Unlocked. Friends with the code can join.');showNet()};
 function chatShow(){
@@ -1215,7 +1235,10 @@ function chatShow(){
   quick.show();inApp.show();
   $('msgWho').replaceChildren(...bodies.filter(b=>b!==me).map(b=>{const l=make('li'),c=make('span'),n=make('strong','',nameOf(b.pid)),h=make('button','quiet',hushed.has(b.pid)?'Unmute':'Mute');c.style.background=coat(b.pid);h.setAttribute('aria-label',h.textContent+' '+n.textContent);
     h.onclick=()=>{if(!hushed.delete(b.pid)){hushed.add(b.pid);unbubble(b)}chatShow()};l.append(c,n,h);
-    if(host){const r=make('button','quiet','Remove');r.setAttribute('aria-label','Remove '+n.textContent);r.onclick=()=>{if(r.dataset.sure)kick(b.pid);else{r.dataset.sure=1;r.textContent='Sure?';setTimeout(()=>{delete r.dataset.sure;r.textContent='Remove'},4000)}};l.append(r)}return l}));
+    if(host){const r=make('button','quiet','Remove');r.setAttribute('aria-label','Remove '+n.textContent);r.onclick=()=>{if(r.dataset.sure)kick(b.pid);else{r.dataset.sure=1;r.textContent='Sure?';setTimeout(()=>{delete r.dataset.sure;r.textContent='Remove'},4000)}};l.append(r)}
+    else if(b.pid!==0&&bodies.length>2){const r=make('button','quiet','Vote off');r.setAttribute('aria-label','Vote '+n.textContent+' off');r.onclick=()=>{if(r.dataset.sure){delete r.dataset.sure;r.textContent='Voted';r.disabled=true;vote(b.pid)}else{r.dataset.sure=1;r.textContent='Sure?';setTimeout(()=>{if(r.dataset.sure){delete r.dataset.sure;r.textContent='Vote off'}},4000)}};l.append(r)}
+    return l}));
+  $('msgLeave').hidden=!on;$('voteHelp').hidden=!on||bodies.length<2;$('voteHelp').textContent=host?'You can remove anyone. '+(bodies.length>2?'The others can vote someone off too.':''):bodies.length>2?'To vote someone off, more than half of the others have to agree. The host can’t be voted off.':'With only two of you there’s no vote. Leave if you’re not happy.';
   if(phoneOut&&appNow==='messages'){unread=0;badge();$('msgLog').scrollTop=1e6}}
 /* ---------- 9. Playing together ---------- */
 // Browsers link directly to whoever started the castle (WebRTC). A public matchmaking service introduces them by code.
@@ -1313,7 +1336,7 @@ function welcome(c){
   const v=new Int16Array(N*3);for(let i=0;i<v.length;i++)v[i]=Math.max(-32767,Math.min(32767,Math.round(P[i]*M.fine)));const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode(...u.subarray(i,i+4096));s=btoa(s);
   const n=Math.ceil(s.length/12000);for(let i=0;i<n;i++)c.send(['cloth',i,n,s.slice(i*12000,(i+1)*12000)]);
   link.b=arrive(pid);netSay('A friend joined.');showNet()}
-function drop(link){if(!net.links.delete(link.c.peer))return;depart(link.pid);shout(['bye',link.pid]);netSay('A friend left.');showNet()}
+function drop(link){if(!net.links.delete(link.c.peer))return;depart(link.pid);shout(['bye',link.pid]);netSay('A friend left.');tally();showNet()}
 async function join(){
   if(net.role)return;const code=tidy($('codeIn').value);if(code.length!==8){netSay('Codes are 8 letters and numbers, like ABCD-2345.');return}
   if(blocked())return;net.role='guest';net.ready=false;net.code=code;showNet();netSay('Looking for that castle…');
@@ -1350,6 +1373,7 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='air'){const v=num(d[1],0,150),f=num(d[2],.2,1);if(v===null||f===null)return;setAir(v,true);setSpeed(f);if(Array.isArray(d[3])&&d[3].length===NBL){d[3].forEach((n,k)=>{running[k]=!!n});showBlowers()}if(host)shout(d,link);return}
   if(k==='push'){const v=d.slice(1,7).map(n=>num(n,-45,45));if(v.length<6||v.includes(null))return;shove(...v);if(host)shout(d,link);return}
   if(k==='say'){hearSay(d,link);return}
+  if(k==='vote'&&host){if(Number.isInteger(d[1])&&d[1]>0)count(d[1],link.pid,link);return}
   if(host)return; // the rest only ever comes from the host
   if(k==='hi'){
     if(d[1]!==LINK.build){const [ver,place]=String(d[1]).split(' ');if(ver===LINK.build.split(' ')[0]&&place!==PLACE&&(place==='castle'||place==='arena')){netSay('Your friend is on the '+place+'. Going there…');goTo(place,net.code);return}fault(new Error('Your friend has a different version of the game. Both refresh the page and try again.'));leave(true);return}
@@ -1363,7 +1387,9 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='sync'&&net.ready){const g=num(d[1],0,900),o=Array.isArray(d[2])&&d[2].length===own.length?d[2].map(n=>num(n,0,50)):null;if(g!==null&&o&&!o.includes(null)){const more=Math.max(-.4*NBL,Math.min(.4*NBL,g-gas));gas+=more;if(store>=0)store+=more;own.forEach((s,k)=>{s.gas+=(o[k]-s.gas)*.5})}return}
   if(k==='balls'&&net.ready){if(!Array.isArray(d[1])||d[1].length!==balls.length*6)return;const v=d[1].map(n=>num(n,-60,60));if(v.includes(null))return;balls.forEach((o,i)=>{if(o.by===me)return;const [x,y,z,vx,vy,vz]=v.slice(i*6,i*6+6),far=Math.hypot(x-o.x,y-o.y,z-o.z)>1.5?1:.25;o.x+=(x-o.x)*far;o.y+=(y-o.y)*far;o.z+=(z-o.z)*far;o.vx+=(vx-o.vx)*far;o.vy+=(vy-o.vy)*far;o.vz+=(vz-o.vz)*far});return}
   if(k==='chat'){const m=num(d[1],0,2);if(m!==null&&m%1===0)setChat(m,true);return}
-  if(k==='out'){leave(false,'The host has removed you from that castle.');return}
+  if(k==='poll'){hearPoll(d);return}
+  if(k==='wait'){say('Another vote has just been held. Try again in a couple of minutes.');chatShow();return}
+  if(k==='out'){leave(false,d[1]===1?'The others voted for you to leave that castle. You can start your own any time.':'The host has removed you from that castle.');phone(true,'friends');return}
   if(k==='locked'){fault(new Error('That castle is locked. Ask the host to let new people in.'));leave(true);return}
   if(k==='full'){fault(new Error('That castle is full.'));leave(true)}}
 // Friends' bodies obey the same physics here as at home; this only steers them gently back towards where they say they are.
@@ -1409,7 +1435,7 @@ function frame(t){requestAnimationFrame(frame);acc=Math.min(acc+(t-last)/1000,DT
   draw()}
 comfy();hint();self.CASTLE_UP=true;cv.addEventListener('webglcontextlost',()=>sorry('The graphics were interrupted. Refresh the page to carry on.'));
 size();reset();setAir(0);
-if(location.hash==='#test')Object.assign(self,{T:{talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
+if(location.hash==='#test')Object.assign(self,{T:{vote,endPoll,get ballot(){return ballot},talk,sendChat,tidyText,isPrivate,mask,setChat,kick,get chat(){return {mode:chatMode,log:chatLog,talking,unread,locked}},balls,hug,letGo,push,grab,inCave,goTo,sway,VOL,get ups(){return ups},phone,openApp,COMFY,comfy,look3,phoneBar,lookFrom,mingle,setAir,net,host,join,leave,hear,get level(){return level},homeOf:i=>homeOf[i],bodies,newBody,newAvatar,COATS,setStance,stand,leap,findWall,view,STANCES,PARTS,leaks:LEAKS,M,own,pipes,running,CORE,deckY,makeSound,heard,MIX,ears,get taut(){return taut},step,draw,me,P,Q,R0,N,E,W,chambers,edges,lay,jump,setAir,stick,VFULL,skinMass,set gas(v){gas=v},set flow(v){FLOWMAX=v},set speed(v){setSpeed(v)},set gasT(v){for(const s of own)s.gas=v},set sub(v){passes=v},get s(){return {gas,vol,gauge:steady,rescues,tube:pipes[0].vol/pipes[0].rest,gaugeT:pipes[0].gauge,raw:gauge,flow,share,reachP}},look(y,p){yaw=y;pitch=p}}});
 else requestAnimationFrame(frame);
 </script></body></html>
 
