@@ -60,6 +60,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 .bub{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,62vw);background:#fffdf6;color:#16242b;border:3px solid var(--b);border-radius:18px;padding:7px 13px 8px;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere;transform-origin:50% 100%;visibility:hidden}
 .bub::before,.bub::after{content:"";position:absolute;left:50%;border:solid transparent;border-bottom:0}.bub::before{top:100%;margin-left:-10px;border-width:12px 10px 0;border-top-color:var(--b)}.bub::after{top:calc(100% - 1px);margin-left:-6px;border-width:8px 6px 0;border-top-color:#fffdf6}
 #feed{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:start;max-width:min(360px,56vw)}#feed p{margin:0;background:#102a3cd9;border-radius:12px;padding:6px 12px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}#feed b::before,#msgLog b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--b);margin-right:6px}
+#feed .news{background:#eef6f8f2;color:#12313a}#msgLog .news{align-self:center;background:none;font-size:.86em;font-weight:600;color:#4c5a5e;padding:2px 8px}
 #talk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;touch-action:pan-y;background:#102a3cf2;border-radius:18px;padding:12px;pointer-events:auto}
 #vote{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 50px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:#102a3cf2;border-radius:18px;padding:12px 16px 14px;text-align:center;pointer-events:auto}#vote p{margin:0 0 4px;font-weight:600}#voteTally{font-weight:400!important;font-size:15px;color:#d6e3ea}#vote div{display:flex;gap:9px;justify-content:center;margin-top:10px}#vote button{background:#2b5a7a;border-radius:13px;min-height:48px;padding:7px 17px}#vote button:active{background:#39799c}#vote kbd{font:600 13px system-ui;border:1px solid #ffffff80;border-radius:6px;padding:0 6px;margin-right:8px}@media(hover:none){#vote kbd{display:none}#vote{top:calc(max(10px,env(safe-area-inset-top)) + 96px)}}@media(hover:none) and (max-height:480px){#vote{top:calc(max(10px,env(safe-area-inset-top)) + 34px)}}
 .sayRow{display:flex;gap:8px}.sayRow input{flex:1;min-width:0;height:50px;border-radius:14px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:500 17px system-ui;padding:0 14px;user-select:text;-webkit-user-select:text}#talk button{background:#2b5a7a;border-radius:13px;min-height:46px;padding:7px 13px}#talk button:active{background:#39799c}#talk .sayRow button{background:#3d8f3f;min-width:78px}
@@ -82,13 +83,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.27</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.28</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
 <div id="acts" hidden><button id="stance" aria-expanded="false">Stance</button><button id="view" aria-pressed="false">View</button><button id="push">Push</button><button id="grab" aria-pressed="false">Grab</button><button id="jump">Jump</button></div></div>
 <div id="stances" hidden></div>
-<div id="vote" role="alertdialog" aria-labelledby="voteAsk" hidden><p id="voteAsk"></p><p id="voteTally"></p><div><button id="voteYes" type="button"><kbd>Y</kbd>Yes, vote them off</button><button id="voteNo" type="button"><kbd>N</kbd><span>No, keep them</span></button></div></div>
+<div id="vote" role="alertdialog" aria-labelledby="voteAsk" hidden><p id="voteAsk"></p><p id="voteTally"></p><div><button id="voteYes" type="button"><kbd>Y</kbd><span>Yes, vote them off</span></button><button id="voteNo" type="button"><kbd>N</kbd><span>No, keep them</span></button></div></div>
 <div id="talk" role="dialog" aria-label="Chat" hidden><div id="quick"></div><div id="talkEnd"><p id="talkNote"></p><button id="talkOff" type="button">Close</button></div></div>
 <div id="phone" class="away" role="dialog" aria-label="Your phone"><div id="glass" class="onhome">
 <div id="bar"><span id="clock"></span><span id="mini"></span></div>
@@ -877,7 +878,7 @@ function stand(k){ // the player's own change of stance
   const ok=setStance(me,k);say(ok?'':'Move closer to an upright wall first');
   if(ok){turn=k==='wall'?[me.face,-.12]:k==='laid'?[yaw,.75]:k==='stand'?null:[yaw,Math.min(pitch,-.05)]}
   document.querySelectorAll('#stances button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===me.stance));return ok}
-let sayT=0;function say(t){$('note').textContent=t;$('note').hidden=!t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>{$('note').hidden=true},3500)}
+let sayT=0;function say(t,ms=3500){$('note').textContent=t;$('note').hidden=!t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>{$('note').hidden=true},ms)}
 function grab(){const o=reachable3(me);if(me.hug){letGo(me);say('')}else if(!held&&o){hug(me,o);say('')}else if(held)held=null;else{const h=aim(3);if(h)held={n:near(h.point,.3).map(([i,w])=>[i,w,P[i]-h.point.x,P[i+1]-h.point.y,P[i+2]-h.point.z]),d:h.distance}}$('grab').setAttribute('aria-pressed',!!held||!!me.hug)}
 function pull(){camera.getWorldDirection(dir);const e=lookFrom(me),x=e.x+dir.x*held.d,y=e.y+dir.y*held.d,z=e.z+dir.z*held.d,c=v=>Math.max(-.05,Math.min(.05,v));
   for(const [i,w,a,b,e] of held.n){P[i]+=c(x+a-P[i])*w*.5;P[i+1]+=c(y+b-P[i+1])*w*.5;P[i+2]+=c(z+e-P[i+2])*w*.5}
@@ -1115,7 +1116,7 @@ addEventListener('keydown',e=>{
   if(e.code==='Tab'){e.preventDefault();if(!e.repeat){byKeys=true;phone(!phoneOut)}return}
   if(talking){talkKeys(e);return}
   if(phoneKeys(e)||e.target.matches('input[type=text]'))return;
-  if(ballot&&!ballot.hide&&!e.repeat&&(e.code==='KeyY'||e.code==='KeyN')){if(e.code==='KeyN'||ballot.done)notNow();else vote(ballot.pid);return}
+  if((again||ballot&&!ballot.hide)&&!e.repeat&&(e.code==='KeyY'||e.code==='KeyN')){if(e.code==='KeyN'||!again&&ballot.done)notNow();else agree();return}
   if(e.code==='KeyT'&&!e.repeat){e.preventDefault();if(phoneOut)openApp('messages');else talk(true);return}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump();return}
   if(e.target.matches('input')&&/^Arrow/.test(e.code))return;keys.add(e.code);if(e.repeat)return;
@@ -1182,11 +1183,18 @@ function endPoll(how){if(!poll)return;clearTimeout(poll.timer);const {pid,l}=pol
 function hearPoll(d){const pid=num(d[1],1,LINK.max-1),n=num(d[2],-2,LINK.max),need=num(d[3],1,LINK.max);if(pid===null||n===null||need===null||pid===net.id)return;
   if(n<1){if(ballot?.pid===pid)ballot=null;if(n===-1)say(HUES[pid]+' was voted off');else if(n===0)say('Not enough votes, so '+HUES[pid]+' stays')}
   else ballot={pid,n,need,done:ballot?.pid===pid&&ballot.done,hide:ballot?.pid===pid&&ballot.hide};drawBallot()}
-function drawBallot(){const b=ballot,on=!!b&&!b.hide;$('vote').hidden=!on;if(!on)return;$('voteAsk').textContent=b.done?'You voted for '+HUES[b.pid]+' to leave.':'Someone wants '+HUES[b.pid]+' to leave. Do you agree?';$('voteTally').textContent=b.n+' of '+b.need+' votes needed';$('voteYes').hidden=b.done;$('voteNo').lastChild.textContent=b.done?'Close':'No, keep them'}
-const notNow=()=>{if(ballot){ballot.hide=true;drawBallot()}};
-$('voteYes').onclick=()=>ballot&&vote(ballot.pid);$('voteNo').onclick=notNow;
+function drawBallot(){const b=ballot,on=!!again||!!b&&!b.hide;$('vote').hidden=!on;if(!on)return;$('voteYes').lastChild.textContent=again?'Rejoin':'Yes, vote them off';
+  if(again){$('voteAsk').textContent='You’ve lost connection to the castle.';$('voteTally').textContent='Want to go back in?';$('voteYes').hidden=false;$('voteNo').lastChild.textContent='Stay on my own';return}
+  $('voteAsk').textContent=b.done?'You voted for '+HUES[b.pid]+' to leave.':'Someone wants '+HUES[b.pid]+' to leave. Do you agree?';$('voteTally').textContent=b.n+' of '+b.need+' votes needed';$('voteYes').hidden=b.done;$('voteNo').lastChild.textContent=b.done?'Close':'No, keep them'}
+// Who has come and gone. Leaving on purpose and dropping out are told apart.
+const NEWS=['left','lost connection','was removed by the host',''];
+function news(pid,text){if(!text)return;const l=feed(pid,text);l.className='news';const p=make('p','news',nameOf(pid)+' '+text);chatLog.push({pid,text:'('+text+')',at:new Date()});$('msgLog').append(p);$('msgLog').scrollTop=1e6;netSay(nameOf(pid)+' '+text+'.')}
+// Lost the castle by accident? Offer the way back in, with the code already known.
+let again='';const lostIt=code=>{again=code;drawBallot()},rejoin=()=>{const c=again;again='';drawBallot();$('codeIn').value=pretty(c);phone(true,'friends');join()};
+const notNow=()=>{if(again){again='';drawBallot()}else if(ballot){ballot.hide=true;drawBallot()}};
+const agree=()=>again?rejoin():ballot&&vote(ballot.pid);$('voteYes').onclick=agree;$('voteNo').onclick=notNow;
 // The host can also send someone out at once. Either way the castle locks behind them, or the same code would let them straight back in.
-function kick(pid,voted){const l=[...net.links.values()].find(l=>l.pid===pid);if(!l||net.role!=='host')return;l.c.send(['out',voted?1:0]);setTimeout(()=>l.c.close(),300);locked=true;drop(l);netSay(HUES[pid]+(voted?' was voted off':' has been removed')+', and the castle is locked.');showNet()}
+function kick(pid,voted){const l=[...net.links.values()].find(l=>l.pid===pid);if(!l||net.role!=='host')return;l.c.send(['out',voted?1:0]);setTimeout(()=>l.c.close(),300);locked=true;drop(l,voted?3:2);netSay(HUES[pid]+(voted?' was voted off':' has been removed')+', and the castle is locked.');showNet()}
 
 // --- Speech bubbles, and the last few messages at the edge of the screen
 function bubble(b,text,pid){unbubble(b);const el=make('div','bub',text);el.style.setProperty('--b',coat(pid));$('bubs').append(el);b.bub={el,until:performance.now()+Math.min(1e4,3500+text.length*70)}}
@@ -1196,7 +1204,7 @@ function drawBubbles(now){for(const b of bodies){const s=b.bub;if(!s)continue;if
   const far=camera.position.distanceTo(bubAt.copy(b.look.head.position));bubAt.y+=.2;bubAt.project(camera);const on=bubAt.z<1&&far<45&&!(b===me&&!outside)&&Math.abs(bubAt.x)<1.25&&bubAt.y>-1.2;s.el.style.visibility=on?'visible':'hidden';if(!on)continue;
   const w=s.el.offsetWidth/2,h=s.el.offsetHeight,k=Math.max(.72,Math.min(1.05,1.15-far*.025)),x=Math.max(w*k+8,Math.min(innerWidth-w*k-8,(bubAt.x+1)/2*innerWidth)),y=Math.max(h*k+20,(1-bubAt.y)/2*innerHeight);
   s.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) translateY(-10px) scale(${k.toFixed(3)})`}}
-function feed(pid,text){const l=make('p'),n=make('b','',nameOf(pid));n.style.setProperty('--b',coat(pid));l.append(n,' '+text);$('feed').append(l);while($('feed').children.length>4)$('feed').firstChild.remove();setTimeout(()=>l.remove(),9000)}
+function feed(pid,text){const l=make('p'),n=make('b','',nameOf(pid));n.style.setProperty('--b',coat(pid));l.append(n,' '+text);$('feed').append(l);while($('feed').children.length>4)$('feed').firstChild.remove();setTimeout(()=>l.remove(),9000);return l}
 
 // --- The same controls in the quick bar and in the Messages app
 function composer(box,done){
@@ -1283,7 +1291,7 @@ async function byServer(s,where,code,found){
 function line(dc,pc,id){
   const on={},fire=(k,v)=>{for(const f of on[k]||[])f(v)};let ended=false;const end=()=>{if(!ended){ended=true;fire('close');setTimeout(()=>pc.close(),100)}};
   dc.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>65536)return;let d;try{d=JSON.parse(e.data)}catch{return}fire('data',d)};dc.onclose=end;dc.onopen=()=>fire('open');
-  pc.addEventListener('connectionstatechange',()=>{if(/failed|closed/.test(pc.connectionState))end()});if(dc.readyState==='open')queueMicrotask(()=>fire('open'));
+  pc.addEventListener('connectionstatechange',()=>{if(pc.connectionState==='failed')fire('error');if(/failed|closed/.test(pc.connectionState))end()});if(dc.readyState==='open')queueMicrotask(()=>fire('open'));
   return {peer:id,get open(){return dc.readyState==='open'},send(m){if(dc.readyState==='open')dc.send(JSON.stringify(m))},on(k,f){(on[k]||=[]).push(f)},close(){setTimeout(()=>{dc.close();pc.close()},60);end()}}}
 const gathered=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();let quiet;setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')r()});pc.addEventListener('icecandidate',e=>{if(e.candidate&&!/ typ host/.test(e.candidate.candidate)){clearTimeout(quiet);quiet=setTimeout(r,500)}})}); // enough ways to reach us, or time's up
 async function byRelays(s,code,found){
@@ -1322,33 +1330,36 @@ function fault(e){netSay(TROUBLE[e.type]||TROUBLE[e.message]||(e.type?'The link 
 function newCode(){const a=crypto.getRandomValues(new Uint32Array(8));return [...a].map(v=>LETTERS[v%LETTERS.length]).join('')}
 const blocked=()=>{if(/claude/.test(location.hostname)){netSay('Playing together is blocked on this Claude page. It works from your own site.');return true}if(!self.RTCPeerConnection){netSay(TROUBLE['browser-incompatible']);return true}};
 async function host(){
-  if(net.role||blocked())return;net.role='host';net.id=0;chatMode=hostMode;locked=false;showNet();netSay('Getting a code…');const code=newCode(),s=introduce(code,c=>setTimeout(()=>{if(net.peer===s&&c.open)welcome(c);else c.close()},300)),t=setTimeout(()=>{if(net.peer===s&&!net.code)netSay('Still trying. One of the services is slow to answer…')},7000);
+  if(net.role||blocked())return;again='';drawBallot();net.role='host';net.id=0;chatMode=hostMode;locked=false;showNet();netSay('Getting a code…');const code=newCode(),s=introduce(code,c=>setTimeout(()=>{if(net.peer===s&&c.open)welcome(c);else c.close()},300)),t=setTimeout(()=>{if(net.peer===s&&!net.code)netSay('Still trying. One of the services is slow to answer…')},7000);
   try{await s.ready;if(net.peer!==s)return;net.code=code;me.pid=0;paint(me,0);netSay('Ready. Send friends this code, and keep this page open.');showNet()}
   catch(e){if(net.peer===s){leave(true);fault({type:'network'})}}finally{clearTimeout(t)}}
 function welcome(c){
   const used=new Set([0,...[...net.links.values()].map(l=>l.pid)]);let pid=1;while(used.has(pid))pid++;
   if(locked){c.send(['locked']);setTimeout(()=>c.close(),500);return}
   if(pid>=LINK.max){c.send(['full']);setTimeout(()=>c.close(),500);return}
-  const link={c,pid,b:null,seen:performance.now(),n:0,t:0};net.links.set(c.peer,link);
-  c.on('data',d=>{if(net.links.get(c.peer)!==link)return;link.seen=performance.now();if(performance.now()-link.t>1000){link.t=performance.now();link.n=0}if(++link.n>80)return;hear(d,link)}); // a flood from one player is ignored
-  c.on('close',()=>drop(link));c.on('error',()=>drop(link));
+  const link={c,pid,b:null,heard:true,quiet:0,in:false,n:0,t:0};net.links.set(c.peer,link);
+  c.on('data',d=>{if(net.links.get(c.peer)!==link)return;link.heard=true;if(performance.now()-link.t>1000){link.t=performance.now();link.n=0}if(++link.n>80&&d?.[0]!=='bye')return;hear(d,link)}); // a flood from one player is ignored
+  c.on('close',()=>drop(link,dozed()?1:0));c.on('error',()=>drop(link,1));
   c.send(['hi',LINK.build,pid,level,SPEED,gas,steady,added,taut,cut,own.map(s=>r2(s.gas)),running.map(Number)]);c.send(['chat',chatMode]);
   const v=new Int16Array(N*3);for(let i=0;i<v.length;i++)v[i]=Math.max(-32767,Math.min(32767,Math.round(P[i]*M.fine)));const u=new Uint8Array(v.buffer);let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode(...u.subarray(i,i+4096));s=btoa(s);
   const n=Math.ceil(s.length/12000);for(let i=0;i<n;i++)c.send(['cloth',i,n,s.slice(i*12000,(i+1)*12000)]);
-  link.b=arrive(pid);netSay('A friend joined.');showNet()}
-function drop(link){if(!net.links.delete(link.c.peer))return;depart(link.pid);shout(['bye',link.pid]);netSay('A friend left.');tally();showNet()}
+  link.b=arrive(pid);showNet()}
+let beatAt=performance.now(),wokeAt=-1e9;const dozed=()=>performance.now()-beatAt>5000||performance.now()-wokeAt<3000; // this device was asleep a moment ago, so anyone missing now was cut off
+function drop(link,why){if(!net.links.delete(link.c.peer))return;depart(link.pid);shout(['bye',link.pid,link.in?why:3]);if(link.in)news(link.pid,NEWS[why]);tally();showNet()} // why: 0 left, 1 lost connection, 2 removed, 3 already told
 async function join(){
   if(net.role)return;const code=tidy($('codeIn').value);if(code.length!==8){netSay('Codes are 8 letters and numbers, like ABCD-2345.');return}
-  if(blocked())return;net.role='guest';net.ready=false;net.code=code;showNet();netSay('Looking for that castle…');
+  if(blocked())return;again='';drawBallot();net.role='guest';net.ready=false;net.code=code;showNet();netSay('Looking for that castle…');
   const s=introduce(code,(c,way)=>{ // whichever way in opens first is the one we use
-    if(net.peer!==s||s.won){c.close();return}s.won=c;net.up=c;c.on('data',d=>{if(net.up===c)hear(d,null)});c.on('close',()=>{if(net.up===c)leave(false,net.ready?'The link to the castle’s host has ended. You’re back on your own.':'The link dropped. Press Join to try again.')});
+    if(net.peer!==s||s.won){c.close();return}s.won=c;net.up=c;c.on('data',d=>{if(net.up===c){net.heard=true;hear(d,null)}});const lost=()=>{if(net.up===c)cutOff()};c.on('error',lost);c.on('close',()=>{if(net.up!==c)return;if(net.ready)ended();else leave(false,'The link dropped. Press Join to try again.')});
     setTimeout(()=>s.tidy(way==='server'?'relay':'server'),50);began=performance.now();netSay('Found it. Joining…')});
   let began=performance.now(),said=false;const watch=setInterval(()=>{if(net.peer!==s||net.ready){clearInterval(watch);return}const age=performance.now()-began,end=type=>{clearInterval(watch);fault({type})};
     if(s.won){if(age>25000)end('webrtc');return}if(age>8000&&!said){said=true;netSay('Still looking. Trying other ways in…')}
     if(s.none>1&&!s.met&&age>15000)end('peer-unavailable');else if(age>45000)end(s.met?'webrtc':'peer-unavailable')},500);
   s.ready.catch(()=>{if(net.peer===s&&!s.won){clearInterval(watch);fault({type:'network'})}})}
-function leave(quiet,why){
-  const p=net.peer,up=net.up;endChat();net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
+const ended=()=>leave(false,'The host closed the castle. You’re back on your own.');
+function cutOff(){const code=net.code,was=net.ready;leave(true,'',true);netSay('You’ve lost connection to the castle.');if(was){say('');lostIt(code)}else netSay('The link dropped. Press Join to try again.')}
+function leave(quiet,why,lost){
+  const p=net.peer,up=net.up;if(net.role==='host')shout(['end']);else if(net.ready&&up?.open)up.send(['bye',lost?1:0]);if(!quiet)say(why||(net.role==='host'?'You closed the castle':'You left the castle'),6000);endChat();net.role=net.peer=net.up=null;net.links.clear();net.code='';net.ready=false;for(const b of [...bodies])if(b!==me)depart(b.pid);
   const c=up;if(p)setTimeout(()=>{c?.close();p.destroy();p.off.link?.()},50);paint(me,0);showNet();if(!quiet)netSay(why||'You left.')}
 function paint(b,i){if(b.look)scene.remove(b.look.g);b.look=newAvatar(COATS[i%COATS.length])}
 function arrive(pid){const old=bodies.find(b=>b!==me&&b.pid===pid);if(old)return old;const [x,z]=spawnAt(pid),b=newBody(x,z);b.pid=pid;b.net={x,y:0,z,vx:0,vy:0,vz:0,face:0,at:performance.now()};paint(b,pid);bodies.push(b);showNet();return b}
@@ -1373,6 +1384,8 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='air'){const v=num(d[1],0,150),f=num(d[2],.2,1);if(v===null||f===null)return;setAir(v,true);setSpeed(f);if(Array.isArray(d[3])&&d[3].length===NBL){d[3].forEach((n,k)=>{running[k]=!!n});showBlowers()}if(host)shout(d,link);return}
   if(k==='push'){const v=d.slice(1,7).map(n=>num(n,-45,45));if(v.length<6||v.includes(null))return;shove(...v);if(host)shout(d,link);return}
   if(k==='say'){hearSay(d,link);return}
+  if(host&&k==='ready'){if(!link.in){link.in=true;news(link.pid,'joined');shout(['came',link.pid],link)}return}
+  if(host&&k==='bye'){link.c.close();drop(link,d[1]===1?1:0);return}
   if(k==='vote'&&host){if(Number.isInteger(d[1])&&d[1]>0)count(d[1],link.pid,link);return}
   if(host)return; // the rest only ever comes from the host
   if(k==='hi'){
@@ -1382,8 +1395,11 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='cloth'&&net.start){const i=num(d[1],0,39),n=num(d[2],1,40);if(i===null||n===null||typeof d[3]!=='string'||d[3].length>12000)return;parts[i]=d[3];if(parts.filter(Boolean).length<n)return;
     const s=atob(parts.join(''));parts=[];if(s.length!==N*6)return;const u=new Uint8Array(s.length);for(let j=0;j<u.length;j++)u[j]=s.charCodeAt(j);const a=new Int16Array(u.buffer);for(let j=0;j<a.length;j++)P[j]=a[j]/M.fine;Q.set(P);
     const [,lv,fl,g,st,ad,ta,cu,og,on]=net.start;gas=g;own.forEach((s,k)=>{s.gas=og[k]});on.forEach((v,k)=>{running[k]=v});showBlowers();steady=gauge=st;added=ad;weighed=-1;taut=ta;cut=cu;cutAt=-1;store=-1;setAir(lv,true);setSpeed(fl);held=null;
-    net.ready=true;netSay('You’re in!');showNet();return}
-  if(k==='bye'){const p=num(d[1],1,LINK.max);if(p!==null){depart(p);netSay('A friend left.')}return}
+    net.ready=true;tell(['ready']);say('You’re in! You’re '+HUES[net.id%6]+'.',6000);netSay('You’re in!');showNet();return}
+  if(k==='bye'){const p=num(d[1],1,LINK.max-1),w=num(d[2],0,3);if(p!==null&&p!==net.id){depart(p);news(p,NEWS[w])}return}
+  if(k==='came'){const p=num(d[1],1,LINK.max-1);if(p!==null&&p!==net.id)news(p,'joined');return}
+  if(k==='end'){ended();return}
+  if(k==='cut'){cutOff();return}
   if(k==='sync'&&net.ready){const g=num(d[1],0,900),o=Array.isArray(d[2])&&d[2].length===own.length?d[2].map(n=>num(n,0,50)):null;if(g!==null&&o&&!o.includes(null)){const more=Math.max(-.4*NBL,Math.min(.4*NBL,g-gas));gas+=more;if(store>=0)store+=more;own.forEach((s,k)=>{s.gas+=(o[k]-s.gas)*.5})}return}
   if(k==='balls'&&net.ready){if(!Array.isArray(d[1])||d[1].length!==balls.length*6)return;const v=d[1].map(n=>num(n,-60,60));if(v.includes(null))return;balls.forEach((o,i)=>{if(o.by===me)return;const [x,y,z,vx,vy,vz]=v.slice(i*6,i*6+6),far=Math.hypot(x-o.x,y-o.y,z-o.z)>1.5?1:.25;o.x+=(x-o.x)*far;o.y+=(y-o.y)*far;o.z+=(z-o.z)*far;o.vx+=(vx-o.vx)*far;o.vy+=(vy-o.vy)*far;o.vz+=(vz-o.vz)*far});return}
   if(k==='chat'){const m=num(d[1],0,2);if(m!==null&&m%1===0)setChat(m,true);return}
@@ -1403,11 +1419,16 @@ function guide(b){
 function personalSpace(){for(const b of bodies)if(b!==me&&Math.abs(b.y-me.y)<1.1){const x=me.x-b.x,z=me.z-b.z,d=Math.hypot(x,z)||.01;if(d<.5){const k=(.5-d)*5*DT;me.vx+=x/d*k*8;me.vz+=z/d*k*8}}}
 let syncAt=0,ballsAt=0;
 function mingle(now){if(!net.role)return;if(now-net.sent>66)sendMove(now);
-  if(net.role==='host'){if(now-syncAt>3000){syncAt=now;shout(['sync',r2(gas),own.map(s=>r2(s.gas))])}if(balls.length&&now-ballsAt>110){ballsAt=now;shout(['balls',balls.flatMap(o=>[o.x,o.y,o.z,o.vx,o.vy,o.vz].map(r2))])}for(const l of [...net.links.values()])if(now-l.seen>25000){l.c.close();drop(l)}}}
+  if(net.role==='host'){if(now-syncAt>3000){syncAt=now;shout(['sync',r2(gas),own.map(s=>r2(s.gas))])}if(balls.length&&now-ballsAt>110){ballsAt=now;shout(['balls',balls.flatMap(o=>[o.x,o.y,o.z,o.vx,o.vy,o.vz].map(r2))])}}}
+// A quiet tick every second, even with the page in the background, so that silence means trouble. Only seconds when this page was awake are counted.
+let ticks=0,quietFor=0;setInterval(()=>{const now=performance.now();if(now-beatAt>5000)wokeAt=now;beatAt=now;if(!net.role){quietFor=0;return}if(++ticks%2===0)tell(['hb']);
+  if(net.role==='host'){for(const l of [...net.links.values()]){l.quiet=l.heard?0:l.quiet+1;l.heard=false;if(l.quiet>25){l.c.send(['cut']);setTimeout(()=>l.c.close(),500);drop(l,1)}}return}
+  if(!net.ready)return;const was=quietFor;quietFor=net.heard?0:quietFor+1;net.heard=false;if(quietFor===6)say('Connection trouble. Trying to get back to your friends…',6e4);else if(was>5&&!quietFor)say('You’re back with your friends');else if(quietFor>25)cutOff()},1000);
+addEventListener('offline',()=>{if(net.role)say('Your internet connection has dropped',8000)});
 $('hostBtn').onclick=host;$('joinBtn').onclick=join;$('leaveBtn').onclick=()=>leave();
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
 $('copyBtn').onclick=async()=>{const link=location.href.split(/[?#]/)[0]+'?place='+PLACE+'#'+pretty(net.code);try{await navigator.clipboard.writeText(link);netSay('Link copied. It opens the page with the code filled in.')}catch{netSay('Couldn’t copy. Read the code out instead.')}};
-addEventListener('pagehide',()=>{net.up?.close();net.peer?.destroy()});
+addEventListener('pagehide',()=>{if(net.role==='host')shout(['end']);else if(net.up?.open)net.up.send(['bye']);net.up?.close();net.peer?.destroy()});
 if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();phone(true,'friends');netSay('Press Join when you’re ready.');let auto=null;try{auto=sessionStorage.getItem('castle-join');sessionStorage.removeItem('castle-join')}catch{}if(auto)setTimeout(join,0)}
 showNet();
 
