@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffcf4d;outline-offse
 .two{display:flex;justify-content:space-between;font-weight:650;margin-top:14px}
 #codeIn{width:100%;height:54px;margin-top:6px;border-radius:15px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:700 1.4em system-ui;letter-spacing:2px;text-align:center;text-transform:uppercase;user-select:text;-webkit-user-select:text}
 #code{display:block;font:750 2.1em/1.2 system-ui;letter-spacing:1px;text-align:center;margin-top:8px;user-select:text;-webkit-user-select:text}
-#who{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}#who li{display:flex;align-items:center;gap:7px;background:#ebe5d8;border-radius:20px;padding:5px 13px 5px 7px;font-weight:600;font-size:.92em}#who span{width:20px;height:20px;border-radius:50%}
+.whos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}.whos li{display:flex;align-items:center;gap:7px;background:#ebe5d8;border-radius:20px;padding:5px 13px 5px 7px;font-weight:600;font-size:.92em}.whos span{width:20px;height:20px;border-radius:50%}
 dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-size:.96em}dt{font-weight:700}dd{margin:0}
 #units{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}#units button{margin:0;padding:0;min-height:44px;background:#e4ded0;color:#1c2a30}#units [aria-pressed=true]{background:var(--c);color:#fff}.body button:disabled{opacity:.6;cursor:default}
 #stow{background:#15191d;color:#dfe6ea;border-radius:0;min-height:46px;width:100%;font-size:.94em;flex:none}
@@ -61,8 +61,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 .bub::before,.bub::after{content:"";position:absolute;left:50%;border:solid transparent;border-bottom:0}.bub::before{top:100%;margin-left:-10px;border-width:12px 10px 0;border-top-color:var(--b)}.bub::after{top:calc(100% - 1px);margin-left:-6px;border-width:8px 6px 0;border-top-color:#fffdf6}
 #feed{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:start;max-width:min(360px,56vw)}#feed p{margin:0;background:#102a3cd9;border-radius:12px;padding:6px 12px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}#feed b::before,#msgLog b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--b);margin-right:6px}
 #feed .news{background:#eef6f8f2;color:#12313a}#msgLog .news{align-self:center;background:none;font-size:.86em;font-weight:600;color:#4c5a5e;padding:2px 8px}
-#palList{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:9px}#palList li{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:3px 10px;min-height:46px}#palList i{width:13px;height:13px;border-radius:50%;background:#b9b2a0}#palList .on i{background:#1d8a3f}#palList strong{display:block;line-height:1.2;overflow-wrap:anywhere}#palList small{font-size:.84em;color:#4c5a5e}#palList button{width:auto;margin:0;min-height:44px;padding:6px 14px}#palList input{width:100%;height:44px;border-radius:12px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:600 16px system-ui;padding:0 11px;user-select:text;-webkit-user-select:text}
-#who li{flex-wrap:wrap}#who li button{white-space:nowrap;width:auto;margin:0 -7px 0 4px;min-height:36px;padding:3px 12px;font-size:.92em}
+#palList{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:9px}#palList li{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:3px 10px;min-height:46px}#palList i{width:13px;height:13px;border-radius:50%;background:#b9b2a0}#palList .on i{background:#1d8a3f}#palList strong{display:block;line-height:1.2;overflow-wrap:anywhere}#palList small{font-size:.84em;color:#4c5a5e}#palList button{width:auto;margin:0;min-height:44px;padding:6px 14px}#palList input{width:100%;height:44px;border-radius:12px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:600 16px system-ui;padding:0 11px;user-select:text;-webkit-user-select:text}
+.whos li{flex-wrap:wrap}.whos li button{white-space:nowrap;width:auto;margin:0 -7px 0 4px;min-height:36px;padding:3px 12px;font-size:.92em}
 #talk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;touch-action:pan-y;background:#102a3cf2;border-radius:18px;padding:12px;pointer-events:auto}
 #vote{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 50px);transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100vw - 28px));background:#102a3cf2;border-radius:18px;padding:12px 16px 14px;text-align:center;pointer-events:auto}#vote p{margin:0 0 4px;font-weight:600}#voteTally{font-weight:400!important;font-size:15px;color:#d6e3ea}#vote div{display:flex;gap:9px;justify-content:center;margin-top:10px}#vote button{background:#2b5a7a;border-radius:13px;min-height:48px;padding:7px 17px}#vote button:active{background:#39799c}#vote kbd{font:600 13px system-ui;border:1px solid #ffffff80;border-radius:6px;padding:0 6px;margin-right:8px}@media(hover:none){#vote kbd{display:none}#vote{top:calc(max(10px,env(safe-area-inset-top)) + 96px)}}@media(hover:none) and (max-height:480px){#vote{top:calc(max(10px,env(safe-area-inset-top)) + 34px)}}
 .sayRow{display:flex;gap:8px}.sayRow input{flex:1;min-width:0;height:50px;border-radius:14px;border:2px solid #b9b2a0;background:#fff;color:#142632;font:500 17px system-ui;padding:0 14px;user-select:text;-webkit-user-select:text}#talk button{background:#2b5a7a;border-radius:13px;min-height:46px;padding:7px 13px}#talk button:active{background:#39799c}#talk .sayRow button{background:#3d8f3f;min-width:78px}
@@ -85,7 +85,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.29</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.30</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -97,13 +97,17 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:8px 0;font-si
 <div id="bar"><span id="clock"></span><span id="mini"></span></div>
 <div id="home"></div>
 <section class="page" id="app-places" style="--c:#a83c80" hidden><header></header><div class="body" id="spots"></div></section>
-<section class="page" id="app-friends" style="--c:#c9432f" hidden><header></header><div class="body">
- <div id="pals" hidden><div class="lab">Your friends</div><ul id="palList"></ul></div>
- <div id="netHost"><button id="hostBtn">Start a castle</button><p>You’ll get a code to give your friends.</p></div><div id="netIn" hidden><div id="codeBox"><p>Your code</p><output id="code"></output><button id="copyBtn">Copy link</button></div><ul id="who"></ul><p id="crowd"></p><button id="lockBtn" class="quiet" hidden>Lock the castle</button><button id="leaveBtn" class="quiet">Leave</button></div><p id="netState" role="status"></p>
+<section class="page" id="app-together" style="--c:#4355b8" hidden><header></header><div class="body">
+ <div id="netHost"><button id="hostBtn">Start a castle</button><p>You’ll get a code to give your friends.</p></div><div id="netIn" hidden><div id="codeBox"><p>Your code</p><output id="code"></output><button id="copyBtn">Copy link</button></div><ul id="who" class="whos"></ul><p id="crowd"></p><button id="lockBtn" class="quiet" hidden>Lock the castle</button><button id="leaveBtn" class="quiet">Leave</button></div><p id="netState" role="status"></p>
  <div id="netJoin"><label for="codeIn">Join with a code</label><input id="codeIn" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button id="joinBtn">Join</button><p>You link straight to each other, so the people you play with could find your internet address. Only share codes with people you trust.</p></div>
- <div id="palSet"><p id="palNone">Play with someone once using a code, then tap Add next to their name here. After that you can jump in without one. It’s also how you link your own phone, tablet and computer.</p><label class="tick" id="palOpenBox"><input type="checkbox" id="palOpen">Let friends see when I’m playing and jump in</label><button id="palEdit" class="quiet">Edit friends</button><p id="palNote">Friends are remembered by this browser, not by an account. To have them on another device, play together once and choose My device. The names you give are only ever seen by you.</p></div></div></section>
+</div></section>
+<section class="page" id="app-friends" style="--c:#c9432f" hidden><header></header><div class="body">
+ <ul id="palList"></ul>
+ <div id="palHere" hidden><div class="lab">In your castle now</div><ul id="palNear" class="whos"></ul></div>
+ <div id="palNone"><p>Your friends will be kept here, so you can see when they’re playing and jump in.</p><p>To add someone, play with them once using a code. Then tap Add next to their colour. It’s also how you link your own phone, tablet and computer.</p><button id="palGo">Open Together</button></div>
+ <div id="palSet"><label class="tick" id="palOpenBox"><input type="checkbox" id="palOpen">Let friends see when I’m playing and jump in</label><button id="palEdit" class="quiet">Edit friends</button><p id="palNote">Friends are remembered by this browser, not by an account. To have them on another device, play together once and choose My device. The names you give are only ever seen by you.</p></div></div></section>
 <section class="page" id="app-messages" style="--c:#2f7733" hidden><header></header><div class="body">
- <div id="msgNone"><p>Chat with the people in your castle. Start one, or join a friend’s, to begin.</p><button id="msgGo">Open Friends</button></div>
+ <div id="msgNone"><p>Chat with the people in your castle. Start one, or join a friend’s, in Together.</p><button id="msgGo">Open Together</button></div>
  <div id="msgOn" hidden><div id="msgLog" role="log" aria-label="Messages"></div><p id="msgOff" hidden>Chat is switched off.</p><div id="msgSay"></div></div>
  <div id="msgHost"><div class="lab">In castles you start, people can use</div><div class="seg" id="msgMode" role="group" aria-label="In castles you start, people can use"></div><p id="msgModeHelp"></p></div>
  <ul id="msgWho"></ul><p id="voteHelp" hidden></p><button id="msgLeave" class="quiet" hidden>Leave this castle</button><label class="tick"><input type="checkbox" id="msgShow">Show speech bubbles and messages while I play</label><button id="msgCopy" class="quiet">Copy this chat</button>
@@ -995,6 +999,7 @@ function mute(){muted=!muted;$('mute').textContent=muted?'Unmute (M)':'Mute (M)'
 const svg=p=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const THING=PLACE; // 'castle' or 'arena', for the words on screen
 const APPS=[['places','Places','#b8478f','<path d="M6 33V15h5v5h5v-5h8v5h5v-5h5v18z"/><path d="M16 33v-6a4 4 0 0 1 8 0v6M20 15V6l7 3-7 3"/>'],
+  ['together','Together','#4a5bc4','<path d="M5 33V17L20 6l15 11v16z"/><circle cx="14.5" cy="20.5" r="2.8"/><circle cx="25.5" cy="20.5" r="2.8"/><path d="M9.5 33c0-5 1.8-7 5-7s5 2 5 7c0-5 2.800-7 6-7s5 2 5 7"/>'],
   ['friends','Friends','#e0604c','<circle cx="14" cy="14" r="5"/><circle cx="28" cy="16" r="4"/><path d="M4 32c0-7 4-11 10-11s10 4 10 11M27 24c5 0 9 3 9 8"/>'],
   ['messages','Messages','#3d8f3f','<path d="M7 8h26a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H20l-8 6v-6H7a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M12 17.5h.1M20 17.5h.1M28 17.5h.1"/>'],
   ['blower','Blower','#1f948d','<circle cx="17" cy="20" r="12"/><path d="M17 20c-5-1-7-5-5-9M17 20c4-4 8-3 10 0M17 20c1 5-2 8-6 8M29 14h7v12h-7"/>'],
@@ -1196,7 +1201,7 @@ function drawBallot(){const b=ballot,on=!!again||!!offer||!!b&&!b.hide;$('vote')
 const NEWS=['left','lost connection','was removed by the host',''];
 function news(pid,text){if(!text)return;const l=feed(pid,text);l.className='news';const p=make('p','news',nameOf(pid)+' '+text);chatLog.push({pid,text:'('+text+')',at:new Date()});$('msgLog').append(p);$('msgLog').scrollTop=1e6;netSay(nameOf(pid)+' '+text+'.')}
 // Lost the castle by accident? Offer the way back in, with the code already known.
-let again='';const lostIt=code=>{again=code;drawBallot()},rejoin=()=>{const c=again;again='';drawBallot();$('codeIn').value=pretty(c);phone(true,'friends');join()};
+let again='';const lostIt=code=>{again=code;drawBallot()},rejoin=()=>{const c=again;again='';drawBallot();$('codeIn').value=pretty(c);phone(true,'together');join()};
 const notNow=()=>{if(again){again='';drawBallot()}else if(offer){offer=null;drawBallot()}else if(ballot){ballot.hide=true;drawBallot()}};
 const agree=()=>again?rejoin():offer?palYes():ballot&&vote(ballot.pid);$('voteYes').onclick=agree;$('voteNo').onclick=notNow;
 // The host can also send someone out at once. Either way the castle locks behind them, or the same code would let them straight back in.
@@ -1239,7 +1244,7 @@ $('talk').onclick=e=>{if(e.target===$('talk'))talk(false)};$('chatBtn').onclick=
 function badge(){const b=$('msgBadge');b.hidden=!unread;b.textContent=unread>9?'9+':unread;b.setAttribute('aria-label',unread+' new')}
 function logRow(m){const box=$('msgLog'),you=m.pid===net.id,p=make('p',you?'you':'');p.style.setProperty('--b',coat(m.pid));if(!you)p.append(make('b','',nameOf(m.pid)));p.append(make('span','',m.text));box.append(p);while(box.children.length>100)box.firstChild.remove();box.scrollTop=1e6}
 MODES.forEach(([t],i)=>{const b=make('button','',t);b.onclick=()=>setChat(i);$('msgMode').append(b)});
-$('msgLeave').onclick=()=>{shut=net.role==='host';leave();openApp('friends')};$('msgGo').onclick=()=>openApp('friends');$('msgShow').onchange=e=>{COMFY.chat=e.target.checked;keep();if(!COMFY.chat){hushAll();$('feed').replaceChildren()}};$('msgShow').checked=COMFY.chat;
+$('msgLeave').onclick=()=>{shut=net.role==='host';leave();openApp('together')};$('msgGo').onclick=()=>openApp('together');$('msgShow').onchange=e=>{COMFY.chat=e.target.checked;keep();if(!COMFY.chat){hushAll();$('feed').replaceChildren()}};$('msgShow').checked=COMFY.chat;
 $('msgCopy').onclick=async()=>{const t=chatLog.map(m=>m.at.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'  '+nameOf(m.pid)+': '+m.text).join('\n');try{await navigator.clipboard.writeText('Inflatable Lab chat, '+new Date().toLocaleDateString()+'\n'+t);$('msgCopy').textContent='Copied'}catch{$('msgCopy').textContent='Couldn’t copy here'}setTimeout(()=>{$('msgCopy').textContent='Copy this chat'},2500)};
 $('lockBtn').onclick=()=>{locked=!locked;netSay(locked?'Locked. Nobody new can join.':'Unlocked. Friends with the code can join.');showNet()};
 function chatShow(){
@@ -1417,7 +1422,7 @@ function hear(d,link){ // everything arriving is checked: only known messages, o
   if(k==='chat'){const m=num(d[1],0,2);if(m!==null&&m%1===0)setChat(m,true);return}
   if(k==='poll'){hearPoll(d);return}
   if(k==='wait'){say('Another vote has just been held. Try again in a couple of minutes.');chatShow();return}
-  if(k==='out'){leave(false,d[1]===1?'The others voted for you to leave that castle. You can start your own any time.':'The host has removed you from that castle.');phone(true,'friends');return}
+  if(k==='out'){leave(false,d[1]===1?'The others voted for you to leave that castle. You can start your own any time.':'The host has removed you from that castle.');phone(true,'together');return}
   if(k==='locked'){fault(new Error('That castle is locked. Ask the host to let new people in.'));leave(true);return}
   if(k==='full'){fault(new Error('That castle is full.'));leave(true)}}
 // Friends' bodies obey the same physics here as at home; this only steers them gently back towards where they say they are.
@@ -1441,7 +1446,7 @@ $('hostBtn').onclick=()=>{shut=false;host()};$('joinBtn').onclick=join;$('leaveB
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
 $('copyBtn').onclick=async()=>{const link=location.href.split(/[?#]/)[0]+'?place='+PLACE+'#'+pretty(net.code);try{await navigator.clipboard.writeText(link);netSay('Link copied. It opens the page with the code filled in.')}catch{netSay('Couldn’t copy. Read the code out instead.')}};
 addEventListener('pagehide',()=>{if(net.role==='host')shout(['end']);else if(net.up?.open)net.up.send(['bye']);net.up?.close();net.peer?.destroy()});
-if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();phone(true,'friends');netSay('Press Join when you’re ready.');let auto=null;try{auto=sessionStorage.getItem('castle-join');sessionStorage.removeItem('castle-join')}catch{}if(auto)setTimeout(join,0)}
+if(tidy(location.hash).length===8&&/^#[0-9A-Za-z]{4}-[0-9A-Za-z]{4}$/.test(location.hash)){$('codeIn').value=location.hash.slice(1).toUpperCase();phone(true,'together');netSay('Press Join when you’re ready.');let auto=null;try{auto=sessionStorage.getItem('castle-join');sessionStorage.removeItem('castle-join')}catch{}if(auto)setTimeout(join,0)}
 showNet();
 
 /* ---------- 9b. Friends who can jump in ---------- */
@@ -1527,7 +1532,7 @@ function palsTick(){
   if(net.role&&net.code&&(net.role==='host'||net.ready))tryAt=0;if(net.role||again)aloneAt=now;else if(openMode&&!shut&&now-aloneAt>2500&&now>tryAt&&!document.hidden){tryAt=now+60000;host()}} // your castle opens by itself, so friends can jump in
 
 // --- Jumping in
-function jumpIn(s){if(s?.s!==1)return;if(net.role)leave(true);if(s.p!==PLACE){goTo(s.p,s.c);return}$('codeIn').value=pretty(s.c);join()}
+function jumpIn(s){if(s?.s!==1)return;if(phoneOut)openApp('together');if(net.role)leave(true);if(s.p!==PLACE){goTo(s.p,s.c);return}$('codeIn').value=pretty(s.c);join()}
 function palStatus(s,here){if(here)return ['Here with you',false];if(!s)return ['Not playing',false];if(s.s===2)return ['Playing in someone else’s castle',false];
   const where=s.p==='arena'?'Sensory arena':'Bouncy castle';if(s.v!==VER)return ['Playing a different version. You both need to refresh.',false];if(s.l)return [where+', locked',false];if(s.n>=LINK.max)return [where+', full',false];return [where+(s.n>1?', '+s.n+' playing':''),true]}
 function palButton(l,b){if(b===me||!CAN||palOf.has(b.pid))return;const btn=(t,f)=>{const a=make('button','quiet',t);a.onclick=f;l.append(a);return a};
@@ -1535,7 +1540,7 @@ function palButton(l,b){if(b===me||!CAN||palOf.has(b.pid))return;const btn=(t,f)
 const sure=(b,text,fn)=>{b.onclick=()=>{if(b.dataset.sure)fn();else{b.dataset.sure=1;b.textContent=text;setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.was}},4000)}};b.dataset.was=b.textContent};
 function palsShow(){
   const any=everyone().length,on=pals.filter(p=>p.seen.size).length;$('palBadge').hidden=!on;$('palBadge').textContent=on;$('palBadge').setAttribute('aria-label',on+' playing');
-  $('pals').hidden=!any;$('palNone').hidden=!!any;for(const i of ['palOpenBox','palEdit','palNote'])$(i).hidden=!any;$('palOpen').checked=openMode;$('palEdit').textContent=palEdit?'Done':'Edit friends';
+  const near_=net.role?bodies.filter(b=>b!==me&&!palOf.has(b.pid)):[];$('palList').hidden=!any;$('palNone').hidden=!!any||near_.length>0;$('palHere').hidden=!near_.length||!CAN;$('palNear').replaceChildren(...near_.map(b=>{const l=make('li'),c=make('span');c.style.background=coat(b.pid);l.append(c,nameOf(b.pid));palButton(l,b);return l}));for(const i of ['palOpenBox','palEdit','palNote'])$(i).hidden=!any;$('palOpen').checked=openMode;$('palEdit').textContent=palEdit?'Done':'Edit friends';
   if(palEdit&&$('palList').contains(document.activeElement)&&document.activeElement.matches('input'))return; // someone is typing a name
   const row=(name,s,here,me_)=>{const l=make('li',s||here?'on':''),box=make('div'),[t,go]=palStatus(s,here);box.append(make('strong','',name),make('small','',t));l.append(make('i'),box);
     if(go){const b=make('button','','Jump in');b.setAttribute('aria-label','Jump in with '+name);if(net.role&&bodies.length>1)sure(b,'Leave here?',()=>jumpIn(s));else b.onclick=()=>jumpIn(s);l.append(b)}return l};
@@ -1546,7 +1551,7 @@ function palsShow(){
     const l=make('li',p.seen.size?'on':''),box=make('div'),n=make('input'),r=make('button','quiet','Remove');Object.assign(n,{type:'text',value:p.name,maxLength:20,autocomplete:'off'});n.setAttribute('aria-label','Name for this friend');n.onchange=()=>{p.name=label(n.value)||p.name;p.t=Date.now();n.value=p.name;inStep()};n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
     sure(r,'Sure?',()=>{palNote(p,{t:'bye',d:myId});forget(p,Date.now());inStep();setTimeout(listenPals,400);if(!everyone().length)palEdit=false;showNet()});box.append(n);l.append(make('i'),box,r);rows.push(l)}
   $('palList').replaceChildren(...rows)}
-$('palEdit').onclick=()=>{document.activeElement?.blur();palEdit=!palEdit;palsShow();showNet()};
+$('palGo').onclick=()=>openApp('together');$('palEdit').onclick=()=>{document.activeElement?.blur();palEdit=!palEdit;palsShow();showNet()};
 $('palOpen').onchange=e=>{openMode=e.target.checked;shut=false;keepPals();if(!openMode&&net.role==='host'&&bodies.length<2)leave(true);announce()};
 addEventListener('pagehide',()=>{if(lastSaid&&lastSaid!=='null')for(const p of everyone())palNote(p,{t:'bye',d:myId})});
 if(CAN){myId=load('castle-device')||'';if(!/^[0-9a-f]{16}$/.test(myId)){myId=token(8);save('castle-device',myId)}openMode=load('castle-open')!=='0';

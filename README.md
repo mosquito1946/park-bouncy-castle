@@ -51,8 +51,8 @@ Everyone's senses are different, so most of it can be turned up or down.
 
 Up to six people can share one inflatable.
 
-- **With a code:** open **Friends**, press **Start a castle** and give your friends the code. The castle closes when the person who started it leaves.
-- **Friends:** once you've played together, tap **Add** next to someone's colour. After that you can see when they're playing and jump in without a code.
+- **With a code:** open **Together** on the phone, press **Start a castle** and give your friends the code. The castle closes when the person who started it leaves.
+- **Friends:** once you've played together, tap **Add** next to someone's colour. They're kept in **Friends** on the phone, where you can see when they're playing and jump in without a code.
 - **Your own devices:** choose **My device** instead, and your friends list is shared between your phone, tablet and computer.
 
 Everyone needs the same version of the game. It's shown in the top left corner, and refreshing the page gets the latest.
