@@ -8,12 +8,15 @@ A 3D bouncy castle you can pump up, bounce on, squash and let down again, on you
 
 ## What it does
 
-The inflatable is real simulated fabric, held up by simulated air. Switch the blowers off and it sags, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
+The inflatable is real simulated fabric, held up by simulated air. Slow the blowers and it softens, so you sink in. Switch them off and it lets you down gently, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
 
-There are two to choose from in **Places** on the in-game phone:
+There are three to choose from in **Places** on the in-game phone:
 
 - **Sensory arena:** three slides, squeeze rollers, a forest of bendy pillars, a dim quiet cave, blocks to jump from, a crash pillow and big soft balls.
 - **Bouncy castle:** a smaller one with a bouncy bed, a climbing wall and twin slides.
+- **Party castle:** one big bouncy bed with padded walls all round, a painted arch and a sheet over the top that lets the sun glow through.
+
+![The party castle: a purple bed under a yellow arch painted with balloons, stars and presents](party.jpg)
 
 ## Getting started
 
