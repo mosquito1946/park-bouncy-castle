@@ -90,7 +90,7 @@ body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-off
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.35</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.36</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -787,15 +787,20 @@ function perch(b){
   const dip=now-b.deep;if(dip<=-.04)return;b.borne=true;if(dip<=0)return;push(Math.max(0,Math.min(42,9.81*Math.min(1,dip*12)+dip*95-v*16))*DT)} // a cushion, not a trampoline
 // One rule for anyone resting on anything: while it is soft, or was a moment ago, the skin swells and settles under you. It never drops you and never flings you.
 // Bouncing, walking and falling onto it are left alone; it starts once you have been still for a moment, and ends when you jump or walk off.
+// The thin roof sheet hangs like a hammock: lie or sit on it and it keeps you in the hollow you make, and carries you along if it sways.
+function hang(b){
+  if(!SHEETS.size||b.stance==='stand'||!b.over||!b.met||b.l>.05||b.hopped>0||b.y<1.8){b.peg=-1;return false}
+  if(!(b.peg>=0)){let best=.16;b.peg=-1;for(let i=sail.start*3;i<sail.end*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z,q=x*x+z*z;if(q<best){best=q;b.peg=i}}if(b.peg<0)return false}
+  const cap=v=>Math.max(-.5,Math.min(.5,v/H));b.vx+=(cap(P[b.peg]-Q[b.peg])-b.vx)*.6;b.vz+=(cap(P[b.peg+2]-Q[b.peg+2])-b.vz)*.6;return true}
 function soothe(b){
   if(steady<950)b.wary=480;else if(!b.over&&b.wary>0)b.wary--;
   if(b.rest>0||b.want>0)b.hopped=80;else if(b.hopped>0)b.hopped--;if(b.count)b.last=0;else b.last=(b.last||0)+1;
   const stand=b.stance==='stand',v=stand?b.vy:b.vs.reduce((a,v)=>a+v,0)/b.vs.length;
-  if(!b.wary||b.hopped>0||b.l>.05||b.ground&&!b.count||b.last>90||b.y>14){b.lull=0;return}
+  const hung=hang(b);if(!b.wary&&!hung||b.hopped>0||b.l>.05||b.ground&&!b.count||b.last>90||b.y>14){b.lull=0;return}
   if(!(b.over&&b.met)){if((b.lull||0)<20){b.lull=b.count&&Math.abs(v)<1.2?(b.lull||0)+1:0;return}} // still for a third of a second
   else b.lull=20;
   const k=(v,lo,hi)=>v>hi?hi+(v-hi)*.12:v<lo?lo+(v-lo)*.12:v,to=k(v,-DOWN-.2,RISE+.1);
-  if(stand)b.vy=to;else for(let i=0;i<b.vs.length;i++)b.vs[i]=to+(b.vs[i]-v)*.8;b.vx*=.8;b.vz*=.8}
+  if(stand)b.vy=to;else for(let i=0;i<b.vs.length;i++)b.vs[i]=to+(b.vs[i]-v)*.8;if(!hung){b.vx*=.8;b.vz*=.8}}
 // The skin should only ever push you up or aside up there. If it keeps pushing your feet down, they have gone through the top layer: slip them back out on top.
 function freeUp(b){
   const stand=b.stance==='stand',low=stand?b.y:Math.min(...b.ys);
@@ -859,19 +864,23 @@ function surge(b,jx,jy,jz){
     const dx=x-q[0],dz=z-q[1],d=Math.hypot(dx,dz)+.6,tip=(c.end-1)*3,swing=Math.hypot(P[tip]-Q[tip],P[tip+2]-Q[tip+2])/H,k=SURGE*COMFY.wobble*taut/(1+.18*d)*H/(1+(swing/.55)**2),vx=(dx/d*q[3]-q[2]*.8)*k,vz=(dz/d*q[3]-q[4]*.8)*k;
     for(let i=c.start;i<c.end;i++){const f=Math.max(0,Math.min(1.1,(R0[i*3+1]-BASE)/(h-BASE))),w=f*Math.sqrt(f);Q[i*3]-=vx*w;Q[i*3+2]-=vz*w}}}
 // A light breeze, now and then: a few seconds to a few minutes apart. It leans on whatever stands tall, more the higher up, and sets it swaying and creaking.
+// It pushes as hard as each piece needs, up to a limit, so that well braced arches are seen to move as much as a lone pillar does.
 // Only the fabric makes a sound, never the wind. Playing together, everyone gets the host's breeze.
-const BREEZE=3.6,NUDGE=.04,tall=chambers.map(c=>{let x=0,z=0,h=0,lo=9,top=0;const n=c.end-c.start;for(let i=c.start;i<c.end;i++){x+=R0[i*3]/n;z+=R0[i*3+2]/n;if(R0[i*3+1]>h){h=R0[i*3+1];top=i*3}lo=Math.min(lo,R0[i*3+1])}return {c,x,z,h,lo,top,pull:0,give:.02}}).filter(o=>o.h>BASE+1.5&&(M.sway.test(o.c.name)||/roof/.test(o.c.name)));
+const BREEZE=7,RIPPLE=9,LEANBY=(h,roof)=>roof?.115:Math.min(.18,.092+.027*(h-BASE)),sail=chambers.find(c=>c.sheet),tall=chambers.map(c=>{let x=0,z=0,h=0,lo=9,top=0;const n=c.end-c.start;for(let i=c.start;i<c.end;i++){x+=R0[i*3]/n;z+=R0[i*3+2]/n;if(R0[i*3+1]>h){h=R0[i*3+1];top=i*3}lo=Math.min(lo,R0[i*3+1])}return {c,x,z,h,lo,top,pull:0,give:.02,roof:/roof/.test(c.name),load:0}}).filter(o=>o.h>BASE+1.5&&(M.sway.test(o.c.name)||/roof/.test(o.c.name)));
 let gust=null,calmFor=240+Math.random()*1200;
 function blow(way,force,secs){gust={x:Math.cos(way),z:Math.sin(way),force,secs,t:0};for(const o of tall){o.ph=Math.random()*6.3;o.k=.75+Math.random()*.5;o.x0=P[o.top];o.z0=P[o.top+2]}}
 function breeze(){
   if(!gust){if(taut<.6||steady<300||!COMFY.breeze||net.role==='guest')return;if(--calmFor>0)return;
-    const g=[Math.random()*6.283,.45+.55*Math.random(),3+Math.random()*4].map(v=>Math.round(v*100)/100);blow(...g);if(net.role==='host')shout(['gust',...g])}
+    const g=[Math.random()*6.283,.6+.4*Math.random(),3+Math.random()*4].map(v=>Math.round(v*100)/100);blow(...g);if(net.role==='host')shout(['gust',...g])}
   gust.t+=DT;const {t,secs,force}=gust;if(t>secs+4||taut<.4){gust=null;calmFor=60*4*45**Math.random();return}if(!COMFY.breeze)return;
   if(!(beatNo%30)||t<.05)tall.map(o=>[Math.hypot(o.x-me.x,o.z-me.z),o]).sort((a,b)=>a[0]-b[0]).forEach(([d,o],i)=>{o.near=i<4&&d<8}); // only the nearest few are heard
-  for(const o of tall){const late=t-(o.x*gust.x+o.z*gust.z+10)/9,e=late>0&&late<secs?Math.sin(Math.PI*late/secs)**2:0,{c,top}=o,far=Math.hypot(P[top]-o.x0,P[top+2]-o.z0);
-    if(e>0){const a=BREEZE*Math.min(1,COMFY.wobble)*force*e*o.k*(.55+.35*Math.sin(late*2.7+o.ph)+.2*Math.sin(late*6.1+o.ph*2))/(1+(far/NUDGE)**2)*DT*H,ax=gust.x*a,az=gust.z*a;
+  for(const o of tall){const late=t-(o.x*gust.x+o.z*gust.z+10)/9,e=late>0&&late<secs?Math.sin(Math.PI*late/secs)**.8:0,{c,top}=o;
+    if(e>0){const on=bodies.some(b=>b.y>o.h-1&&b.y<o.h+.8&&Math.abs(b.x-o.x)<2.2&&Math.abs(b.z-o.z)<2.2);o.load+=((on?1:0)-o.load)*.03; // your weight steadies whatever you are on top of
+      const aim=LEANBY(o.h,o.roof)*(1-.45*o.load)*force*e*o.k*(.5+.42*Math.sin(late*2.9+o.ph)+.16*Math.sin(late*6.1+o.ph*2)),lean=(P[top]-o.x0)*gust.x+(P[top+2]-o.z0)*gust.z,a=Math.min(1,COMFY.wobble)*Math.max(-BREEZE*.4,Math.min(BREEZE,(aim-lean)*110))*DT*H,ax=gust.x*a,az=gust.z*a;
       for(let i=c.start;i<c.end;i++){const f=Math.max(0,Math.min(1.1,(R0[i*3+1]-BASE)/(o.h-BASE))),w=f*Math.sqrt(f);Q[i*3]-=ax*w;Q[i*3+2]-=az*w}}
-    rustle(o,Math.hypot(P[top]-Q[top],P[top+2]-Q[top+2])/H)}}
+    rustle(o,Math.hypot(P[top]-Q[top],P[top+2]-Q[top+2])/H)}
+  // The thin roof sheet has no air of its own: the wind runs along it in ripples.
+  if(sail){const e=t<secs?Math.sin(Math.PI*t/secs)**.8*force*Math.min(1,COMFY.wobble):0;const lain=e>0?bodies.filter(b=>b.over):[];if(e>0)for(let i=sail.start*3;i<sail.end*3;i+=3)Q[i+1]-=RIPPLE*e*lain.reduce((k,b)=>Math.min(k,Math.max(0,Math.min(1,Math.hypot(P[i]-b.x,P[i+2]-b.z)-.6))),1)*Math.sin((R0[i]*gust.x+R0[i+2]*gust.z)*3.4+(R0[i]*gust.z-R0[i+2]*gust.x)*.9-t*8.5)*DT*H}}
 function lay(){if(FLAT){const b=atob(FLAT),v=new DataView(new ArrayBuffer(b.length));for(let i=0;i<b.length;i++)v.setUint8(i,b.charCodeAt(i));for(let i=0;i<N*3;i++)P[i]=v.getInt16(i*2,true)/M.fine}else P.set(R0);Q.set(P);gas=Math.max(.02,volume());for(const s of own)s.gas=s.vol;steady=gauge=flow=0;store=-1;added=addedAt(0);taut=cut=0}
 
 
@@ -1200,8 +1209,8 @@ function strain(b){
     if(ears.creaks.length<30)ears.creaks.push([ears.now+Math.random()*DT,CREAK*(.22+.78*Math.min(1,v/2.4))*Math.min(1.6,spread(.5))*(b.limp?.3:.4),b.x,b.y,b.z,Math.max(0,bodies.indexOf(b))])}}
 const CREAK=.24,HUM=.027,AIR=.42;
 // A wall or pillar swaying in the breeze: the same rubbing, softer, from its foot where it bends.
-function rustle(o,v){if(v<.02)return;o.pull+=Math.min(.35,v)*DT*1.6;while(o.pull>o.give){o.pull-=o.give;o.give=Math.max(.008,.018*spread(.6));
-  if(o.near&&ears.creaks.length<24)ears.creaks.push([ears.now+Math.random()*DT,CREAK*.42*Math.min(1,.3+v*3)*Math.min(1.6,spread(.5)),o.x,Math.max(1,o.lo+.4),o.z,1+tall.indexOf(o)%5])}}
+function rustle(o,v){if(v<.02)return;o.pull+=Math.min(.35,v)*DT*.8;while(o.pull>o.give){o.pull-=o.give;o.give=Math.max(.008,.018*spread(.6));
+  if(o.near&&ears.creaks.length<24)ears.creaks.push([ears.now+Math.random()*DT,CREAK*.42*Math.min(1,.3+v*1.6)*Math.min(1.6,spread(.5)),o.x,Math.max(1,o.lo+.4),o.z,1+tall.indexOf(o)%5])}}
 function listen(b){if(b===me){ears.now+=DT;if(ears.kicks.length>40)ears.kicks.shift();ears.kicks.push([ears.now,(gauge-steady)/KICK*Math.min(1,steady/900)])}if(b.touch)strain(b)} // once per physics step for each body
 function heard(){return Object.assign(ears,{cave:inCave(eye),x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PWORK,flow:Math.min(1,flow/FLOWMAX)})}
 
