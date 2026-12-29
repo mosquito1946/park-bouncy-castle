@@ -8,7 +8,7 @@ A 3D bouncy castle you can pump up, bounce on, squash and let down again, on you
 
 ## What it does
 
-The inflatable is real simulated fabric, held up by simulated air. Switch the blowers off and it sags, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Now and then a light breeze makes the taller parts sway and creak a little.
+The inflatable is real simulated fabric, held up by simulated air. Switch the blowers off and it sags, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
 
 There are two to choose from in **Places** on the in-game phone:
 
@@ -51,7 +51,7 @@ Pictures show only what the camera sees, with no chat or buttons in them. They s
 Everyone's senses are different, so most of it can be turned up or down.
 
 - **Comfort:** how much the castle wobbles, how much your view bounces, look speed, up and down flipped, whether you sit or lie down on slides, whether you ever trip over, the light breeze, controller rumble, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
-- **Sound:** separate sliders for the birds and traffic, blower air, blower motor hum, skin creaks and seam whistle, plus mute.
+- **Sound:** separate sliders for the birds and traffic, blower air, the blower's huff when someone lands, blower motor hum, skin creaks and seam whistle, plus mute.
 - **Camera:** look through your own eyes, from behind, or from the front.
 - **The quiet cave** in the arena is dimmer, for a break.
 

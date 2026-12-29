@@ -90,7 +90,7 @@ body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-off
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.32</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.33</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -444,7 +444,8 @@ function press(){
   else{gauge=AMB*(gas/vol-1);const top=holds(vol/VFULL);if(gauge>top){gauge=top;gas=vol*(1+top/AMB);g=0}}
   const hum=Math.sin(beat)*spun; // the fan's faint pulse: strongest in the tube, barely there in the castle
   CORE.blow(0,NT,gauge*(1+.004*hum),g,v,H);
-  for(const s of own){s.gauge=AMB*(s.gas/s.vol-1);if(s.gauge>PTOP*2){s.gauge=PTOP*2;s.gas=s.vol*(1+PTOP*2/AMB)}CORE.blow(s.c.start,s.c.end,s.gauge*(1+.05*hum),s.gas,s.vol,H)}}
+  const shoved=.6*Math.max(-200,Math.min(600,gauge-steady))*Math.min(1,Math.max(0,steady)/900); // a landing shoves air back down the tubes
+  for(const s of own){s.gauge=AMB*(s.gas/s.vol-1);if(s.gauge>PTOP*2){s.gauge=PTOP*2;s.gas=s.vol*(1+PTOP*2/AMB)}CORE.blow(s.c.start,s.c.end,s.gauge*(1+.05*hum)+shoved,s.gas,s.vol,H)}}
 let venting=0,share=1,reachP=1;
 // Seams always leak a little. With every blower running there is plenty in hand; with some off, the rest can only keep up at a lower pressure.
 function strength(){const k=running.filter(Boolean).length/NBL;if(k===share)return;share=k;let lo=0,hi=1;for(let i=0;i<30;i++){const x=(lo+hi)/2;k*(1-.6167*x)>.3833*Math.sqrt(x)?lo=x:hi=x}reachP=lo>.999?1:lo}
@@ -888,24 +889,24 @@ const rungs=(M.rungs||[]).map(([x,z,h,c,on])=>{const d=decks.find(d=>chambers[d.
   m=new THREE.Mesh(new THREE.CapsuleGeometry(.055,1,4,12),new THREE.MeshStandardMaterial({color:COLOURS[c],roughness:.5}));m.castShadow=m.receiveShadow=true;m.scale.y=h*2/1.11;scene.add(m);return [m,at(x-h),at(x+h)]});
 const onSkin=(v,l)=>{v.set(0,.035,0);for(const [i,w] of l){v.x+=P[i]*w;v.y+=P[i+1]*w;v.z+=P[i+2]*w}return v};
 
-// A blower: snail housing, outlet, side intake with a fan that spins while it runs.
+// A blower of the box kind: galvanised steel with bolted corners, a ring of punched holes in the side for the air, a switch on top, and the tube strapped on.
+// Everything of one colour is joined into one piece, so eleven of them cost little to draw.
+const weld=list=>{let n=0;const gs=list.map(g=>g.index?g.toNonIndexed():g);for(const g of gs)n+=g.attributes.position.count;const p=new Float32Array(n*3),q=new Float32Array(n*3);let at=0;
+ for(const g of gs){p.set(g.attributes.position.array,at);q.set(g.attributes.normal.array,at);at+=g.attributes.position.array.length}
+ const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.BufferAttribute(p,3));o.setAttribute('normal',new THREE.BufferAttribute(q,3));if(gs.length<2)o.setAttribute('uv',gs[0].attributes.uv);return o};
+const BLOWER=(()=>{const W=.42,HI=.58,D=.5,CZ=-.31,CY=HI/2+.012,H=Math.PI/2,box=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate(x,y,z);
+  const holes=[],hy=CY-.03,X=W/2+.0035;for(let r=0;r<7;r++){const R=.078+r*.0185,n=Math.round(R*2*Math.PI/.0235);for(let i=0;i<n;i++){const a=(i+(r%2)/2)/n*Math.PI*2;holes.push(new THREE.CircleGeometry(.0078,7).rotateY(H).translate(X,hy+Math.sin(a)*R,CZ+Math.cos(a)*R))}}
+  const edge=[],bolts=[];for(const x of [-1,1])for(const z of [-1,1]){edge.push(box(.05,HI+.006,.004,x*(W/2-.022),CY,CZ+z*(D/2+.002)),box(.004,HI+.006,.05,x*(W/2+.002),CY,CZ+z*(D/2-.022)));for(const y of [.05,.2,.38,HI-.04])bolts.push(new THREE.SphereGeometry(.0065,7,5).translate(x*(W/2+.004),y+.012,CZ+z*(D/2-.03)),new THREE.SphereGeometry(.0065,7,5).translate(x*(W/2-.03),y+.012,CZ+z*(D/2+.004)))}
+  edge.push(box(W+.008,.004,D+.008,0,HI+.014,CZ),box(.004,HI,.012,-W/2-.002,CY,CZ-.02));
+  const lead=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-.1,.5,-.57],[-.12,.34,-.62],[-.16,.05,-.7],[-.3,.012,-.86],[-.12,.01,-1.1],[-.34,.01,-1.4]].map(v=>new THREE.Vector3(...v))),30,.009,6);
+  const strap=[new THREE.CylinderGeometry(.199,.199,.05,30,1,true).rotateX(H).translate(0,TY,.075),box(.03,.05,.055,.12,TY+.165,.075),box(.045,.004,.2,.13,TY+.2,.0).rotateY(0)];
+  return {shell:weld([box(W,HI,D,0,CY,CZ)]),edge:weld([...edge,...bolts]),dark:weld([...holes,new THREE.CylinderGeometry(.18,.18,.16,24).rotateX(H).translate(0,TY,-.02),lead,box(.13,.035,.09,-.05,HI+.03,CZ+.08),...[-1,1].flatMap(x=>[-1,1].map(z=>box(.05,.014,.05,x*(W/2-.04),.007,CZ+z*(D/2-.04))))]),strap:weld(strap),knob:box(.035,.016,.05,-.05,HI+.052,CZ+.08)}})();
+const zinc=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#b9c0c5';g.fillRect(0,0,128,128);let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<420;i++){g.fillStyle=`rgba(${R()<.5?'255,255,255':'80,92,102'},${.03+.06*R()})`;g.beginPath();const x=R()*128,y=R()*128,s=4+R()*13;for(let k=0;k<5;k++)g.lineTo(x+Math.cos(k*1.3+i)*s*(.5+R()*.5),y+Math.sin(k*1.3+i)*s*(.5+R()*.5));g.fill()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+const bodyMat=new THREE.MeshStandardMaterial({color:0xffffff,map:zinc,roughness:.42}),edgeMat=new THREE.MeshStandardMaterial({color:0xa7afb5,roughness:.35}),darkMat=new THREE.MeshStandardMaterial({color:0x14191d,roughness:.7}),strapMat=new THREE.MeshStandardMaterial({color:0xd23a4e,roughness:.8,side:THREE.DoubleSide});
 const fans=M.blowers.map(at=>{
- const fan=new THREE.Group(),g=new THREE.Group(),mat=(c,r=.55)=>new THREE.MeshStandardMaterial({color:c,roughness:r}),add=(ge,m,x,y,z,p=g)=>{const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
- const body=mat(0x2d6fb0),dark=mat(0x23303a),steel=mat(0xb9c4cb,.35);
- add(new THREE.CylinderGeometry(.33,.33,.34,28),body,0,.37,-.36).rotation.z=Math.PI/2;
- add(new THREE.BoxGeometry(.34,.34,.4),body,0,.22,-.2);
- add(new THREE.CylinderGeometry(.18,.18,.24,24),dark,0,TY,.02).rotation.x=Math.PI/2;
- add(new THREE.TorusGeometry(.2,.012,8,28),steel,0,TY,.1); // strap round the tube
- add(new THREE.TorusGeometry(.2,.03,10,28),dark,.18,.37,-.36).rotation.y=Math.PI/2;
- add(new THREE.CircleGeometry(.19,28),mat(0x10181e),.172,.37,-.36).rotation.y=Math.PI/2;
- for(let i=0;i<7;i++){const b=add(new THREE.BoxGeometry(.012,.15,.06),steel,0,.09,0,new THREE.Group());b.rotation.y=.6;b.parent.rotation.x=i/7*Math.PI*2;fan.add(b.parent)}
- fan.position.set(.185,.37,-.36);g.add(fan);
- for(const r of [.07,.13])add(new THREE.TorusGeometry(r,.005,6,24),steel,.2,.37,-.36).rotation.y=Math.PI/2;
- for(const a of [0,Math.PI/2])add(new THREE.BoxGeometry(.008,.38,.008),steel,.2,.37,-.36).rotation.x=a;
- add(new THREE.CylinderGeometry(.11,.11,.16,20),dark,-.25,.37,-.36).rotation.z=Math.PI/2;
- add(new THREE.TorusGeometry(.1,.016,8,20,Math.PI),dark,0,.69,-.36);
- for(const x of [-.17,.17])add(new THREE.BoxGeometry(.05,.05,.62),dark,x,.025,-.3);
- g.position.set(at.x,0,at.z);g.rotation.y=Math.atan2(-at.dx,-at.dz);scene.add(g);return {fan,spin:0}});
+ const g=new THREE.Group(),add=(ge,m)=>{const o=new THREE.Mesh(ge,m);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ add(BLOWER.shell,bodyMat);add(BLOWER.edge,edgeMat);add(BLOWER.dark,darkMat);add(BLOWER.strap,strapMat);const lamp=new THREE.MeshStandardMaterial({color:0x7a1512,roughness:.4});add(BLOWER.knob,lamp);
+ g.position.set(at.x,0,at.z);g.rotation.y=Math.atan2(-at.dx,-at.dz);scene.add(g);return {g,lamp,kick:0}});
 
 
 // Soft balls: striped, and they really squash.
@@ -963,7 +964,7 @@ function pull(){camera.getWorldDirection(dir);const e=lookFrom(me),x=e.x+dir.x*h
   const i=held.n[0]?.[0];if(i===undefined||Math.hypot(P[i]-x,P[i+1]-y,P[i+2]-z)>1.5){held=null;$('grab').setAttribute('aria-pressed',false)}}
 
 /* ---------- 8. Sound. All made live from the physics; there are no recordings. ---------- */
-const MIX={all:.8,outside:.7,blower:.7,hum:.7,castle:.7,whistle:.5};
+const MIX={all:.8,outside:.7,blower:.7,huff:.7,hum:.7,castle:.7,whistle:.5};
 try{Object.assign(MIX,JSON.parse(localStorage.getItem('castle-sound')||'{}'))}catch{}
 const LEAKS=M.leaks.map(([x,y,z])=>{let b=0,d=9;for(const [i] of sewn){const e=Math.hypot(pos[i][0]-x,pos[i][1]-y,pos[i][2]-z);if(e<d){d=e;b=i}}return b*3}); // stitched spots at ear height that let a little air out
 function makeSound(ctx){
@@ -974,7 +975,7 @@ function makeSound(ctx){
   const place=(x,y,z,ref,roll,to)=>{const p=ctx.createPanner();p.panningModel='equalpower';p.distanceModel='inverse';p.refDistance=ref;p.rolloffFactor=roll;move(p,x,y,z);p.connect(to);return p};
   const move=(p,x,y,z)=>{if(p.positionX){p.positionX.value=x;p.positionY.value=y;p.positionZ.value=z}else p.setPosition(x,y,z)};
   const osc=(type,f,to)=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start();return o};
-  const out=gain(0,lim),bus={};const hush=filt('lowpass',20000,.3,out);for(const k of ['outside','blower','hum','castle','whistle'])bus[k]=gain(MIX[k],/outside|blower|hum/.test(k)?hush:out); // a wall of air round you muffles the world outside
+  const out=gain(0,lim),bus={};const hush=filt('lowpass',20000,.3,out);for(const k of ['outside','blower','huff','hum','castle','whistle'])bus[k]=gain(MIX[k],/outside|blower|huff|hum/.test(k)?hush:out); // a wall of air round you muffles the world outside
   const buffer=(sec,ch,fill)=>{const b=ctx.createBuffer(ch,Math.floor(sec*sr),sr);for(let c=0;c<ch;c++)fill(b.getChannelData(c));return b};
   const white=[buffer(6.1,1,d=>{for(let i=0;i<d.length;i++)d[i]=R()*2-1}),buffer(7.7,1,d=>{for(let i=0;i<d.length;i++)d[i]=R()*2-1})];
   const loop=(b,to,rate=1)=>{const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,R()*3);return s};
@@ -1003,12 +1004,21 @@ function makeSound(ctx){
     setTimeout(()=>{p.disconnect();g.disconnect()},ctx.length?1e9:(t-t0+3)*1000)}
   let nextBird=ctx.currentTime+1;
 
-  /* Blowers: the hiss of air being drawn through the side grille, over a low motor hum. The hum is what mains motors do: twice the 50 Hz supply and its overtones,
-     swelling very slightly as the rotor slips behind it. */
-  const mains=(()=>{const a=[0,.22,1,.16,.62,.1,.36,.05,.17,0,.07],n=a.length;return ctx.createPeriodicWave(new Float32Array(n),Float32Array.from(a),{disableNormalization:true})})();
-  const many=NBL>1?.6:1,units=M.blowers.map((w,k)=>{const intake=place(w.x+w.dz*-.25+w.dx*.36,.4,w.z+w.dx*.25+w.dz*.36,.9,1.15,bus.blower),suck=gain(0,intake);
-    const tone=filt('lowpass',4200,.3,filt('highpass',170,.4,filt('peaking',950,.7,suck,4)));loop(white[k%2],tone,1-.013*k);
-    const body=place(w.x+w.dx*.36,.35,w.z+w.dz*.36,1,1.1,bus.hum),motor=gain(0,body),slip=gain(1,motor),mo=osc('sine',50,filt('lowpass',900,.4,slip)),blade=gain(0,intake),bo=osc('sine',343,blade);mo.setPeriodicWave(mains);osc('sine',1.7+.23*(k%5),gain(.09,slip.gain));return {suck,tone,motor,mo,blade,bo,run:0,off:1+.02*Math.sin(k*2.4),pitch:1+.003*Math.sin(k*2.4)}});
+  /* Blowers. Two things to hear: the air being drawn in through the holes in the side, and the hum of the mains in the motor (twice the 50 Hz supply and its overtones).
+     Land on the inflatable and the air inside is squeezed. It shoves back at the fan, and the blower gives a huff, never a boom, however hard you land.
+     All of that follows the real pressure, not a timer. The tone and the huff were tuned to measurements of a real blower; no recording of it is used. */
+  const back=ctx.createConstantSource();back.offset.setValueAtTime(0,ctx.currentTime);back.start();let kickAt=0,kickWas=0; // how far the pressure is above or below normal; one good jump is about 1
+  const curve=f=>{const w=ctx.createWaveShaper(),c=new Float32Array(1601);for(let i=0;i<1601;i++)c[i]=f((i/800-1)*4);w.curve=c;return w};
+  const gulp=curve(x=>x<-.08?Math.tanh(-x-.08):0),swell=ctx.createConstantSource();back.connect(gulp);swell.offset.setValueAtTime(0,ctx.currentTime);swell.start();let huff=0; // the huff: comes and goes with the squeeze, a quarter of a second or so
+  const drive=(from,k,param)=>from.connect(gain(k,param));
+  const mains=(()=>{const a=[0,.06,.3,.05,1,.03,.3,.02,.42,0,.05,0,.09],n=a.length;return ctx.createPeriodicWave(new Float32Array(n),Float32Array.from(a),{disableNormalization:true})})();
+  const many=NBL>1?.6:1,units=M.blowers.map((w,k)=>{const gx=w.x+w.dz*-.25+w.dx*.36,gz=w.z+w.dx*.25+w.dz*.36,off=1+.02*Math.sin(k*2.4);
+    // Air: mostly a low rush from inside the box, with a thin hiss from the holes on top of it. The balance is measured from a real one.
+    const intake=place(gx,.4,gz,.9,1.15,bus.blower),breath=gain(1,intake),suck=gain(0,breath),lo=filt('lowpass',350,.55,gain(1,suck)),hi=filt('lowpass',6800,.4,gain(.17,suck)),noise=loop(white[k%2],filt('highpass',58,.6,lo),1-.013*k);noise.connect(filt('highpass',950,.5,filt('peaking',2200,.8,hi,3)));drive(swell,.3,breath.gain);drive(gulp,-.05,breath.gain);
+    const body=place(w.x+w.dx*.36,.35,w.z+w.dz*.36,1,1.1,bus.hum),load=gain(1,body),motor=gain(0,load),slip=gain(1,motor),mo=osc('sine',50*(1+.002*Math.sin(k*2.4)),filt('lowpass',1100,.4,slip));mo.setPeriodicWave(mains);osc('sine',1.7+.23*(k%5),gain(.07,slip.gain));drive(swell,.3,load.gain);drive(gulp,.1,load.gain);
+    // The huff: the squeezed air coming back at the fan. Measured from a real one too: nearly all of it between 220 and 900 Hz.
+    const mouth=place(gx,.4,gz,3,.7,bus.huff),hf=gain(0,mouth),low=filt('highpass',210,.6,filt('lowpass',420,.7,filt('lowpass',1000,.5,hf)));loop(white[(k+1)%2],low,.9-.011*k);drive(swell,.4*many,hf.gain);
+    return {suck,lo,hi,motor,mo,run:0,power:0,off}});
   /* Seam leaks: thin breathy whistles that you only find when you put your ear near them. */
   const leaks=LEAKS.map((n,i)=>{const p=place(0,0,0,.4,1.7,bus.whistle),g=gain(0,p),f=[7350,8800,9650,8100,10400,7800][i];
     const b=filt('bandpass',f,70,gain(5,g));loop(white[i%2],b);const o=osc('sine',f,gain(.05,g));osc('sine',rnd(.13,.4),gain(f*.006,o.detune?o.frequency:o.frequency));osc('sine',rnd(.2,.5),gain(0,g.gain));return {n,p,g,b,o,f}});
@@ -1029,18 +1039,20 @@ function makeSound(ctx){
       if(L.positionX){L.positionX.value=s.x;L.positionY.value=s.y;L.positionZ.value=s.z;L.forwardX.value=f[0];L.forwardY.value=f[1];L.forwardZ.value=f[2];L.upX.value=u[0];L.upY.value=u[1];L.upZ.value=u[2]}
       else{L.setPosition(s.x,s.y,s.z);L.setOrientation(...f,...u)}
       {const c=s.creaks.splice(0);for(const [when,...q] of c)if(when>s.now-.2)creak(...q,when-Math.max(c[0][0],s.now-.2))}
+      for(const [when,v] of s.kicks.splice(0)){let at=kickAt+Math.min(.1,when-kickWas);if(at<t+.004||at>t+.15)at=t+.02;back.offset.linearRampToValueAtTime(Math.max(-1,Math.min(1,v/4)),at);const h=v>.1?1.5*Math.tanh((v-.1)*.75):0;huff+=(h-huff)*(h>huff?.5:.34);if(huff<1e-4)huff=0;swell.offset.linearRampToValueAtTime(huff,at);kickAt=at;kickWas=when}
       if((clock+=dt)<.045)return;const d=clock;clock=0;
       if(t>nextBird){bird();nextBird=t+rnd(2.5,9)}
       const sp=s.speed,speed=.725*sp,p=Math.max(0,Math.min(1.1,s.press));
-units.forEach((w,k)=>{const on=s.on&&running[k];w.run+=((on?1:0)-w.run)*(1-Math.exp(-d/(on?.9:1.6)));const run=w.run*w.off; // winds up in a second or two, winds down slower
-        to(w.suck.gain,run*run*.155*sp*sp*many);to(w.tone.frequency,900+3600*run*speed);to(w.motor.gain,HUM*Math.min(1,run)**1.5*(.45+.55*sp)*(NBL>1?.75:1)*(1-.65*s.cave));to(w.blade.gain,run*run*.0025*sp*sp*many);to(w.mo.frequency,w.pitch*50*(.35+.65*Math.min(1,run))*(.8+.2*sp));to(w.bo.frequency,60+300*run*speed)});
+units.forEach((w,k)=>{const on=s.on&&running[k];w.run+=((on?1:0)-w.run)*(1-Math.exp(-d/(on?1.1:2.6)));w.power+=((on?1:0)-w.power)*(1-Math.exp(-d/(on?.12:.05)));const run=w.run*w.off,air=run*run*(.85+.3*s.flow); // winds up in a second or two and coasts down more slowly; the hum comes and goes with the switch
+        to(w.suck.gain,air*AIR*sp*sp*many);to(w.lo.frequency,110+240*run*(.4+.6*sp));to(w.hi.frequency,1200+5600*run*speed);to(w.motor.gain,HUM*w.power*(1+.5*Math.max(0,w.power-w.run))*(.45+.55*sp)*(NBL>1?.75:1)*(1-.65*s.cave))});
       to(hush.frequency,20000*(.025**s.cave),.3);
       const hiss=Math.max(0,(p-.35)/.65)**1.3;
       for(const w of leaks){move(w.p,P[w.n],P[w.n+1],P[w.n+2]);const near=Math.max(0,Math.min(1,(1-Math.hypot(P[w.n]-s.x,P[w.n+1]-s.y,P[w.n+2]-s.z))/.6));to(w.g.gain,hiss*.055*near);const f=w.f*(.88+.12*p);to(w.b.frequency,f);to(w.o.frequency,f)}
     }}}
 // What the ears need to know, gathered from the physics.
 const inCave=p=>{let k=0;for(const c of M.caves)k=Math.max(k,Math.min(1,Math.max(0,Math.min(p.x-c[0],c[1]-p.x,p.z-c[2],c[3]-p.z,c[4]-p.y)/.5)));return k*Math.min(1,steady/500)};
-const ears={creaks:[],now:0};let snd=null,muted=false;
+// KICK, in Pa: what one good jump adds to the pressure, less in the bigger inflatable.
+const ears={creaks:[],kicks:[],now:0},KICK=M.name==='arena'?40:270;let snd=null,muted=false;
 // How far has this body dragged or pressed the skin since it last let go? Quick, heavy movement gives a tight cluster of pops, shifting your weight only the odd one.
 const spread=s=>Math.exp(s*(Math.random()+Math.random()+Math.random()-1.5)*2);
 function strain(b){
@@ -1048,12 +1060,12 @@ function strain(b){
   if(v<.14)return;b.pull=(b.pull||0)+1.1*Math.tanh(v/.75)*DT;let at=0;
   while(b.pull>(b.give||.022)){b.pull-=b.give||.022;b.give=Math.max(.012,.022*spread(.45));at++;
     if(ears.creaks.length<30)ears.creaks.push([ears.now+Math.random()*DT,CREAK*(.22+.78*Math.min(1,v/2.4))*Math.min(1.6,spread(.5))*(b.limp?.3:.4),b.x,b.y,b.z,Math.max(0,bodies.indexOf(b))])}}
-const CREAK=.24,HUM=.027;
+const CREAK=.24,HUM=.027,AIR=.42;
 // A wall or pillar swaying in the breeze: the same rubbing, softer, from its foot where it bends.
 function rustle(o,v){if(v<.02)return;o.pull+=Math.min(.35,v)*DT*1.6;while(o.pull>o.give){o.pull-=o.give;o.give=Math.max(.008,.018*spread(.6));
   if(o.near&&ears.creaks.length<24)ears.creaks.push([ears.now+Math.random()*DT,CREAK*.42*Math.min(1,.3+v*3)*Math.min(1.6,spread(.5)),o.x,Math.max(1,o.lo+.4),o.z,1+tall.indexOf(o)%5])}}
-function listen(b){if(b===me)ears.now+=DT;if(b.touch)strain(b)} // once per physics step for each body
-function heard(){return Object.assign(ears,{cave:inCave(eye),x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PWORK})}
+function listen(b){if(b===me){ears.now+=DT;if(ears.kicks.length>40)ears.kicks.shift();ears.kicks.push([ears.now,(gauge-steady)/KICK*Math.min(1,steady/900)])}if(b.touch)strain(b)} // once per physics step for each body
+function heard(){return Object.assign(ears,{cave:inCave(eye),x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PWORK,flow:Math.min(1,flow/FLOWMAX)})}
 
 /* ---------- 7. Controls ---------- */
 const setSpeed=v=>{SPEED=v;$('blow').value=v*100;const o=$('blowv');if(o)o.value=Math.round(v*100)+'%'};
@@ -1063,7 +1075,7 @@ function home2(){held=null;$('grab').setAttribute('aria-pressed',false);const [x
 function reset(){home2();if(net.role==='guest'||bodies.length>1)return;setSpeed(1);setAir(0,true);running.fill(true);showBlowers();lay();ballsHome()} // with friends around, only you go back to the start
 $('reset').onclick=reset;$('push').onclick=push;$('grab').onclick=grab;$('jump').onpointerdown=e=>{e.preventDefault();jump()};$('jump').onclick=e=>{if(!e.detail)jump()};
 // Sound: browsers only allow it after a click, tap or key press.
-{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower air'],['hum','Blower motor hum'],['castle','Skin creaks'],['whistle','Seam whistle']]){
+{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower air'],['huff','Blower huff when you land'],['hum','Blower motor hum'],['castle','Skin creaks'],['whistle','Seam whistle']]){
   const l=document.createElement('label'),i=document.createElement('input');l.textContent=name;l.htmlFor=i.id='vol-'+k;Object.assign(i,{type:'range',min:0,max:1,step:.01});i.value=MIX[k];
   i.oninput=()=>{MIX[k]=+i.value;snd?.volume();try{localStorage.setItem('castle-sound',JSON.stringify(MIX))}catch{}};box.append(l,i)}
  const m=document.createElement('button');m.id='mute';m.className='quiet';m.textContent='Mute (M)';m.setAttribute('aria-pressed','false');m.onclick=()=>mute();box.append(m)}
@@ -1760,7 +1772,8 @@ setTimeout(newer,8000);setInterval(newer,LOOK);document.addEventListener('visibi
 /* ---------- 10. Loop ---------- */
 let dimmed=0;
 function draw(){
-  curve();drawBalls();fans.forEach((f,k)=>{f.spin+=((level>0&&running[k]?.65*SPEED:0)-f.spin)*.02;f.fan.rotation.x+=f.spin});
+  curve();drawBalls();fans.forEach((f,k)=>{const on=level>0&&running[k],push=Math.max(-1,Math.min(2.5,(gauge-steady)/KICK))*Math.min(1,steady/900);
+    f.kick+=(push-f.kick)*.3;f.g.position.y=.0035*Math.max(0,f.kick);f.g.position.x=M.blowers[k].x+M.blowers[k].dx*.004*f.kick;f.g.position.z=M.blowers[k].z+M.blowers[k].dz*.004*f.kick;f.lamp.color.setHex(on?0xff3b2f:0x7a1512);f.lamp.emissive.setHex(on?0x8a1a10:0)}); // each landing gives them a small shove
   for(const [g,i] of grips)g.position.set(P[i],P[i+1],P[i+2]);
   for(const [g,a,b] of rungs){onSkin(va,a);onSkin(vb,b);g.position.copy(va).add(vb).multiplyScalar(.5);g.quaternion.setFromUnitVectors(UP,vb.sub(va).normalize())}
   const e=lookFrom(me);bobY=Math.abs(e.y-bobY)>1.2?e.y:bobY+(e.y-bobY)*(COMFY.bob>.98?1:.05+.95*COMFY.bob**2); // View bounce, from Comfort
