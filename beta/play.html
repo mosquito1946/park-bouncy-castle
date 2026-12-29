@@ -96,7 +96,7 @@ body.pad button:focus,body.pad input:focus{outline:4px solid #ffcf4d;outline-off
 @media(hover:none),(max-width:700px),(max-height:500px){#tip{top:calc(max(10px,env(safe-area-inset-top)) + 32px)}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.39</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.40</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -1345,7 +1345,7 @@ function makeSound(ctx){
     // The huff: the squeezed air coming back at the fan. Measured from a real one too: nearly all of it between 220 and 900 Hz.
     const mouth=place(gx,.4,gz,3,.7,bus.huff),hf=gain(0,mouth),low=filt('highpass',210,.6,filt('lowpass',420,.7,filt('lowpass',1000,.5,hf)));loop(white[(k+1)%2],low,.9-.011*k);drive(swell,.4*many,hf.gain);
     return {suck,lo,hi,motor,mo,run:0,power:0,off}});
-  /* Ear to the skin: lie down and the world goes dull, and you hear the blower through the bed instead of through the air: only its lowest notes, and a slow push of air underneath. */
+  /* Ear to the skin: lie face down and the world goes dull, and you hear the blower through the bed instead of through the air: only its lowest notes, and a slow push of air underneath. */
   const bed=gain(0,filt('lowpass',230,.6,bus.skin)),bedHum=osc('sine',50,bed);bedHum.setPeriodicWave(mains);const under=gain(0,filt('lowpass',150,.5,filt('highpass',38,.5,bus.skin)));loop(white[0],under,.5);drive(swell,.55,under.gain);osc('sine',.11,gain(.006,under.gain));
   /* Seam leaks: thin breathy whistles that you only find when you put your ear near them. */
   const leaks=LEAKS.map((n,i)=>{const p=place(0,0,0,.4,1.7,bus.whistle),g=gain(0,p),f=[7350,8800,9650,8100,10400,7800][i];
@@ -1397,7 +1397,8 @@ function rustle(o,v){if(v<.02)return;o.pull+=Math.min(.35,v)*DT*.8;while(o.pull>
 let hugHeard=0;
 function listen(b){if(b===me){ears.now+=DT;if(ears.kicks.length>40)ears.kicks.shift();ears.kicks.push([ears.now,(gauge-steady)/KICK*Math.min(1,steady/900)])}if(b.touch)strain(b);if(b===me){sense();landed();if(hugIn&&Math.abs(hugNow-hugHeard)>.05){hugHeard=hugNow;if(ears.creaks.length<24)for(const c of M.hugs)ears.creaks.push([ears.now+Math.random()*.1,CREAK*.3*spread(.5),me.x+(Math.random()-.5)*.8,.75,(c.start,P[c.start*3+2]),2])}}} // once per physics step for each body
 let earTo=0,tunnelTo=0;
-function heard(){earTo+=(closeTo(me)-earTo)*.035;tunnelTo+=((M.low&&me.y<BASE+.6&&M.low(me.x,me.z)?1:0)-tunnelTo)*.035;return Object.assign(ears,{ear:earTo,tunnel:tunnelTo,cave:inCave(eye),x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PWORK,flow:Math.min(1,flow/FLOWMAX)})}
+const earDown=b=>b.stance==='prone'&&!b.limp&&(b.touch||b.count)?1:0; // only face down puts an ear to the skin. Sitting and lying on your back leave the world as it is
+function heard(){earTo+=(earDown(me)-earTo)*.035;tunnelTo+=((M.low&&me.y<BASE+.6&&M.low(me.x,me.z)?1:0)-tunnelTo)*.035;return Object.assign(ears,{ear:earTo,tunnel:tunnelTo,cave:inCave(eye),x:eye.x,y:eye.y,z:eye.z,yaw,pitch,on:level>0,speed:SPEED,press:gauge/PWORK,flow:Math.min(1,flow/FLOWMAX)})}
 
 
 /* ---------- 8b. Feel: what would be under your hands, sent to the controller's motors, or the phone's where the browser allows it. ---------- */
@@ -1435,7 +1436,7 @@ function reset(){home2();if(net.role==='guest'||bodies.length>1)return;setSpeed(
 $('reset').onclick=reset;$('push').onclick=push;$('grab').onclick=grab;$('jump').onpointerdown=e=>{e.preventDefault();jumpDown=true;jump()};for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>{jumpDown=false});$('jump').onclick=e=>{if(!e.detail)jump()};
 // Sound: browsers only allow it after a click, tap or key press.
 const CAN_LOCK=!(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-const mixing=[],later_=[];{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower air'],['huff','Blower huff when you land'],['hum','Blower motor hum'],['castle','Skin creaks'],['whistle','Seam whistle'],['skin','Blower through the skin, lying down']]){
+const mixing=[],later_=[];{const box=$('mixer');for(const [k,name] of [['all','Everything'],['outside','Birds and traffic'],['blower','Blower air'],['huff','Blower huff when you land'],['hum','Blower motor hum'],['castle','Skin creaks'],['whistle','Seam whistle'],['skin','Blower through the skin, face down']]){
   const l=document.createElement('label'),i=document.createElement('input');l.textContent=name;l.htmlFor=i.id='vol-'+k;Object.assign(i,{type:'range',min:0,max:1,step:.01});i.value=MIX[k];mixing.push([i,k]);
   i.oninput=()=>{MIX[k]=+i.value;snd?.volume();try{localStorage.setItem('castle-sound',JSON.stringify(MIX))}catch{}};box.append(l,i)}
  if(CAN_LOCK){const lab=t=>{const d=document.createElement('div');d.className='lab';d.textContent=t;box.append(d)},seg=(k,opts)=>{const s=document.createElement('div');s.className='seg';s.setAttribute('role','group');for(const [v,t] of opts){const x=document.createElement('button');x.textContent=t;const mark=()=>x.setAttribute('aria-pressed',COMFY[k]===v);later_.push(mark);x.onclick=()=>{COMFY[k]=v;keep();for(const f of later_)f()};s.append(x)}box.append(s)};
