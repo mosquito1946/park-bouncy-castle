@@ -3,12 +3,13 @@
   "short_name": "Inflatable Lab",
   "description": "A 3D bouncy castle to pump up, bounce on and let down, on your own or with friends.",
   "lang": "en-GB",
-  "start_url": "./",
+  "id": "/park-bouncy-castle/",
+  "start_url": "play.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#9ccbe8",
-  "theme_color": "#9ccbe8",
+  "background_color": "#82c6f3",
+  "theme_color": "#82c6f3",
   "categories": ["games", "entertainment"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -16,6 +17,6 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "arena.jpg", "sizes": "1200x534", "type": "image/jpeg", "form_factor": "wide", "label": "The sensory arena, fully pumped up" }
+    { "src": "pics/arena-day.jpg", "sizes": "1400x700", "type": "image/jpeg", "form_factor": "wide", "label": "The sensory arena, fully pumped up" }
   ]
 }
