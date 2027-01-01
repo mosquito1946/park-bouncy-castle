@@ -2,21 +2,25 @@
 
 A 3D bouncy castle you can pump up, bounce on, squash and let down again, on your own or with friends. It's made with people with sensory needs in mind, and it runs in your web browser. You can also install it as an app.
 
-**[Play it here](https://mosquito1946.github.io/park-bouncy-castle/)**
+**[Play it here](https://mosquito1946.github.io/park-bouncy-castle/)** or read the [guide](https://mosquito1946.github.io/park-bouncy-castle/guide.html) and [what's new](https://mosquito1946.github.io/park-bouncy-castle/news.html). New things turn up first in the [beta](https://mosquito1946.github.io/park-bouncy-castle/beta/).
 
-![The sensory arena, fully pumped up: three slides, a striped quiet cave, squeeze rollers, bendy pillars, soft balls and some of its blowers](arena.jpg)
+![The sensory arena, fully pumped up: a cliff between two slides, a crash pad, a striped quiet cave, a curled crawl tunnel, squeeze rollers, bendy pillars and some of its blowers](pics/arena-day.jpg)
 
 ## What it does
 
 The inflatable is real simulated fabric, held up by simulated air. Slow the blowers and it softens, so you sink in. Switch them off and it lets you down gently, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
 
-There are three to choose from in **Places** on the in-game phone:
+There are five to choose from in **Places** on the in-game phone:
 
-- **Sensory arena:** three slides, squeeze rollers, a forest of bendy pillars, a dim quiet cave, blocks to jump from, a crash pillow and big soft balls.
+- **Sensory arena:** a cliff to jump off into a deep crash pad, bridges to a slide on either side, a winding crawl tunnel with a round den and a slow hug, squeeze rollers, a forest of bendy pillars, a dim quiet cave and big soft balls.
+- **Water slide:** a seven-metre drop with two lanes side by side, wet or dry, a long skim along the flat and a shallow pool to float in. There's a soft seat on the roof and a shady hideaway underneath.
+- **Colour domes:** one tall dome and three small ones, joined by tunnels you can walk through. The only light inside is daylight through the coloured skin. There's a deep soft floor to sink into, two small pods, and holds outside that take you up to sit on the very top.
 - **Bouncy castle:** a smaller one with a bouncy bed, a climbing wall and twin slides.
 - **Party castle:** one big bouncy bed with padded walls all round, a painted arch and a sheet over the top that lets the sun glow through.
 
-![The party castle: a purple bed under a yellow arch painted with balloons, stars and presents](party.jpg)
+![The water slide: two white lanes running down from a tall tower, along the flat and into a blue pool](pics/splash-day.jpg)
+
+![The party castle: a purple bed under a yellow arch painted with balloons, stars and presents](pics/party-day.jpg)
 
 ## Getting started
 
@@ -32,7 +36,9 @@ There are three to choose from in **Places** on the in-game phone:
 | Run | Hold Shift | Drag further out | Hold RB, or click the left stick |
 | Look around | Mouse (click to lock it in, Esc to get it back) | Drag on the right side | Right stick |
 | Jump, or stand up | Space | **Jump** | A |
-| Stand, kneel, sit or lie down | 1 to 7 | **Stance** | Y, or the D-pad |
+| Flip | Hold Space in the air | Hold **Jump** in the air | Hold A in the air |
+| Crawl | C. Again to lie flat | **Stance** | D-pad down, twice |
+| Stand, kneel, sit or lie down | 1 to 8 | **Stance** | Y, or the D-pad |
 | Push the skin, throw a ball | F | **Push** | RT |
 | Grab, or hug a ball | G | **Grab** | LT |
 | See yourself | V | **View** | View |
@@ -45,7 +51,7 @@ There are three to choose from in **Places** on the in-game phone:
 
 Xbox pads, Backbone and other standard controllers should work. Press any button to wake one up. The whole phone works with the D-pad: **A** chooses and **B** goes back.
 
-On the way down a slide you'll lie back or sit with your knees up, whichever comes up. Once in a while you'll trip and go down on your front.
+On the way down a slide you'll lie back or sit with your knees up, whichever comes up. Once in a while you'll trip and go down on your front. Walk up to a low tunnel and you'll go down on your hands and knees by yourself.
 
 Pictures show only what the camera sees, with no chat or buttons in them. They stay on your device unless you share them. On an iPhone or iPad, choose **Save Image** on the share screen to keep one.
 
@@ -53,10 +59,12 @@ Pictures show only what the camera sees, with no chat or buttons in them. They s
 
 Everyone's senses are different, so most of it can be turned up or down.
 
-- **Comfort:** how much the castle wobbles, how much your view bounces, look speed, up and down flipped, whether you sit or lie down on slides, whether you ever trip over, the light breeze, controller rumble, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
-- **Sound:** separate sliders for the birds and traffic, blower air, the blower's huff when someone lands, blower motor hum, skin creaks and seam whistle, plus mute.
+- **Calm, Balanced or Full** sets movement, sound, colour and touch together. You're asked the first time you play, and you can change it at any time.
+- **Comfort:** day or night, brighter or softer colours, how much the castle wobbles, how much your view bounces, look speed, up and down flipped, whether you sit or lie down on slides, whether you ever trip over, turning over in the air, the light breeze, splashes on your view, controller rumble, lighter graphics, on-screen buttons and larger text. If your device asks for less motion, the view starts off steadier.
+- **Sound:** separate sliders for the birds and traffic, blower air, the blower's huff when someone lands, blower motor hum, skin creaks, water and seam hiss, plus mute. You can keep it playing with the screen off, though not on an iPhone or iPad.
+- **Touch:** feel ribs, seams, squeezes and landings through a controller, or an Android phone that vibrates.
 - **Camera:** look through your own eyes, from behind, or from the front.
-- **The quiet cave** in the arena is dimmer, for a break.
+- **The quiet cave** in the arena is dimmer, for a break. The colour domes are softer and quieter inside. In the pool at the water slide you can lie back with your ears under and everything goes soft and far away.
 
 ## Playing together
 
@@ -64,6 +72,7 @@ Up to six people can share one inflatable.
 
 - **With a code:** open **Together** on the phone, press **Start a castle** and give your friends the code. The castle closes when the person who started it leaves.
 - **Friends:** once you've played together, tap **Add** next to someone's colour. They're kept in **Friends** on the phone, where you can see when they're playing and jump in without a code.
+- **Going somewhere else together:** open **Places** and tap **Vote to go here**. If more than half of you say yes, everyone moves to the new place and nobody is disconnected.
 - **Your own devices:** choose **My device** instead, and your friends list is shared between your phone, tablet and computer.
 
 Everyone needs the same version of the game. It's shown in the top left corner. The game looks for a newer one every five minutes and shows a card when there is one: choose **Update now**, or **Later** to be reminded in a while.
@@ -98,11 +107,11 @@ Once it's opened online, the game also works without a connection when you're pl
 
 ## Running your own copy
 
-The game itself is one file, `index.html`. Open it in a browser to play on your own, or put it on any web host that uses https to play together. It loads two libraries from the internet the first time.
+The game itself is one file, `play.html`. Open it in a browser to play on your own, or put it on any web host that uses https to play together. It loads two libraries from the internet the first time.
 
-The other files are for installing it as an app: `manifest.webmanifest`, `sw.js`, `version.txt` and the `icons` folder. If you change the version in `index.html`, change `version.txt` to match.
+`index.html`, `guide.html` and `news.html` are the reading pages, with their pictures in `pics`. The other files are for installing it as an app: `manifest.webmanifest`, `sw.js`, `version.txt` and the `icons` folder. If you change the version in `play.html`, change `version.txt` to match. The `beta` folder holds the try-out version of the same site.
 
-`index.html` is built from smaller source files, which aren't in this repository yet.
+`play.html` is built from smaller source files, which aren't in this repository yet.
 
 ## Good to know
 
