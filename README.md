@@ -8,7 +8,7 @@ A 3D bouncy castle you can pump up, bounce on, squash and let down again, on you
 
 ## What it does
 
-The inflatable is real simulated fabric, held up by simulated air. Slow the blowers and it softens, so you sink in. Switch them off and it lets you down gently, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
+The inflatable is real simulated fabric, held up by simulated air. Slow the blowers and it softens, so you sink in. Press **Deflate** and it goes soft but stays standing for about 25 seconds, so everyone can get off. Then the zips open, and it lets you down gently and folds flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
 
 There are five to choose from in **Places** on the in-game phone:
 
@@ -45,7 +45,7 @@ There are five to choose from in **Places** on the in-game phone:
 | Take a picture | P, or the camera button | Camera button, top right | Click the right stick |
 | Phone in and out | Tab | **Phone** | Menu (☰) |
 | Chat | T | **Chat** | X |
-| Air in, air out | E, Q | **Blower** on the phone | **Blower** on the phone |
+| Air in, air out (Q again opens the zips straight away) | E, Q | **Blower** on the phone | **Blower** on the phone |
 | Mute | M | **Sound** on the phone | **Sound** on the phone |
 | Start again | R | **Blower** on the phone | **Blower** on the phone |
 
