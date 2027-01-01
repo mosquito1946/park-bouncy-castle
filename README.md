@@ -10,10 +10,11 @@ A 3D bouncy castle you can pump up, bounce on, squash and let down again, on you
 
 The inflatable is real simulated fabric, held up by simulated air. Slow the blowers and it softens, so you sink in. Switch them off and it lets you down gently, folds and goes flat. Switch them on and it fills back up, tubes first. It moves under you, and everyone feels each other's bounces. Land, and you'll hear the blower huff as the air is pushed back at it. Now and then a light breeze makes the taller parts sway and creak a little.
 
-There are four to choose from in **Places** on the in-game phone:
+There are five to choose from in **Places** on the in-game phone:
 
 - **Sensory arena:** a cliff to jump off into a deep crash pad, bridges to a slide on either side, a winding crawl tunnel with a round den and a slow hug, squeeze rollers, a forest of bendy pillars, a dim quiet cave and big soft balls.
 - **Water slide:** a seven-metre drop with two lanes side by side, wet or dry, a long skim along the flat and a shallow pool to float in. There's a soft seat on the roof and a shady hideaway underneath.
+- **Colour domes:** one tall dome and three small ones, joined by tunnels you can walk through. The only light inside is daylight through the coloured skin. There's a deep soft floor to sink into, two small pods, and holds outside that take you up to sit on the very top.
 - **Bouncy castle:** a smaller one with a bouncy bed, a climbing wall and twin slides.
 - **Party castle:** one big bouncy bed with padded walls all round, a painted arch and a sheet over the top that lets the sun glow through.
 
@@ -63,7 +64,7 @@ Everyone's senses are different, so most of it can be turned up or down.
 - **Sound:** separate sliders for the birds and traffic, blower air, the blower's huff when someone lands, blower motor hum, skin creaks, water and seam hiss, plus mute. You can keep it playing with the screen off, though not on an iPhone or iPad.
 - **Touch:** feel ribs, seams, squeezes and landings through a controller, or an Android phone that vibrates.
 - **Camera:** look through your own eyes, from behind, or from the front.
-- **The quiet cave** in the arena is dimmer, for a break. In the pool at the water slide you can lie back with your ears under and everything goes soft and far away.
+- **The quiet cave** in the arena is dimmer, for a break. The colour domes are softer and quieter inside. In the pool at the water slide you can lie back with your ears under and everything goes soft and far away.
 
 ## Playing together
 
@@ -71,6 +72,7 @@ Up to six people can share one inflatable.
 
 - **With a code:** open **Together** on the phone, press **Start a castle** and give your friends the code. The castle closes when the person who started it leaves.
 - **Friends:** once you've played together, tap **Add** next to someone's colour. They're kept in **Friends** on the phone, where you can see when they're playing and jump in without a code.
+- **Going somewhere else together:** open **Places** and tap **Vote to go here**. If more than half of you say yes, everyone moves to the new place and nobody is disconnected.
 - **Your own devices:** choose **My device** instead, and your friends list is shared between your phone, tablet and computer.
 
 Everyone needs the same version of the game. It's shown in the top left corner. The game looks for a newer one every five minutes and shows a card when there is one: choose **Update now**, or **Later** to be reminded in a while.
