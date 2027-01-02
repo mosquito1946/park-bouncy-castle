@@ -108,7 +108,7 @@ body:has(#vote:not([hidden])) #tagBar{visibility:hidden}#tagBar{position:absolut
 @keyframes puff{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){#curtain i{animation:none}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.51</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.52</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -750,7 +750,7 @@ function LAKEPARK(){
   // hill() stands things on a bed. Here they sit on the water instead.
   const sunk=c=>{for(let i=c.start;i<c.end;i++)pos[i][1]-=BASE-.01;return c};
   const stones=[stone(-3.75,-.35,.78,SUN,CREAM),stone(3.75,.1,.78,SUN,CREAM),stone(5.45,-.75,.74,LEAF,CREAM),stone(1.6,-2.62,.8,LEAF,CREAM),stone(2.05,-4.1,.72,SUN,CREAM),stone(-5.6,.2,.74,TEAL,CREAM)];stones.forEach(sunk);
-  const nest=sunk(hill('Nest pad',{x:8.15,z:-1.3,rx:1.95,rz:1.95,H:.78,n:48,hollow:[0,0,0,1.25,.4,0],col:k=>Math.floor(k/2)%2?LILAC:ROSE,under:ROSE,opt:{...O,low:true,moor:1.2}}));
+  const nest=sunk(hill('Nest pad',{x:8.15,z:-1.3,rx:1.95,rz:1.95,H:.78,n:48,hollow:[0,0,0,1.25,.4,0],col:k=>Math.floor(k/2)%2?LILAC:ROSE,under:ROSE,opt:{...O,low:true,moor:1.2,ride:.33}}));
   // The iceberg: a long slope up the front with holds, a flat top, and a sheer drop on the side by the bag.
   const IX0=-7.05,IX1=-4.35,IF=-1.05,IT=-5.0,IB=-7.3,IH=3.9,slope=z=>lerp(.42,IH,Math.max(0,Math.min(1,(IF-z)/(IF-IT))));
   const ice=slab('Ice Cliff','deck',{nu:16,ribs:6,sub:3,rows:5,puff:.07,side:FROST,lean:true,ties:true,brace:true,edgeOf:[.02,.02],col:r=>r%2?CREAM:BLUE,opt:{...O,moor:8},P:(u,v,top,b)=>{const z=lerp(IF,top?IB:IB+.1,u);return [lerp(IX0,IX1,v),top?slope(z)+b:.01,z]}});ice.high=true;ice.solid=(x,z)=>x>IX0+.1&&x<IX1-.1&&z>IB+.15&&z<-3;
@@ -760,7 +760,8 @@ function LAKEPARK(){
   const log=tube('Log',[[0,0],[.04,.3],[.2,.36],...range(1,10).map(i=>[.2+i*.4,.36]),[4.4,.3],[4.44,0]].map(([a,r])=>[2.95+a*.934,.37,2.55-a*.357,r]),12,[0,1,0],k=>Math.floor(k*9)%2?TEAL:SUN,{...O,moor:2});
   const blowers=[];for(const s of [-1,1])for(const z of [11.75,10.85])blowers.push(blowerTube(s*1.2,z,s,0,jetty,10,8));
   // The bag has its own air, and not quite enough to fill it. Land on one end and the air rushes to the other.
-  const N2=64,bag=sunk(hill('Air bag',{x:-.45,z:-6.35,rx:3.75,rz:1.55,H:1.5,n:N2,step:.29,plump:true,col:(k,i)=>{const q=(i+.5)*(k>5?8:k>3?4:k>1?2:1)/N2,e=Math.min(q%1,1-q%1);return k>0&&k<7&&e<.09?TEAL:Math.floor(k/2)%2?SUN:CORAL},under:CORAL,opt:{alone:true,moor:5,airy:.5,ropes:40,vents:{area:0,opens:1e6,wide:1,rest:480,fan:.9}}}));
+  const N2=64,bag=sunk(hill('Air bag',{x:-.45,z:-6.35,rx:3.75,rz:1.55,H:1.5,n:N2,step:.29,plump:true,col:(k,i)=>{const q=(i+.5)*(k>5?8:k>3?4:k>1?2:1)/N2,e=Math.min(q%1,1-q%1);return k>0&&k<7&&e<.09?TEAL:Math.floor(k/2)%2?SUN:CORAL},under:CORAL,opt:{alone:true,moor:5,airy:.5,ropes:40,vents:{area:0,opens:1e6,wide:1,rest:1000,fan:1.25,slow:.8}}}));
+  for(let k=0;k<12;k++){const path=bag.rows.slice(1,-1).map(r=>r[Math.round(k/12*r.length)%r.length]),[ax,,az]=pos[path[0]],l=Math.hypot(bag.x-ax,bag.z-az);climbs.push({path,c:bag,dx:(bag.x-ax)/l,dz:(bag.z-az)/l,half:.9,up:1.5,only:true})} // it is a walk up from any side
   // Where to sit: a strap to hold on to at the far end, sewn on between two grips.
   const strap=(()=>{let v=0,d=9;const on=[];for(const r of bag.rows)for(const i of r){const e=Math.hypot(pos[i][0]-2.2,pos[i][2]+6.35);if(e<d){d=e;v=i}}for(const s of [-.34,.34]){let b=0,e=9;for(const r of bag.rows)for(const i of r){const q=Math.hypot(pos[i][0]-1.95,pos[i][2]+6.35-s);if(q<e&&i!==v){e=q;b=i}}on.push(b);grips.push([b,CREAM])}return {v,on}})();
   const pieces=[jetty,raft,...stones,nest,ice,log,bag];
@@ -851,7 +852,7 @@ function volume(){CORE.volume();own.forEach((s,k)=>{s.vol=Math.max(.003,VOL[k+1]
 // A landing bag has air of its own, far softer than the rest. Flaps down its sides are held shut by stretchy cord. Land on it and the pressure pushes them open: the harder you land, the wider they go.
 // So the air gets out fast enough not to throw you back, and slowly enough to catch you. Then the cord pulls them shut and the fans fill it up again under you.
 function breathe(){const {area,opens,wide}=BAG.c.vents,p=Math.max(0,BAG.gauge);BAG.open=Math.max(0,Math.min(1,(p-opens)/wide));const out=(BAG.leak+area*BAG.open+(level>0?0:.5*zip))*.65*Math.sqrt(2*p/1.2);BAG.out+=(out-BAG.out)*.2;BAG.gas=Math.max(BAG.vol*.5,BAG.gas-out*H)}
-function fillBag(){const {rest,fan}=BAG.c.vents,to=level>0?rest*SPEED*SPEED*reachP*Math.min(1,level/100):0;BAG.soft+=(BAG.gauge-BAG.soft)*.1;if(to&&BAG.gauge<to*1.5&&(!BAG.part||BAG.gas<BAG.part*BAG.rest))BAG.gas+=fan*(BAG.vol>BAG.rest*.9?.35:1)*SPEED*DT*Math.max(0,Math.min(1,(to*1.15-BAG.gauge)/(to*.3)));else if(!to&&BAG.gauge<0)BAG.gas+=Math.min(.2*DT,BAG.vol-BAG.gas)}
+function fillBag(){const {rest,fan}=BAG.c.vents,to=level>0?rest*SPEED*SPEED*reachP*Math.min(1,level/100):0;BAG.soft+=(BAG.gauge-BAG.soft)*.1;if(to&&BAG.gauge<to*1.5&&(!BAG.part||BAG.gas<BAG.part*BAG.rest))BAG.gas+=fan*(BAG.vol>BAG.rest*.9?BAG.c.vents.slow||.35:1)*SPEED*DT*Math.max(0,Math.min(1,(to*1.15-BAG.gauge)/(to*.3)));else if(!to&&BAG.gauge<0)BAG.gas+=Math.min(.2*DT,BAG.vol-BAG.gas)}
 // The most a bag this full could hold. A half-empty one has slack to take up first, so extra air makes it rise rather than strain.
 const holds=f=>{const t=Math.max(0,Math.min(1,(f-.45)/.45));return 170+(PTOP*2.2-170)*t*t*(3-2*t)};
 // While it is a slack heap, going up or down, it gives like a half-filled bag: the pressure is only what it takes to lift the skin as the blowers push air in, or to squeeze it back out through the open tubes. Once a heap comes to rest that is nothing at all.
@@ -912,9 +913,11 @@ const LAYERS=Math.max(4,Math.ceil(N/700)),MIDDLES=Math.max(8,Math.ceil(T3.length
 let nn=0;
 // Afloat: each bit of skin below the surface is pushed up by the water it has moved aside, and the water drags at it. Moorings bring each piece gently home, and turn it straight.
 const LAKE=M.lake||null,SEA=.06,sea=(x,z)=>!LAKE?-9:SEA+.016*Math.sin(beatNo*.019+z*.9+x*.25)+.013*Math.sin(beatNo*.0137-x*1.1+z*.4);
-const RAFTS=!LAKE?[]:chambers.map((c,k)=>{let x=0,z=0,n=0,rr=0;for(let i=c.start;i<c.end;i++){x+=pos[i][0];z+=pos[i][2];n++}x/=n;z/=n;for(let i=c.start;i<c.end;i++)rr+=(pos[i][0]-x)**2+(pos[i][2]-z)**2;return {c,k,x,z,rr,n,moor:c.moor||0,s:[0,0,0],cx:x,cz:z}});
+const RAFTS=!LAKE?[]:chambers.map((c,k)=>{let x=0,z=0,n=0,rr=0;for(let i=c.start;i<c.end;i++){x+=pos[i][0];z+=pos[i][2];n++}x/=n;z/=n;for(let i=c.start;i<c.end;i++)rr+=(pos[i][0]-x)**2+(pos[i][2]-z)**2;return {c,k,x,z,rr,n,top:range(c.start,c.end).reduce((s,i)=>s+pos[i][1],0)/n+.28,moor:c.moor||0,s:[0,0,0],cx:x,cz:z}});
 function swellUnder(){ // once a step: how the water lies under each piece, and the pull of its mooring
-  for(const r of RAFTS){const {c}=r;let x=0,z=0;for(let i=c.start*3;i<c.end*3;i+=3){x+=P[i];z+=P[i+2]}x/=r.n;z/=r.n;const s=sea(x,z)+(c.tube?0:ripple(x,z)*.6);r.s[0]=s;r.s[1]=(sea(x+.5,z)-sea(x-.5,z));r.s[2]=(sea(x,z+.5)-sea(x,z-.5));
+  for(const r of RAFTS){const {c}=r;let x=0,z=0,h=0;for(let i=c.start*3;i<c.end*3;i+=3){x+=P[i];h+=P[i+1];z+=P[i+2]}x/=r.n;z/=r.n;h/=r.n;
+    {const v=(h-(r.h??h))/DT,e=h-r.top;r.h=h;if(e>0&&!c.tube){const a=(Math.min(60,e*90)+Math.max(0,v)*9)*DT*H;for(let i=c.start*3;i<c.end*3;i+=3)Q[i+1]+=a}} // the ropes only let it lift so far off the water
+    const s=sea(x,z)+(c.tube?0:ripple(x,z)*.6);r.s[0]=s;r.s[1]=(sea(x+.5,z)-sea(x-.5,z));r.s[2]=(sea(x,z+.5)-sea(x,z-.5));
     if(r.moor){let t=0;for(let i=c.start;i<c.end;i++)t+=(R0[i*3]-r.x)*(P[i*3+2]-z)-(R0[i*3+2]-r.z)*(P[i*3]-x);t/=r.rr;const vx=(x-r.cx)/DT,vz=(z-r.cz)/DT,vt=(t-(r.t||0))/DT;r.t=t;
       const ax=-r.moor*(x-r.x)-1.6*vx,az=-r.moor*(z-r.z)-1.6*vz,at=-r.moor*1.6*t-1.8*vt,q=DT*H;for(let i=c.start*3;i<c.end*3;i+=3){Q[i]-=(ax-at*(P[i+2]-z))*q;Q[i+2]-=(az+at*(P[i]-x))*q}}
     if(c.ropes){let y=0,t=0,d=0;for(let i=c.start*3;i<c.end*3;i+=3)y+=P[i+1];y/=r.n;const y0=r.y??=(()=>{let s=0;for(let i=c.start*3;i<c.end*3;i+=3)s+=R0[i+1];return s/r.n})();for(let i=c.start*3;i<c.end*3;i+=3){const a=R0[i+1]-y0,b=R0[i+2]-r.z;t+=a*(P[i+2]-z)-b*(P[i+1]-y);d+=a*a+b*b}t/=d; // roped down both sides, so it does not roll over
@@ -1016,11 +1019,11 @@ function climb(b){
   press2(b,w,lift);return true}
 // Sitting on the far end of the big bag you have a strap to hold, so you do not slide off. When somebody lands on the other end the air rushes across in a wave, and it throws you up and out over the water.
 const WAVEAT=8,WAVEFOR=14;let tide=null;
-const seated=b=>{if(b.stance==='stand'||b.stance==='crawl'||b.loose2>0)return 9;const s=M.strap.v*3;const low=Math.min(...b.ys);return low>P[s+1]+.8||low<P[s+1]-1.2?9:Math.hypot(P[s]-b.x,P[s+2]-b.z)};
+const seated=b=>{if(b.stance==='stand'||b.stance==='crawl'||b.loose2>0)return 9;const s=M.strap.v*3;const low=Math.min(...b.ys);return low>P[s+1]+.8||low<P[s+1]-.7?9:Math.hypot(P[s]-b.x,P[s+2]-b.z)};
 // On your own? Push while you are holding the strap, and the big ball comes down on the other end.
 let dropAt=-999,told2=-1;function dropBall(){if(!LAKE||!me.held||net.role==='guest'||gauge<900)return false;const o=balls.find(o=>o.r>.45);if(beatNo-dropAt<200||o.by)return true;dropAt=beatNo;Object.assign(o,{x:R0[M.strap.v*3]-4.9,y:5.4,z:R0[M.strap.v*3+2],vx:0,vy:0,vz:0,sq:0});return true}
 function strapWords(){const n=bodies.length>1?1:0;if(!me.held||told2>=n+1)return;told2=n+1;say(n?'You’re holding the strap. When somebody lands on the other end, up you go.':`You’re holding the strap. ${padOn?'Press RT':touchy?'Tap Push':'Press F'} and the big ball lands on the other end.`,7000)}
-function strapped(b){if(b.loose2>0)b.loose2--;const l=seated(b),s=M.strap.v*3;b.held=l<1.1&&b.l<.05;if(!b.held)return;if(b===me)strapWords();const k=Math.min(14,l*22)/(l||1);b.vx+=((P[s]-b.x)*k-b.vx*3)*DT;b.vz+=((P[s+2]-b.z)*k-b.vz*3)*DT}
+function strapped(b){if(b.loose2>0)b.loose2--;const l=seated(b),s=M.strap.v*3;b.held=BAG.soft>420&&l<1.1&&b.l<.05;if(!b.held)return;if(b===me)strapWords();const k=Math.min(14,l*22)/(l||1);b.vx+=((P[s]-b.x)*k-b.vx*3)*DT;b.vz+=((P[s+2]-b.z)*k-b.vz*3)*DT}
 function tideStep(){
   const s=M.strap.v*3;for(const b of bodies){const stand=b.stance==='stand',v=stand?b.vy:b.vs.reduce((a,v)=>a+v,0)/b.vs.length,low=stand?b.y:Math.min(...b.ys),on=b.touch&&low<2.2&&low>-.2&&Math.abs(b.z-R0[s+2])<1.7&&b.x>R0[s]-6.6&&b.x<R0[s]-1.5;
     if(on&&b.fell<-3&&!tide)tide={t:0,v:Math.min(6.4,1+.68*-b.fell)};b.fell=b.touch||low<.3?0:Math.min(b.fell||0,v)}
@@ -1028,6 +1031,11 @@ function tideStep(){
   if(!tide)return;const t=++tide.t-WAVEAT;if(t>40){tide=null;return}if(t<=0||t>WAVEFOR)return;const want=tide.v*t/WAVEFOR;
   for(let i=BAG.c.start*3;i<BAG.c.end*3;i+=3){const d=Math.hypot(P[i]-P[s],P[i+2]-P[s+2]);if(d<1.5){const go=want*.7*(1-d/1.5),v=(P[i+1]-Q[i+1])/H;if(v<go)Q[i+1]=P[i+1]-go*H}}
   for(const b of bodies){if(!(b.thrown>=0)){if(t>1||seated(b)>1.25)continue;b.thrown=0;b.held=false}if(++b.thrown>=WAVEFOR){b.thrown=-1;b.loose2=100}b.held=false;for(let i=0;i<b.vs.length;i++)b.vs[i]=want+(b.vs[i]-want)*.35+9.81*DT;b.vx+=2.4/WAVEFOR;b.vz*=.9}} // the wave carries you, no faster and no slower
+// On the big bag while it fills: it has its own air and it is slack until the end, so it would fold up round you. It fills as if you weighed nothing, and you lie on the top of it all the way up.
+const BAGAT=BAG?chambers.indexOf(BAG.c):-1;function aboard(b){
+  const was=b.aboard;b.aboard=false;if(level<=0||BAG.soft>420||b.haul>0||b.l>.3)return void(was&&(b.ghost=-1));const stand=b.stance==='stand',low=stand?b.y:Math.min(...b.ys);let n=0,t=0;
+  for(let i=BAG.c.start;i<BAG.c.end;i++){if(sideOf[i]!==1)continue;const x=P[i*3]-b.x,z=P[i*3+2]-b.z,d=x*x+z*z;if(d<.3){const w=.32-d;n+=w;t+=P[i*3+1]*w}}
+  if(n<.25||low<t/n-(was?1:.45)||low<-.3)return void(was&&(b.ghost=-1));b.aboard=true;b.ghost=BAGAT;const v=stand?b.vy:b.vs.reduce((a,v)=>a+v,0)/b.vs.length,to=Math.max(-.7,Math.min(.7,(t/n+.02-low)*4)),a=Math.max(-4,Math.min(30,9.81+(to-v)*14))*DT;if(stand)b.vy+=a;else for(let i=0;i<b.vs.length;i++)b.vs[i]+=a+(v-b.vs[i])*.05;b.vx*=.94;b.vz*=.94}
 // Out of the lake: push towards anything that floats and you haul yourself up onto it. While you do, its side does not catch on you, and it lets go once you are clear above it.
 function brim(b,x,z,r,only){const tops={};for(let i=0;i<N*3;i+=3){const dx=P[i]-x,dz=P[i+2]-z;if(dx*dx+dz*dz<r*r){const k=HM[i/3];if(only===undefined||k===only)tops[k]=Math.max(tops[k]??-9,P[i+1])}}let top=99,k=-1;for(const q in tops)if(tops[q]>.1&&tops[q]<top){top=tops[q];k=+q}return [top,k]}
 function hoist(b){
@@ -1035,7 +1043,7 @@ function hoist(b){
   if(!b.haul&&(b.y<-.15||b.touch&&b.y<1)){const [top,k]=brim(b,b.x+u*.55,b.z+w*.55,.38);if(b.y<-.15?top<1.38:top-b.y>.75&&top-b.y<1.45){b.haul=130;b.onto=k;b.lip=top}}
   if(b.haul>0){b.haul--;b.on=b.onto;const [a]=brim(b,b.x+u*.4,b.z+w*.4,.4,b.onto),[o]=brim(b,b.x,b.z,.3,b.onto);if(a<1.6)b.lip+=(a-b.lip)*.2;
     if(b.y>b.lip+.04&&o<b.y+.02){b.haul=0;b.vx=u*1.2;b.vz=w*1.2;b.vy=Math.min(b.vy,.2);return}
-    const up=Math.max(-.3,Math.min(1.5,(b.lip+.12-b.y)*6));b.vy+=Math.max(0,Math.min(34,9.81+(up-b.vy)*18))*DT;const go=b.y>b.lip-.35?1.2:.3;b.vx+=(u*go-b.vx)*.2;b.vz+=(w*go-b.vz)*.2;b.rung+=DT*7}}
+    const up=Math.max(-.3,Math.min(1.5,(b.lip+.12-b.y)*6));b.vy+=Math.max(0,Math.min(34,9.81+(up-b.vy)*18))*DT;const [e]=brim(b,b.x+u*.24,b.z+w*.24,.16,b.onto),go=b.y>b.lip-.02?1.2:e<50&&e>b.y+.05?-.55:b.y>b.lip-.3?.1:.3;b.vx+=(u*go-b.vx)*.25;b.vz+=(w*go-b.vz)*.25;b.rung+=DT*7}} // up beside it first, and only then over the edge
 // Hands and feet share the climber's weight between the bits of skin they can reach.
 function press2(b,{dx,dz,c},lift){const J=BODY*lift*DT;let m=0;const n=[];for(let k=c.start,e=c.end;k<e;k++){const i=k*3,x=P[i]-b.x,y=P[i+1]-b.y,z=P[i+2]-b.z,a=x*dx+z*dz,q=x*dz-z*dx;if(a>-.1&&a<1&&y>-.1&&y<1.5&&q*q<.12){const M=mass(i);m+=M;n.push(i)}}
   if(m>0)for(const i of n)Q[i+1]+=J/m*H}
@@ -1169,7 +1177,7 @@ function footing(b){
   if(cloth&&steady<most)for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z,q=x*x+z*z;if(q>R*R)continue;b.skin.push(i);
     if(q<.2){if(!FLOPS[HM[i/3]])top=Math.max(top,P[i+1]);if(q<.1){sum+=P[i+1];n++}}}
   const low=b.stance==='stand'?b.y:Math.min(...b.ys);
-  b.limp=b.skin.length>0&&n>0&&top-Math.max(0,b.floor)<(b.limp?.9:.78)+(LAKE?.45:0)&&low<top+(b.limp?.55:.4)&&low>-.3; // up on top of something that still holds air, you are not on the heap
+  b.limp=b.skin.length>0&&n>0&&top-Math.max(0,b.floor)<(b.limp?.9:.78)+(LAKE&&b.x<-3.9?.45:0)&&low<top+(b.limp?.55:.4)&&low>-.3; if(b.aboard)b.limp=false; // up on top of something that still holds air, you are not on the heap
   b.trod=null;
   if(!b.limp&&cloth&&steady<25){b.skin.length=0; // part of a wall or tower is lying on the bed: tread on that too, but whatever still has air in it keeps its bounce and stays under you
     for(let k=0;k<NT;k++){if(!FLOPS[HM[k]]||!FALLEN[HM[k]])continue;const i=k*3,up=R0[i+1]-BASE;if(up<.25||P[i+1]-BASE>Math.min(up*.6,.3))continue;const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<R*R){b.skin.push(i);(b.trod||(b.trod=new Uint8Array(N)))[k]=1}}}
@@ -1254,13 +1262,14 @@ function touchBody(b,grip){
   b.count+=touch}
 // Tops you were never meant to stand on, and will: the slide roofs and the cave. They are thin, so they would fold right round your legs.
 // Where such a top is level enough to stand on, its full shape is known, and once you have sunk in this far the rest of it bears you up.
+const TOPRE=M.lake?/Cliff$|Nest/:/Cave|roof|Canopy|(Front|Rear) Arch|Cliff$|Bridge$|Ramp|Crash|Hill|Nest/;
 const PERCH=new Set(chambers.flatMap((c,i)=>/Cave|roof|side|Lane|Canopy|ridge|(Front|Rear) Arch|Hill|Nest/.test(c.name)?[i]:[])),topsOf=re=>{const m=new Map(),C=.1;
   for(let t=0;t<T3.length;t+=3){const [a,b,c]=[T3[t],T3[t+1],T3[t+2]];if(!re.test(chambers[HM[a/3]].name))continue;
     const ux=R0[b]-R0[a],uy=R0[b+1]-R0[a+1],uz=R0[b+2]-R0[a+2],vx=R0[c]-R0[a],vy=R0[c+1]-R0[a+1],vz=R0[c+2]-R0[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(ny<.62*Math.hypot(nx,ny,nz))continue;
     const X=[a,b,c].map(i=>R0[i]),Z=[a,b,c].map(i=>R0[i+2]),den=vz*ux-vx*uz;for(let i=Math.ceil(Math.min(...X)/C);i*C<=Math.max(...X);i++)for(let j=Math.ceil(Math.min(...Z)/C);j*C<=Math.max(...Z);j++){
-      const px=i*C-R0[a],pz=j*C-R0[a+2],u=(px*vz-pz*vx)/den,v=(pz*ux-px*uz)/den;if(u<-.01||v<-.01||u+v>1.01)continue;const k=i*4096+j,y=R0[a+1]+uy*u+vy*v-(/roof/.test(chambers[HM[a/3]].name)?.12:0);if(!(m.get(k)>=y))m.set(k,y)}}
-  return m},TOPS=topsOf(/Cave|roof|Canopy|(Front|Rear) Arch|Cliff$|Bridge$|Ramp|Crash|Hill|Nest/),INNER=M.softIn?topsOf(/Crash/):null,spotOf=(x,z)=>Math.round(x/.1)*4096+Math.round(z/.1),topY=(x,z)=>TOPS.get(spotOf(x,z))??-1,indoorTop=(x,z)=>INNER?.get(spotOf(x,z))??-1; // INNER: soft floors that have a roof over them
-const CAPS=new Set(chambers.flatMap((c,i)=>/Cave|roof|Canopy|(Front|Rear) Arch|Cliff$|Bridge$|Ramp|Crash|Hill|Nest/.test(c.name)?[i]:[]));
+      const px=i*C-R0[a],pz=j*C-R0[a+2],u=(px*vz-pz*vx)/den,v=(pz*ux-px*uz)/den;if(u<-.01||v<-.01||u+v>1.01)continue;const k=i*4096+j,y=(chambers[HM[a/3]].ride||0)+R0[a+1]+uy*u+vy*v-(/roof/.test(chambers[HM[a/3]].name)?.12:0);if(!(m.get(k)>=y))m.set(k,y)}}
+  return m},TOPS=topsOf(TOPRE),INNER=M.softIn?topsOf(/Crash/):null,spotOf=(x,z)=>Math.round(x/.1)*4096+Math.round(z/.1),topY=(x,z)=>TOPS.get(spotOf(x,z))??-1,indoorTop=(x,z)=>INNER?.get(spotOf(x,z))??-1; // INNER: soft floors that have a roof over them
+const CAPS=new Set(chambers.flatMap((c,i)=>TOPRE.test(c.name)?[i]:[]));
 // How far you sink into such a top at each pressure. While it is firm the skin alone carries you, and this only catches what it cannot.
 // As the air goes the skin buckles, and in real life the air trapped under you has to be squeezed out before you can go down: so you are let down, never dropped.
 const SINK=[[0,9,9],[120,3,3],[200,2,2],[300,1.5,1.5],[450,1,1],[650,.62,.62],[880,.46,.42],[1300,.36,.26],[1800,.31,.17],[9e9,.31,.17]]; // Pa, metres lying or sitting, metres standing
@@ -1273,9 +1282,9 @@ const topped=(b,low,stand)=>{ // on top of it, or underneath? While it unfolds i
 const KIN=chambers.map((c,i)=>c.on?chambers.indexOf(c.on):i),LIDS=chambers.flatMap((c,i)=>LID.subarray(c.start,c.end).includes(1)?[{c,i,x0:Math.min(...range(c.start,c.end).map(k=>R0[k*3])),x1:Math.max(...range(c.start,c.end).map(k=>R0[k*3])),z0:Math.min(...range(c.start,c.end).map(k=>R0[k*3+2])),z1:Math.max(...range(c.start,c.end).map(k=>R0[k*3+2]))}]:[]);
 function pinned(b,done){
   if((beatNo+(b.pid||0)*7)%20)return;const ls=LIDS.filter(l=>!(b.tent&&/Cave/.test(l.c.name))&&b.x>l.x0&&b.x<l.x1&&b.z>l.z0&&b.z<l.z1&&!(l.c.high&&M.low?.(b.x,b.z)&&!b.over));if(!ls.length||steady<700){b.pin=0;if(steady<300)b.ghost=-1;return}
-  let l=null,e=-1;for(const o of ls){if(b.ghost>=0&&KIN[o.i]!==b.ghost&&ls.length>1)continue;const near=o.c.high||o.c.low||o.c===M.burrow,wide=o.c.low?.3:1;let a=0,n=0; // of a big piece, only what is near you counts
-    for(let i=o.c.start*3;i<o.c.end*3;i+=3){if(near&&((R0[i]-b.x)**2+(R0[i+2]-b.z)**2>wide||!LID[i/3]))continue;n++;a+=Math.hypot(P[i]-R0[i],P[i+1]-R0[i+1],P[i+2]-R0[i+2])}if(n&&a/n>e){e=a/n;l=o}}
-  if(!l){b.pin=0;return}const [held,free]=l.c.low?[.36,.3]:[.8,.45]; // a low piece is held down just as surely, only not by as much
+  let l=null,e=-1;for(const o of ls){if(b.ghost>=0&&KIN[o.i]!==b.ghost&&ls.length>1)continue;const near=o.c.high||o.c.low||o.c===M.burrow,wide=o.c.low?.3:1,ra=RAFTS[o.i],fx=ra?ra.cx-ra.x:0,fz=ra?ra.cz-ra.z:0,fy=o.c.ride||0;let a=0,n=0; // of a big piece, only what is near you counts
+    for(let i=o.c.start*3;i<o.c.end*3;i+=3){if(near&&((R0[i]-b.x)**2+(R0[i+2]-b.z)**2>wide||!LID[i/3]))continue;n++;a+=Math.hypot(P[i]-R0[i]-fx,P[i+1]-R0[i+1]-fy,P[i+2]-R0[i+2]-fz)}if(n&&a/n>e){e=a/n;l=o}}
+  if(!l){b.pin=0;return}if(l.c.ride)e=b.sits;const [held,free]=l.c.ride?[.3,.1]:l.c.low?[.36,.3]:[.8,.45]; // a low piece is held down just as surely, only not by as much
   if(b.ghost>=0){if(e<free&&done)b.ghost=-1}else if(e>held){if(++b.pin>5){b.ghost=KIN[l.i];b.pin=0}}else b.pin=0}
 // The crash pad is made for landing in, so none of this gets between you and it. It only helps once the pad has gone soft with you on it.
 const padded=b=>M.soak&&!b.wary&&!(b.ghost>=0)&&b.x>M.soak[0]-.1&&b.x<M.soak[1]+.1&&b.z>M.soak[2]-.1&&b.z<M.soak[3]+1;
@@ -1291,7 +1300,7 @@ function perch(b){
   if((beatNo+b.x*7|0)%6===0||!b.over&&b.count)b.over=topped(b,low,stand);if(!b.over){b.met=false;b.ghost=-1;return}
   if(b.met&&h-low>b.deep+.8){b.over=b.met=false;b.ghost=-1;return} // somewhere else entirely by now
   b.up=stand;const v=stand?b.vy:b.vs.reduce((a,v)=>a+v,0)/b.vs.length,now=h-low,clear=b.ghost>=0&&chambers[b.ghost].low,goal=clear?-.08:M.sheetTop?Math.max(.31,sinkAt(Math.max(0,steady)*1.9,stand?2:1)-.3):sinkAt(Math.max(0,steady),stand?2:1)*(M.burrow&&h<BASE+1.7&&b.x>0&&M.low(b.x,b.z)?.6:1)-(b.heave||0),push=a=>{if(stand)b.vy+=a;else for(let i=0;i<b.vs.length;i++)b.vs[i]+=a};
-  if(b.wary||b.ghost>=0)pinned(b,clear?now<.02:now<goal+.15); // a thick piece has to let you all the way up, or you would be left inside it
+  b.sits=now;if(b.wary||b.ghost>=0)pinned(b,clear?now<.02:now<goal+.15); // a thick piece has to let you all the way up, or you would be left inside it
   if(b.touch||b.count||b.ghost>=0){if(!b.met){b.met=true;b.deep=Math.max(goal,Math.min(now,goal+3))}}else if(!b.met)return;
   b.wary=steady<950?480:Math.max(0,(b.wary||0)-(now>goal+.12?0:1)); // soft, or was a moment ago
   if(goal>b.deep)b.deep=Math.min(goal,b.deep+DOWN*DT,Math.max(b.deep,now+.12));else if(b.count||b.ghost>=0)b.deep=Math.max(goal,b.deep-RISE*DT,Math.min(b.deep,now-.12));
@@ -1341,7 +1350,7 @@ function keepIn(b){
   if(b.y<(M.keepFrom||.95)&&!b.within||b.y>M.top||steady<20)return;const firm=Math.min(1,steady/900),hard=b.within?2:1;
   for(const [axis,at,sign,from,to] of M.keep){const o=axis==='x'?b.z:b.x,e=(at-b[axis])*sign;if(M.flaps&&b.climb>.1||e<=0||e>1.05||o<from||o>to)continue;
     const v='v'+axis;b[v]+=Math.min(22,e*70)*hard*firm*DT*sign;if(b[v]*sign<0)b[v]*=1-.14*firm}}
-function beginStep(b){pose(b);footing(b);b.close.length=0;if(b.stance==='stand')for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<.36&&P[i+1]>b.y-.4&&P[i+1]<b.y+2.3)b.close.push(i)}drive(b);if(LAKE){hoist(b);strapped(b)}perch(b);if(b.haul>0)b.ghost=KIN[b.onto];keepIn(b);if(b.raise)b.close=b.close.filter(i=>!ROOF[i/3]);if(b.ghost>=0)b.close=b.close.filter(i=>KIN[HM[i/3]]!==b.ghost);if(b.on>=0)b.close=b.close.filter(i=>HM[i/3]!==b.on);gather(b);b.fy=0;if(b.rise>0||b.home||b.pop){b.close.length=0;for(const n of b.near)n.length=0}b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
+function beginStep(b){pose(b);footing(b);b.close.length=0;if(b.stance==='stand')for(let i=0;i<N*3;i+=3){const x=P[i]-b.x,z=P[i+2]-b.z;if(x*x+z*z<.36&&P[i+1]>b.y-.4&&P[i+1]<b.y+2.3)b.close.push(i)}drive(b);if(LAKE){hoist(b);strapped(b)}perch(b);if(b.haul>0)b.ghost=KIN[b.onto];if(LAKE)aboard(b);keepIn(b);if(b.raise)b.close=b.close.filter(i=>!ROOF[i/3]);if(b.ghost>=0)b.close=b.close.filter(i=>KIN[HM[i/3]]!==b.ghost);if(b.on>=0)b.close=b.close.filter(i=>HM[i/3]!==b.on);gather(b);b.fy=0;if(b.rise>0||b.home||b.pop){b.close.length=0;for(const n of b.near)n.length=0}b.hx=b.hy=b.hz=0;b.count=0;b.v0=[b.vx,b.vy,b.vz];b.ground=false}
 function endStep(b){
   if(b.on>=0)b.count+=4;backOut(b);freeUp(b);soothe(b);
   if((b.stance==='crawl'||b.stance==='prone')&&b.count){const v=b.vs.reduce((a,v)=>a+v,0)/b.vs.length;if(v>.25){const d=(v-.25)*.35;for(let i=0;i<b.vs.length;i++)b.vs[i]-=d}} // crawling keeps close to the skin: it does not set you bouncing
@@ -1440,7 +1449,7 @@ function squash(o,x,y,z,d){if(d>o.sq){o.sq=Math.min(o.r*.7,d);o.sx=x;o.sy=y;o.sz
 function moveBalls(){for(const o of balls){
   if(o.by){const b=o.by,f=b.stance==='stand'?.3+o.r*.72:.34+o.r*.6,s=Math.sin(b.face),c=Math.cos(b.face),x=b.x-s*f,z=b.z-c*f,y=(b.stance==='stand'?b.y+1:b.ys[2]+.12+o.r*.55);o.vx=(x-o.x)*18+b.vx;o.vy=(y-o.y)*18;o.vz=(z-o.z)*18+b.vz;squash(o,s,0,c,o.r*.3)}
   else o.vy-=9.81*H;
-  const wt=POOL?waterAt(o.x,o.z):-1,sub=wt<0?0:Math.min(o.r*2,wt-o.y+o.r);if(sub>0){o.vy+=Math.min(60,sub*260)*H;const e=1-Math.min(.1,(.9+2*Math.abs(o.vy))*H);o.vy*=1-3*H;o.vx*=e;o.vz*=e;o.vx-=(ripple(o.x+.15,o.z)-ripple(o.x-.15,o.z))*14*H;o.vz-=(ripple(o.x,o.z+.15)-ripple(o.x,o.z-.15))*14*H}
+  const wt=POOL?waterAt(o.x,o.z):-1,sub=wt<-.5?0:Math.min(o.r*2,wt-o.y+o.r);if(sub>0){o.vy+=Math.min(60,sub*260)*H;const e=1-Math.min(.1,(.9+2*Math.abs(o.vy))*H);o.vy*=1-3*H;o.vx*=e;o.vz*=e;o.vx-=(ripple(o.x+.15,o.z)-ripple(o.x-.15,o.z))*14*H;o.vz-=(ripple(o.x,o.z+.15)-ripple(o.x,o.z-.15))*14*H}
   const v=Math.hypot(o.vx,o.vy,o.vz),k=1-Math.min(.02,(.12+.1*v)*H);o.vx*=k;o.vy*=k;o.vz*=k;o.x+=o.vx*H;o.y+=o.vy*H;o.z+=o.vz*H}}
 function touchBalls(){
   for(const o of balls){let load=0,cx=0,cz=0;
@@ -1500,7 +1509,7 @@ function splash(x,z,k,vx=0,vz=0,y){ // k: 0 a drip, 1 a big one
 const LIFTS={laid:[2.3,1.75,1.5,1.25],prone:[1.9,1.6,1.45,1.3]},isLeg=PARTS.map((p,i)=>i<4?i:4);
 function wade(b){
   const w=waterAt(b.x,b.z),low=b.stance!=='stand',v=Math.hypot(b.vx,b.vz),sure=b===me||!b.net;b.sunk=0;
-  const bottom=low?Math.min(...b.ys)-.06:b.y,d=w<0?0:Math.max(0,w-bottom),deep=w<0?0:DEEPK(b.z);
+  const bottom=low?Math.min(...b.ys)-.06:b.y,d=w<-.5?0:Math.max(0,w-bottom),deep=w<-.5?0:DEEPK(b.z);
   if(d>.02&&!(b.d0>.02)){const hit=Math.min(1,Math.max(0,-b.vy-.8)*.16+Math.max(0,v-1)*.09*(low?1:.6));if(hit>.05&&beatNo-(b.plop||-99)>(deep>.4?12:75)){b.plop=beatNo;splash(b.x+b.vx*.05,b.z+b.vz*.05,hit*(deep>.4?1:.45),b.vx,b.vz)}}
   if(deep<.35)b.bathing=false;else if(deep>.5&&d>.02&&!b.bathing){b.bathing=true;b.plop=beatNo;if(v>1.6){splash(b.x,b.z,Math.min(1,v*.15*(low?1.15:.7)),b.vx,b.vz);if(b===me)thud(Math.min(1,v*.13),220)}} // off the run-out and into the pool
   b.d0=d;
@@ -1508,7 +1517,7 @@ function wade(b){
     b.wet=Math.min(1,(b.wet||0)+DT*(low?2.2:.5+d*1.6));
     if(low){
       let under=0;const L=LIFTS[b.stance];for(let i=0;i<PARTS.length;i++){const p=PARTS[i],f=Math.max(0,Math.min(1,(w-(b.ys[i]-p.r))/(2*p.r)));if(!f)continue;under+=p.m*f/BODY;
-        const up=L?L[Math.min(3,i)]:LAKE?1.5:.74;b.vs[i]+=9.81*f*up*DT*lerp(.55,1,deep);b.vs[i]*=1-Math.min(.5,(2.6+4*Math.abs(b.vs[i]))*f*DT)}
+        const up=L?L[Math.min(3,i)]:LAKE?1.5:.74;b.vs[i]+=9.81*f*up*DT*lerp(.55,1,deep);b.vs[i]*=1-Math.min(.5,(2.6+(LAKE?1.4+4.5*Math.min(1,Math.max(0,w-b.ys[i])*1.3)**2:4)*Math.abs(b.vs[i]))*f*DT)}
       const F=under*deep;b.sunk=F;const k=Math.min(.4,(.42+.6*v)*F*DT+.045*v*under*(1-deep)*DT);b.vx*=1-k;b.vz*=1-k;
       if(L&&F>.4){const t=beatNo*DT+(b.pid||0)*9;b.vx+=(.05*Math.sin(t*.23)-0)*DT*F;b.vz+=.06*Math.sin(t*.17+1.3)*DT*F;b.vx-=(ripple(b.x+.2,b.z)-ripple(b.x-.2,b.z))*2.4*DT;b.vz-=(ripple(b.x,b.z+.2)-ripple(b.x,b.z-.2))*2.4*DT}}
     else{b.vy+=9.81*Math.min(.3,d*.45)*DT;b.vy*=1-Math.min(.4,d*3*Math.abs(b.vy)*DT);const k=Math.min(.4,(.5+1.5*v)*Math.max(0,d-.08)*1.5*DT);b.vx*=1-k;b.vz*=1-k}
