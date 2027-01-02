@@ -108,7 +108,7 @@ body:has(#vote:not([hidden])) #tagBar{visibility:hidden}#tagBar{position:absolut
 @keyframes puff{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){#curtain i{animation:none}}
 </style></head><body>
 <div id="sorry" role="alert" hidden><div><h1>The castle can’t start here</h1><p id="why"></p></div></div>
-<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.52</div><div id="dot"></div>
+<div id="hud"><div id="bubs"></div><div id="feed" role="log" aria-label="Chat"></div><div id="ver">v0.53</div><div id="dot"></div>
 <div id="tip" class="chip">Loading…</div><div id="note" class="chip" role="status" hidden></div>
 <div id="joy"><div id="stick"></div></div>
 <div id="dock"><div id="pair"><button id="chatBtn" hidden><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-6 6v-6H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Chat <kbd>T</kbd></button><button id="call" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="1.5" y="1.5" width="17" height="27" rx="4"/><path d="M8 24.5h4"/></svg>Phone <kbd>Tab</kbd></button></div>
@@ -2372,7 +2372,7 @@ function drawTag(){
 /* ---------- 9b. Feedback ---------- */
 // Set choices only: nothing can be typed, so nobody can put a name or anything else about themselves in it. It is kept in this browser, and goes nowhere unless you send it to whoever is hosting, over the link you already share.
 // What travels is a few small numbers, never words. Whoever gets it is not told who it came from, and nothing is sent anywhere else.
-const ASK={kind:['Something’s not working','An idea','How it feels'],
+const ASKS={kind:['Something’s not working','An idea','How it feels'],
   what:[['I got stuck','I fell through something','It’s slow or jumpy','Something looks wrong','A sound is wrong','Joining friends','The controls','The phone','Going up or coming down','Tag'],
     ['More places like this','Somewhere quieter','Somewhere livelier','More to climb','More to sit or lie on','More to squeeze through','More water','More sounds','More games with friends','More settings'],
     ['Calming','Fun','Too bouncy','Not bouncy enough','Too soft','Too firm','Too loud','Too quiet','Too bright','Too much going on']],
@@ -2380,12 +2380,12 @@ const ASK={kind:['Something’s not working','An idea','How it feels'],
 const FB={at:SPOTLIST.indexOf(PLACE),kind:-1,what:-1,how:-1},NOTES='castle-feedback',VERN=Math.round(parseFloat($('ver').textContent.slice(1))*100);
 const fbRead=()=>{try{const l=JSON.parse(localStorage.getItem(NOTES)||'[]');return Array.isArray(l)?l.filter(fbOk):[]}catch{return []}},fbKeep=l=>{try{localStorage.setItem(NOTES,JSON.stringify(l.slice(-200)))}catch{}};
 // [version x 100, place, kind, what, how, touch screen or not, 0 mine / 1 from a friend]
-function fbOk(n){return Array.isArray(n)&&n.length===7&&n.every(v=>Number.isInteger(v)&&v>=0&&v<1e4)&&n[1]<SPOTLIST.length&&n[2]<3&&n[3]<ASK.what[n[2]].length&&n[4]<ASK.how[n[2]].length&&n[5]<2&&n[6]<2}
-const fbWords=n=>`${PLACES[SPOTLIST[n[1]]]}: ${ASK.kind[n[2]].toLowerCase()} – ${ASK.what[n[2]][n[3]].toLowerCase()} (${ASK.how[n[2]][n[4]].toLowerCase()}). v${(n[0]/100).toFixed(2)}, ${n[5]?'touch screen':'computer'}`;
+function fbOk(n){return Array.isArray(n)&&n.length===7&&n.every(v=>Number.isInteger(v)&&v>=0&&v<1e4)&&n[1]<SPOTLIST.length&&n[2]<3&&n[3]<ASKS.what[n[2]].length&&n[4]<ASKS.how[n[2]].length&&n[5]<2&&n[6]<2}
+const fbWords=n=>`${PLACES[SPOTLIST[n[1]]]}: ${ASKS.kind[n[2]].toLowerCase()} – ${ASKS.what[n[2]][n[3]].toLowerCase()} (${ASKS.how[n[2]][n[4]].toLowerCase()}). v${(n[0]/100).toFixed(2)}, ${n[5]?'touch screen':'computer'}`;
 function fbDraw(){
   const box=$('fbAsk');box.replaceChildren();const step=(title,list,key)=>{const l=document.createElement('div');l.className='lab';l.textContent=title;const g=document.createElement('div');g.className='picks';g.setAttribute('role','group');g.setAttribute('aria-label',title);
     list.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',FB[key]===i);b.onclick=()=>{FB[key]=i;if(key==='kind')FB.what=FB.how=-1;fbDraw()};g.append(b)});box.append(l,g)};
-  step('What is it about?',ASK.kind,'kind');if(FB.kind>=0){step('Which one is closest?',ASK.what[FB.kind],'what');step(FB.kind===0?'How often?':FB.kind===1?'How much?':'How much?',ASK.how[FB.kind],'how');step('Where?',Object.values(PLACES),'at')}
+  step('What is it about?',ASKS.kind,'kind');if(FB.kind>=0){step('Which one is closest?',ASKS.what[FB.kind],'what');step(FB.kind===0?'How often?':FB.kind===1?'How much?':'How much?',ASKS.how[FB.kind],'how');step('Where?',Object.values(PLACES),'at')}
   const full=FB.kind>=0&&FB.what>=0&&FB.how>=0,guest=net.role==='guest'&&net.ready;$('fbSave').hidden=!full;$('fbSave').textContent=guest?'Send it to the host':'Keep it';
   const l=fbRead();$('fbMine').hidden=!l.length;$('fbList').replaceChildren(...l.slice(-30).reverse().map(n=>{const e=document.createElement('li');e.textContent=(n[6]?'From a friend. ':'')+fbWords(n);return e}));$('fbCount').textContent=l.length+(l.length===1?' piece of feedback':' pieces of feedback')+' on this device'}
 $('fbSave').onclick=()=>{const n=[VERN,FB.at,FB.kind,FB.what,FB.how,touchy_()?1:0,0];if(!fbOk(n))return;const guest=net.role==='guest'&&net.ready;fbKeep([...fbRead(),n]);if(guest)tell(['note',...n.slice(0,6)]);FB.kind=FB.what=FB.how=-1;fbDraw();$('fbDone').textContent=guest?'Thank you. It’s gone to the host, without your name or colour.':'Thank you. It’s kept on this device.';$('app-feedback').querySelector('.body').scrollTop=0};
